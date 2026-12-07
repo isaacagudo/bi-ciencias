@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La parábola que pasa por tres puntos · Sistemas · BI Ciencias</title>
+<meta name="description" content="Cada punto da una ecuación lineal en a, b y c: un sistema 3 × 3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../../assets/base.css">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<style>
+:root{--c-a:#7b4fd6;--c-k:#b4407e;--axis:#8793a6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-a:#b39bff;--c-k:#f08cc0;--axis:#8e9ab0}}
+:root[data-theme="dark"]{--c-a:#b39bff;--c-k:#f08cc0;--axis:#8e9ab0}
+.fig{--cds-text-primary:var(--ink);--cds-text-secondary:var(--ink-2);--cds-chart-axis:var(--axis);--cds-chart-grid:var(--rule);
+  --cds-chart-reference-tint:var(--plane);--cds-chart-categorical-1:var(--c-p);--cds-chart-categorical-2:var(--c-n);
+  --cds-chart-categorical-3:var(--c-fr);--cds-chart-categorical-4:var(--c-a);--cds-chart-categorical-5:var(--c-k);
+  margin:18px 0 6px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px 10px 6px}
+.fig svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.fig.dg{max-width:640px}
+.doc p.lectura{font-size:15px;color:var(--ink-2);margin:4px 0 14px}
+.fig figcaption{font-size:13px;color:var(--ink-2);padding:4px 4px 2px}
+header.top{display:grid;gap:8px;margin:6px 0 18px}
+header.top .txt{display:grid;gap:8px;min-width:0}
+header.con-ico{grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.ico-top{border:1px solid var(--rule);border-radius:10px}
+@media (max-width:520px){header.con-ico{grid-template-columns:64px minmax(0,1fr);gap:12px}}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.cats a{font:600 13px var(--f-body);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:3px 11px 3px 5px;display:inline-flex;align-items:center;gap:6px}
+.cats .ico{width:30px;flex:none}
+.cats a[aria-current="page"] .ico .bk{fill:var(--paper)}
+.cats a:hover{border-color:var(--ink-2);color:var(--ink)}
+.cats a[aria-current="page"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.cats a.ej{border-color:var(--c-p);color:var(--c-p)}
+.cats a.ej[aria-current="page"]{background:var(--c-p);color:var(--sheet)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,760px) 1fr}}
+.toc{display:none}
+@media (min-width:1000px){.toc{display:block;position:sticky;top:16px;align-self:start;font-size:13.5px;max-height:calc(100vh - 32px);overflow:auto}
+  .toc h2{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .toc a{color:var(--ink-2);text-decoration:none;line-height:1.3;display:block}
+  .toc a:hover{color:var(--ink)}
+  .toc .sep{margin-top:8px;font-weight:700;color:var(--ink)}}
+.doc{min-width:0}
+.doc>h2:first-child{border-top:0;margin-top:0;padding-top:0}
+.doc h2{font-size:1.28rem;margin:38px 0 10px;padding-top:16px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.doc h3{font-size:1.06rem;margin:26px 0 8px}
+.doc p{margin:10px 0}
+.doc p.eq{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--c-p);border-radius:8px;padding:9px 12px;overflow-x:auto}
+.doc p.sub{margin:22px 0 4px}
+.doc p.res{background:var(--hl);border-radius:8px;padding:8px 12px}
+.doc blockquote.why{margin:10px 0 14px;padding:8px 14px;border-left:3px solid var(--rule);background:color-mix(in srgb,var(--sheet) 70%,transparent);border-radius:0 8px 8px 0;color:var(--ink)}
+.doc blockquote.why p{margin:4px 0}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc li{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+.doc table{border-collapse:collapse;width:100%;font-size:14.5px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+.doc th{font-weight:700;background:var(--paper)}
+.doc tr:last-child td{border-bottom:0}
+.grid-cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin:18px 0 8px}
+.grid-cats a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;text-decoration:none;color:inherit}
+.grid-cats a:hover{border-color:var(--ink-2)}
+.grid-cats a{grid-template-columns:72px minmax(0,1fr)}
+.grid-cats .n{border-radius:8px;border:1px solid var(--rule)}
+.doc .widget[id^=simulador]{scroll-margin-top:12px}
+.grid-cats h3{font-size:1rem;line-height:1.25}
+.grid-cats p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
+/* ejercicios propuestos */
+.metodo{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.metodo ol{margin:6px 0 2px}
+.props{display:grid;gap:14px;margin:14px 0}
+.prop{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;scroll-margin-top:12px}
+.prop .cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.prop .num{font:700 1.05rem var(--f-display)}
+.prop .src{font:600 12px var(--f-mono);color:var(--ink-2);letter-spacing:.02em}
+.tag{font:600 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:1px 7px}
+.tag.nuevo{color:var(--c-n)}
+.tag.sel{color:var(--c-a)}
+.tag.sim{color:var(--c-p)}
+.prop h3{font-size:1rem;margin:0 0 6px;line-height:1.3}
+.prop .enun p{margin:6px 0}
+.prop .fig{margin:10px 0 4px}
+.prop .acc{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:10px}
+.prop details{flex:1 1 260px;min-width:0}
+.prop summary{cursor:pointer;font:600 13.5px var(--f-body);color:var(--ink-2);min-height:38px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:9px;padding:0 12px;list-style:none}
+.prop summary::-webkit-details-marker{display:none}
+.prop summary::before{content:"▸";font-size:12px}
+.prop details[open] summary::before{content:"▾"}
+.prop details[open] summary{color:var(--ink)}
+.prop details p{background:var(--hl);border-radius:8px;padding:8px 12px;margin:8px 0 0}
+.prop .btn{margin-left:auto}
+@media (max-width:520px){.prop .btn{margin-left:0;width:100%}}
+/* ejemplos resueltos dentro de cada apartado */
+.ejemplo{margin:18px 0 0;padding-top:4px}
+.ejemplo>h3{font-size:1.12rem;margin:30px 0 10px;scroll-margin-top:12px}
+.ejemplo>h3 .src{font:600 12px var(--f-mono);color:var(--ink-2);margin-left:6px}
+.ejemplo h4{font:700 .82rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 6px}
+.ejemplo+.ejemplo{border-top:1px dashed var(--rule);margin-top:30px}
+.ir-ej{display:grid;gap:8px;background:var(--sheet);border:1px solid var(--c-p);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ir-ej p{margin:0}
+.ir-ej .lista{font-size:14px;color:var(--ink-2);margin:0;padding-left:0;list-style:none;display:grid;gap:3px}
+.ir-ej .lista .tag{font-size:10px;padding:0 6px}
+.ir-ej .btn{justify-self:start}
+.grupo-ej{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.grupo-ej>span{display:inline-flex;align-items:center;gap:10px}
+.grupo-ej .ico{width:44px}
+.filtro a{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 5px}
+.filtro .ico{width:30px}
+.grupo-ej a{font-size:14px}
+.filtro{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.filtro a{font:600 13px var(--f-body);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:5px 11px}
+.filtro a:hover{border-color:var(--ink-2);color:var(--ink)}
+/* página de solución */
+.enun-box{background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:12px;padding:12px 16px}
+.enun-box .lbl{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.enun-box p{margin:6px 0}
+.res-box{background:var(--hl);border-radius:12px;padding:10px 16px;margin:14px 0}
+.res-box .lbl{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.res-box p{margin:4px 0}
+.saltos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.saltos a{font:600 13px var(--f-body);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:5px 11px}
+.doc .widget{margin:16px 0 8px}
+.doc .widget:empty{display:none}
+/* índice con resultados ocultos */
+.ver-res{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);cursor:pointer;margin:4px 0}
+.ver-res input{width:18px;height:18px;accent-color:var(--c-p)}
+.indice td.r{transition:filter .2s}
+.indice td:first-child{white-space:nowrap}
+.indice td small{display:block;color:var(--ink-2);font-size:12px}
+.indice tr.grupo th{background:var(--plane);font-size:14px}
+.indice tr.grupo a{color:inherit}
+.ver-res:has(input:not(:checked)) + .table-wrap td.r{filter:blur(5px);user-select:none}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+.pager a{text-decoration:none;max-width:48%}
+.pager .mid{align-self:center}
+.pager small{display:block;color:var(--ink-2);font-size:12px}
+footer{margin-top:36px;color:var(--ink-2);font-size:13px}
+@media print{.cats,.toc,.pager,.crumbs,.widget,.saltos,.prop .btn,.prop summary{display:none}.layout{display:block}.fig,.table-wrap,p.eq,.prop{break-inside:avoid}}
+.tema-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13.5px;margin:0 0 10px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.tema-nav .lbl{font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.tema-nav a{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.tema-nav a:hover{color:var(--ink);text-decoration:underline}
+.tema-nav a[aria-current]{color:var(--ink);font-weight:700}
+.tema-nav a.ex{margin-left:auto;font-weight:700;color:var(--c-p)}
+.tema-nav .pronto{color:var(--ink-2);opacity:.55;white-space:nowrap}
+.doc p.eq{margin:6px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.doc p.eq+p.eq{margin-top:-1px;border-top-left-radius:0;border-top-right-radius:0}
+.doc p.eq:has(+p.eq){margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.doc p.eq .just{font-size:14px;color:var(--ink-2)}
+.doc p.eq .f .katex{font-size:1.12em}
+.doc strong.f{font-weight:inherit}
+.katex{font-size:1.08em}
+.katex-display{margin:.4em 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15}
+.fr .nu{border-bottom:1px solid currentColor;padding:0 3px}
+.doc ol[start]{margin-top:12px}
+.ficha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+.ficha strong{color:var(--ink)}
+/* pistas */
+.guia{display:grid;gap:10px;margin:14px 0}
+.guia details{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:0 14px}
+.guia summary{cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;gap:10px;font:700 15px var(--f-body)}
+.guia summary::-webkit-details-marker{display:none}
+.guia summary::before{content:"▸";font-size:12px;color:var(--ink-2)}
+.guia details[open] summary::before{content:"▾"}
+.guia .n{font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-v);border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.guia details.pista[open]{border-color:var(--c-v)}
+.guia.js details.pista:not([open]):not(.usada) .t{display:none}
+.guia.js details.pista:not([open]):not(.usada) summary::after{content:"¿Atascada? Ábrela";font:400 14px var(--f-body);color:var(--ink-2)}
+.guia .cuerpo{padding:0 0 12px;min-width:0;overflow-x:auto}
+.guia .cuerpo p{margin:6px 0}
+.guia details.res summary .n{color:var(--c-n)}
+.guia details.res[open]{border-color:var(--c-n)}
+.guia details.sol summary .n{color:var(--c-p)}
+.guia details.sol[open]{border-color:var(--c-p)}
+.guia .estado{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14.5px;color:var(--ink-2);padding:4px 2px}
+.guia .estado .txt{flex:1 1 200px}
+.guia .estado .reset{background:none;border:0;color:var(--ink-2);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.tag.hecho{color:var(--c-n)}
+.tag.empezado{color:var(--c-v)}
+.tag.nivel.n1{color:var(--c-n)} .tag.nivel.n2{color:var(--c-v)} .tag.nivel.n3{color:var(--c-fr)} .tag.sincalc{color:var(--ink-2);border-style:dashed}
+.ir-ej .lista .tag{margin-left:4px}
+/* widgets */
+.widget{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:14px 0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.widget .w-tit{font:700 14px var(--f-body);margin:0}
+.widget .w-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14.5px}
+.widget .w-ctl label{display:inline-flex;align-items:center;gap:6px}
+.widget input[type=number],.widget input[type=text]{font:inherit;width:6.5em;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.widget input[type=text].largo{width:14em}
+.widget input[type=range]{width:min(220px,60vw)}
+.widget .w-out{font-size:15px}
+.widget .w-msg{font-size:14.5px;color:var(--ink-2);margin:0}
+.widget svg{display:block;width:100%;height:auto}
+.widget table{font-variant-numeric:tabular-nums}
+.table-wrap{position:relative}
+.widget td.num,.widget th.num{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+.widget .ok{color:var(--c-n);font-weight:700} .widget .mal{color:var(--c-fr);font-weight:700}
+.widget tr.marca td{background:color-mix(in srgb,var(--c-fr) 12%,transparent)}
+.widget tr.base td{background:color-mix(in srgb,var(--c-n) 12%,transparent)}
+.widget .chips{display:flex;flex-wrap:wrap;gap:6px}
+.widget .chips .btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rf{border-collapse:collapse;font-family:var(--f-mono);font-size:16px;margin:4px 0}
+.rf td{padding:6px 10px;text-align:right;min-width:2.6em}
+.rf td.a{border-right:2px solid var(--ink);color:var(--c-p);font-weight:700}
+.rf tr.suma td{border-top:2px solid var(--ink)}
+.rf td.r{background:color-mix(in srgb,var(--c-n) 16%,transparent);font-weight:700}
+.rf td.nuevo{color:var(--c-v);font-weight:700}
+.lista-enum{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-mono);font-size:14px;max-height:260px;overflow:auto}
+.lista-enum span{border:1px solid var(--rule);border-radius:6px;padding:2px 7px;background:var(--paper)}
+.pascal{display:grid;gap:4px;justify-items:center;font-family:var(--f-mono);font-size:14px}
+.pascal .fila{display:flex;gap:4px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.pascal .fila:hover,.pascal .fila[aria-pressed=true]{background:color-mix(in srgb,var(--c-p) 14%,transparent)}
+.pascal .fila span{min-width:2.4em;text-align:center;border:1px solid var(--rule);border-radius:6px;padding:2px 0;background:var(--paper)}
+@media (max-width:560px){.pascal{font-size:11px;gap:3px}.pascal .fila{gap:2px;padding:2px 1px}.pascal .fila span{min-width:2.1em}}
+.arbol{display:grid;gap:8px}
+.arbol .preg{font-weight:700}
+.arbol .res{border:1px solid var(--c-p);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--c-p) 6%,var(--sheet))}
+.arbol .camino{font-size:13.5px;color:var(--ink-2)}
+
+.fig-m{margin:14px 0;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px;text-align:center}
+.fig-m svg{display:block;width:100%;height:auto;margin:0 auto;overflow:visible}
+.fig-m figcaption{font-size:13.5px;color:var(--ink-2);padding:6px 4px 0;text-align:left}
+.fig-m .l{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig-m .l.sin{fill:none}
+.fig-m .dash{stroke-dasharray:6 5}
+.fig-m .c-p{stroke:var(--c-p);fill:var(--c-p)} .fig-m .c-n{stroke:var(--c-n);fill:var(--c-n)} .fig-m .c-fr{stroke:var(--c-fr);fill:var(--c-fr)} .fig-m .c-v{stroke:var(--c-v);fill:var(--c-v)} .fig-m .c-eje{stroke:var(--ink-2);fill:var(--ink-2)}
+.fig-m .l.c-p,.fig-m .l.c-n,.fig-m .l.c-fr,.fig-m .l.c-v,.fig-m .l.c-eje{fill:none}
+.fig-m .f-p{fill:color-mix(in srgb,var(--c-p) 12%,transparent);stroke:none} .fig-m .f-n{fill:color-mix(in srgb,var(--c-n) 16%,transparent);stroke:none} .fig-m .f-v{fill:color-mix(in srgb,var(--c-v) 22%,transparent);stroke:none} .fig-m .f-fr{fill:color-mix(in srgb,var(--c-fr) 30%,transparent);stroke:none} .fig-m .f-b{fill:var(--sheet);stroke:none}
+.fig-m .pt{fill:var(--ink);stroke:var(--sheet);stroke-width:1.5}
+.fig-m .pt.c-p{fill:var(--c-p)} .fig-m .pt.c-fr{fill:var(--c-fr)} .fig-m .pt.c-n{fill:var(--c-n)}
+.fig-m .punta{fill:var(--ink);stroke:none} .fig-m .punta.c-eje{fill:var(--ink-2)} .fig-m .punta.c-p{fill:var(--c-p)} .fig-m .punta.c-fr{fill:var(--c-fr)}
+.fig-m .grid{stroke:var(--rule);stroke-width:1}
+.fig-m .t{font:600 14px var(--f-body);fill:var(--ink);stroke:none;paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.fig-m .t.b{font-weight:700}
+.fig-m .t.c-p{fill:var(--c-p)} .fig-m .t.c-n{fill:var(--c-n)} .fig-m .t.c-fr{fill:var(--c-fr)} .fig-m .t.c-v{fill:var(--c-v)} .fig-m .t.c-eje{fill:var(--ink-2)}
+.fig-m .t.c-p,.fig-m .t.c-n,.fig-m .t.c-fr,.fig-m .t.c-v,.fig-m .t.c-eje{stroke:var(--sheet)}
+details.dibujo{margin:10px 0}
+details.dibujo>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);border:1px dashed var(--c-p);color:var(--c-p);border-radius:9px;padding:6px 12px;list-style:none;min-height:38px}
+details.dibujo>summary::-webkit-details-marker{display:none}
+details.dibujo>summary::before{content:"✎"}
+details.dibujo[open]>summary{border-style:solid}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="crumbs" aria-label="Ruta"><a href="../../../">BI Ciencias</a><span aria-hidden="true">›</span><a href="../../../#matematicas">Matemáticas</a><span aria-hidden="true">›</span><a href="../">6 · Sistemas</a><span aria-hidden="true">›</span><span>Tres puntos</span></nav>
+  <nav class="tema-nav" aria-label="Secciones del Tema 3"><span class="lbl">Tema 3</span><a href="../../../temas/repaso-complejos/">0 · Repaso previo</a><a href="../../../temas/binomica/">1 · Forma binómica</a><a href="../../../temas/polar/">2 · Forma polar</a><a href="../../../temas/potencias-complejas/">3 · Producto y potencias</a><a href="../../../temas/raices-complejas/">4 · Raíces</a><a href="../../../temas/polinomios/">5 · Polinomios</a><a href="../../../temas/sistemas/" aria-current="true">6 · Sistemas</a><a class="ex" href="../../../examen/matematicas/?temas=repaso-t3,binomica,polar,potencias-c,raices,polinomios,sistemas">Examen</a></nav>
+  <header class="top con-ico"><div class="ico-top grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg></div><div class="txt"><div class="eyebrow">Apartado 3 · diapositivas 36 y 37</div><h1>La parábola que pasa por tres puntos</h1><p class="lead">Cada punto da una ecuación lineal en a, b y c: un sistema 3 × 3.</p></div></header>
+  <nav class="cats" aria-label="Apartados de la sección"><a href="../../../temas/sistemas/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><polygon class="pl" points="14,16 34,10 56,16 80,10 80,58 56,64 34,58 14,64"/><line class="ln q" x1="34" y1="10" x2="34" y2="58" style="stroke-width:1.2"/><line class="ln q" x1="56" y1="16" x2="56" y2="64" style="stroke-width:1.2"/>
+<path class="ln p" d="M22 52 C30 40, 40 50, 46 38 S62 26, 66 24" style="stroke-dasharray:4 4"/><path class="ffr" d="M66 12 C60 12 57 16 57 20 C57 26 66 34 66 34 C66 34 75 26 75 20 C75 16 72 12 66 12 Z"/><circle cx="66" cy="20" r="3.2" style="fill:var(--sheet)"/></svg>Mapa</a><a class="ej" href="../../../temas/sistemas/ejercicios/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><rect class="bk" x="20" y="8" width="44" height="58" rx="3"/><line class="ln q" x1="28" y1="22" x2="56" y2="22" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="32" x2="56" y2="32" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="42" x2="48" y2="42" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="52" x2="44" y2="52" style="stroke-width:1.6"/>
+<g transform="rotate(38 66 40)"><rect x="61" y="14" width="10" height="40" rx="1.5" class="fv"/><rect x="61" y="14" width="10" height="6" style="fill:var(--c-fr)"/><polygon points="61,54 71,54 66,64" style="fill:var(--sheet);stroke:var(--ink);stroke-width:1.4"/><polygon points="64.4,60.8 67.6,60.8 66,64" style="fill:var(--ink)"/></g></svg>Ejercicios</a><a href="../../../temas/sistemas/dos-incognitas/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="58" x2="88" y2="14" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="8" y1="18" x2="88" y2="56" style="stroke:var(--c-fr);stroke-width:2.6"/><circle cx="48" cy="36" r="4.5" style="fill:var(--ink)"/></svg>1 · Sistemas 2 × 2</a><a href="../../../temas/sistemas/gauss/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><text x="48" y="46" text-anchor="middle" style="font:700 22px var(--f-display, sans-serif);fill:var(--ink)">[A | b]</text></svg>2 · Gauss</a><a href="../../../temas/sistemas/parabola-tres-puntos/" aria-current="page"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg>3 · Tres puntos</a></nav>
+  <div class="layout">
+    <main class="doc">
+<h2 id="idea-clave-cada-punto-una-ecuacion">Idea clave: cada punto, una ecuación</h2>
+<p>Si <strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x) = ax^{2} + bx + c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></strong> pasa por (x₁, y₁), entonces <strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mi>b</mi><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mi>c</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">ax_{1}^{2} + bx_{1} + c = y_{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0622em;vertical-align:-0.2481em;"></span><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4519em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal">b</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></strong>: una ecuación <strong>lineal</strong> en las incógnitas a, b y c. Con tres puntos (con x distintas) hay un sistema 3 × 3 con solución única.</p>
+<figure class="fig-m"><svg viewBox="0 0 243.5 260" role="img" aria-label="D37·5: y = x² − 5x + 4 pasa por los tres puntos." style="max-width:243.5px"><line class="l c-eje" x1="34" y1="184.9" x2="209.5" y2="184.9"/><path class="punta c-eje" d="M209.5 184.9 L201.2 188.4 L201.2 181.4Z"/><line class="l c-eje" x1="77.9" y1="226" x2="77.9" y2="34"/><path class="punta c-eje" d="M77.9 34 L81.4 42.3 L74.4 42.3Z"/><text class="t c-eje" x="200.5" y="196.9" text-anchor="end">x</text><text class="t c-eje" x="89.9" y="38" text-anchor="start">y</text><path class="l sin c-p" style="stroke-width:2.4" d="M52.9 34L53.3 36L53.7 38L54.2 39.9L54.6 41.9L55.1 43.9L55.5 45.8L55.9 47.7L56.4 49.6L56.8 51.5L57.3 53.4L57.7 55.3L58.1 57.2L58.6 59L59 60.9L59.5 62.7L59.9 64.5L60.3 66.4L60.8 68.2L61.2 70L61.6 71.7L62.1 73.5L62.5 75.3L63 77L63.4 78.8L63.8 80.5L64.3 82.2L64.7 83.9L65.2 85.6L65.6 87.3L66 89L66.5 90.6L66.9 92.3L67.4 93.9L67.8 95.6L68.2 97.2L68.7 98.8L69.1 100.4L69.5 102L70 103.5L70.4 105.1L70.9 106.7L71.3 108.2L71.7 109.7L72.2 111.2L72.6 112.8L73.1 114.3L73.5 115.7L73.9 117.2L74.4 118.7L74.8 120.1L75.3 121.6L75.7 123L76.1 124.4L76.6 125.8L77 127.2L77.4 128.6L77.9 130L78.3 131.4L78.8 132.7L79.2 134.1L79.6 135.4L80.1 136.7L80.5 138L81 139.3L81.4 140.6L81.8 141.9L82.3 143.2L82.7 144.4L83.2 145.7L83.6 146.9L84 148.1L84.5 149.3L84.9 150.5L85.3 151.7L85.8 152.9L86.2 154.1L86.7 155.2L87.1 156.4L87.5 157.5L88 158.6L88.4 159.8L88.9 160.9L89.3 161.9L89.7 163L90.2 164.1L90.6 165.2L91.1 166.2L91.5 167.2L91.9 168.3L92.4 169.3L92.8 170.3L93.2 171.3L93.7 172.3L94.1 173.2L94.6 174.2L95 175.1L95.4 176.1L95.9 177L96.3 177.9L96.8 178.8L97.2 179.7L97.6 180.6L98.1 181.5L98.5 182.3L99 183.2L99.4 184L99.8 184.9L100.3 185.7L100.7 186.5L101.1 187.3L101.6 188.1L102 188.8L102.5 189.6L102.9 190.3L103.3 191.1L103.8 191.8L104.2 192.5L104.7 193.2L105.1 193.9L105.5 194.6L106 195.3L106.4 196L106.9 196.6L107.3 197.3L107.7 197.9L108.2 198.5L108.6 199.1L109 199.7L109.5 200.3L109.9 200.9L110.4 201.4L110.8 202L111.2 202.5L111.7 203.1L112.1 203.6L112.6 204.1L113 204.6L113.4 205.1L113.9 205.6L114.3 206L114.7 206.5L115.2 206.9L115.6 207.4L116.1 207.8L116.5 208.2L116.9 208.6L117.4 209L117.8 209.4L118.3 209.7L118.7 210.1L119.1 210.4L119.6 210.8L120 211.1L120.5 211.4L120.9 211.7L121.3 212L121.8 212.3L122.2 212.6L122.6 212.8L123.1 213.1L123.5 213.3L124 213.5L124.4 213.7L124.8 213.9L125.3 214.1L125.7 214.3L126.2 214.5L126.6 214.6L127 214.8L127.5 214.9L127.9 215.1L128.4 215.2L128.8 215.3L129.2 215.4L129.7 215.4L130.1 215.5L130.5 215.6L131 215.6L131.4 215.7L131.9 215.7L132.3 215.7L132.7 215.7L133.2 215.7L133.6 215.7L134.1 215.7L134.5 215.6L134.9 215.6L135.4 215.5L135.8 215.4L136.3 215.4L136.7 215.3L137.1 215.2L137.6 215.1L138 214.9L138.4 214.8L138.9 214.6L139.3 214.5L139.8 214.3L140.2 214.1L140.6 213.9L141.1 213.7L141.5 213.5L142 213.3L142.4 213.1L142.8 212.8L143.3 212.6L143.7 212.3L144.2 212L144.6 211.7L145 211.4L145.5 211.1L145.9 210.8L146.3 210.4L146.8 210.1L147.2 209.7L147.7 209.4L148.1 209L148.5 208.6L149 208.2L149.4 207.8L149.9 207.4L150.3 206.9L150.7 206.5L151.2 206L151.6 205.6L152.1 205.1L152.5 204.6L152.9 204.1L153.4 203.6L153.8 203.1L154.2 202.5L154.7 202L155.1 201.4L155.6 200.9L156 200.3L156.4 199.7L156.9 199.1L157.3 198.5L157.8 197.9L158.2 197.3L158.6 196.6L159.1 196L159.5 195.3L160 194.6L160.4 193.9L160.8 193.2L161.3 192.5L161.7 191.8L162.1 191.1L162.6 190.3L163 189.6L163.5 188.8L163.9 188.1L164.3 187.3L164.8 186.5L165.2 185.7L165.7 184.9L166.1 184L166.5 183.2L167 182.3L167.4 181.5L167.9 180.6L168.3 179.7L168.7 178.8L169.2 177.9L169.6 177L170 176.1L170.5 175.1L170.9 174.2L171.4 173.2L171.8 172.3L172.2 171.3L172.7 170.3L173.1 169.3L173.6 168.3L174 167.2L174.4 166.2L174.9 165.2L175.3 164.1L175.8 163L176.2 161.9L176.6 160.9L177.1 159.8L177.5 158.6L177.9 157.5L178.4 156.4L178.8 155.2L179.3 154.1L179.7 152.9L180.1 151.7L180.6 150.5L181 149.3L181.5 148.1L181.9 146.9L182.3 145.7L182.8 144.4L183.2 143.2L183.7 141.9L184.1 140.6L184.5 139.3L185 138L185.4 136.7L185.8 135.4L186.3 134.1L186.7 132.7L187.2 131.4L187.6 130L188 128.6L188.5 127.2L188.9 125.8L189.4 124.4L189.8 123L190.2 121.6L190.7 120.1L191.1 118.7L191.5 117.2L192 115.7L192.4 114.3L192.9 112.8L193.3 111.2L193.7 109.7L194.2 108.2L194.6 106.7L195.1 105.1L195.5 103.5L195.9 102L196.4 100.4L196.8 98.8L197.3 97.2L197.7 95.6L198.1 93.9L198.6 92.3L199 90.6L199.4 89L199.9 87.3L200.3 85.6L200.8 83.9L201.2 82.2L201.6 80.5L202.1 78.8L202.5 77L203 75.3L203.4 73.5L203.8 71.7L204.3 70L204.7 68.2L205.2 66.4L205.6 64.5L206 62.7L206.5 60.9L206.9 59L207.3 57.2L207.8 55.3L208.2 53.4L208.7 51.5L209.1 49.6L209.5 47.7"/><circle class="pt" cx="55.9" cy="47.7" r="3.6"/><text class="t b" x="67.9" y="51.7" text-anchor="start">(−1, 10)</text><circle class="pt" cx="121.8" cy="212.3" r="3.6"/><text class="t b" x="121.8" y="228.3" text-anchor="middle">(2, −2)</text><circle class="pt" cx="165.7" cy="184.9" r="3.6"/><text class="t b" x="174.7" y="196.9" text-anchor="start">(4, 0)</text></svg><figcaption><a href="../../../temas/sistemas/ejercicios/d37-5/">D37·5</a>: y = x² − 5x + 4 pasa por los tres puntos.</figcaption></figure>
+<blockquote class="why">
+<p><strong>¿Por qué el sistema es lineal si la parábola no lo es?</strong> Porque las incógnitas son a, b y c, no x: los x² son números conocidos (los de los puntos).</p>
+</blockquote>
+
+<h2 id="practicar">Ejercicios para practicar</h2>
+<div class="ir-ej"><p><strong>3 ejercicios</strong> de este apartado, de menos a más: primero los nuevos para coger soltura y después los de las diapositivas.</p>
+<ul class="lista"><li><a href="../ejercicios/s5/">S5</a> Una parábola fácil <span class="tag nivel n1">Nivel 1 · para empezar</span></li><li><a href="../ejercicios/d37-5/">D37·5</a> Por tres puntos <span class="tag nivel n2">Nivel 2 · medio</span></li><li><a href="../ejercicios/l3-19/">L3·19</a> Una parábola hacia abajo <span class="tag nivel n3">Nivel 3 · tipo examen</span></li></ul>
+<a class="btn primary" href="../ejercicios/#parabola-tres-puntos">Ejercicios de este apartado →</a></div>
+    <nav class="pager" aria-label="Anterior y siguiente"><a href="../gauss/"><small>Anterior</small>Sistemas 3 × 3 por Gauss</a><a href="../ejercicios/" style="text-align:right"><small>Siguiente</small>Ejercicios</a></nav>
+    </main>
+    <aside class="toc" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#idea-clave-cada-punto-una-ecuacion">Idea clave: cada punto, una ecuación</a></li><li class="sep"><a href="#practicar">Para practicar</a></li></ol></aside>
+  </div>
+  <footer>Material de repaso del Tema 3 · Números complejos. Abre las páginas en el navegador (ordenador, tableta o móvil): las fórmulas, los simuladores y las pistas necesitan la web, no la vista previa de WhatsApp o de Archivos.</footer>
+</div>
+</body>
+</html>

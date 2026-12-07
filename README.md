@@ -18,6 +18,7 @@ simuladores/<nombre>/index.html    Redirecciones a los simuladores, que ahora es
 assets/mates/mates.js              Matemáticas: pistas desbloqueables, progreso guardado y los widgets de las secciones del Tema 1
 assets/mates/figuras.js            Figuras SVG de geometría y trigonometría (Node y navegador, window.MatesFig)
 assets/mates/trig.js               Simuladores del Tema 2 (dibujan con figuras.js)
+assets/mates/complejos.js          Simuladores del Tema 3 (números complejos, polinomios y sistemas)
 assets/induccion/induccion.js      Inducción: tabla de primeros casos, pistas desbloqueables con progreso guardado y dominó
 src/                               Fuentes y scripts para generar las páginas
   comun/estilos.js                 Estilos de las páginas de los temas (los usan energía e inducción)
@@ -184,9 +185,25 @@ Simuladores del Tema 2 (`assets/mates/trig.js`; en Node exporta `resolver`, `not
 
 En las fórmulas, sen, cos, tan… y las unidades de varias letras (cm, km, rad) se escriben en redonda, y «y»/«o» sueltas entre términos se leen como palabras. Las unidades de una letra (m, L) y el símbolo € van fuera de la negrita.
 
+## Matemáticas · Tema 3 (números complejos)
+
+Secciones `repaso-complejos`, `binomica`, `polar`, `potencias-complejas`, `raices-complejas`, `polinomios` y `sistemas`; los ejercicios nuevos llevan R, B, P, M, N, Q y S, los de la hoja de 60 ejercicios H y los del libro L3·n y L10·n. Con `calculadora: no` en la cabecera de un ejercicio sale la etiqueta «Sin calculadora», y `fuentes:` en el mapa explica en el índice cómo se citan los ejercicios. Los identificadores D…, H… y L…·… se enlazan solos dentro del mismo tema (nunca dentro de etiquetas ni de figuras).
+
+Figuras nuevas:
+
+| Tipo | Parámetros | Qué dibuja |
+| --- | --- | --- |
+| `argand` | `lim` (o `[x0, x1, y0, y1]`), `z: [{p, t, k, vec, pos}]`, `arg` (índice: módulo y argumento; `etqArg` con «−» dibuja el ángulo negativo), `etqMod`, `sinArco`, `paral` (suma), `giro`, `pol` (polígono de raíces), `seg`, `circ` (`c`, `fill`), `rectas`, `rayos`, `bandas`, `ticks`, `rejilla` | Plano complejo |
+| `matriz` | `m` (matriz ampliada), `ops` (operación de cada fila), `marcar` | Un paso del método de Gauss |
+| `ruffini` | `coef`, `a` | Esquema de Ruffini con el resto en rojo |
+
+En `geo`, `ejes.ky` divide las y para que una parábola alta quepa (las coordenadas se siguen dando sin escalar) y `caja` fija el recuadro cuando no hay ejes. Los polares se escriben `8_(60°)` o `ρ_θ` (dentro de negrita o sueltos: el generador los compone con KaTeX); en las etiquetas de las figuras, con subíndices Unicode (`8₆₀°`). El conversor entiende también `³√(8i)`, `ⁿ√ρ`, `z̄` (conjugado), `cis`, `Arg`, `Re` e `Im`.
+
+Simuladores (`assets/mates/complejos.js`; en Node exporta `polar`, `raices`, `clasificar` y `bin`): `argand`, `potenciasi`, `operacion` (suma, producto y cociente), `raicesn`, `parabola` y `sistema2`. El `ruffini` del Tema 1 también sirve.
+
 ## Generador de exámenes (`examen/`, `assets/examen/`)
 
-Hay una página por materia, generadas por `src/examen/build.js` (lista `PAGINAS`): `examen/` (Física) y `examen/matematicas/` (Matemáticas, con los patrones en `assets/examen/mates-t1.js` y `mates-t2.js`, un «tema» del generador por sección y las fórmulas en TeX compuestas con KaTeX en el navegador). Un tema se registra con `materia` (por defecto `fisica`) para salir en su página. Antes de subir cambios en los patrones de matemáticas, comprobar cientos de casos por patrón en Node (cada solución devuelve `val`).
+Hay una página por materia, generadas por `src/examen/build.js` (lista `PAGINAS`): `examen/` (Física) y `examen/matematicas/` (Matemáticas, con los patrones en `assets/examen/mates-t1.js`, `mates-t2.js` y `mates-t3.js`, un «tema» del generador por sección y las fórmulas en TeX compuestas con KaTeX en el navegador). Un tema se registra con `materia` (por defecto `fisica`) para salir en su página. Antes de subir cambios en los patrones de matemáticas, comprobar cientos de casos por patrón en Node (cada solución devuelve `val`).
 
 `examen/?temas=energia` abre el generador con los apartados de ese tema. Se eligen los apartados y el número de ejercicios; cada examen sale de patrones de ejercicio con datos aleatorios, se reparte entre los apartados elegidos (sin repetir un tipo hasta haber salido todos los de su apartado), lleva la puntuación sobre 10 en cuartos de punto y, para cada ejercicio, el resultado, la solución paso a paso y la simulación con esos mismos datos. Se imprime solo el examen o el examen y, en otra página, las soluciones. La dirección guarda el examen (`?sel=energia:1,4,6&n=6&s=48213`: apartados, número de ejercicios y número de examen), así que el enlace lo vuelve a abrir igual.
 

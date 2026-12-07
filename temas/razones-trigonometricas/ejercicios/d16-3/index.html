@@ -182,7 +182,7 @@ footer{margin-top:36px;color:var(--ink-2);font-size:13px}
 .guia .estado .reset{background:none;border:0;color:var(--ink-2);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .tag.hecho{color:var(--c-n)}
 .tag.empezado{color:var(--c-v)}
-.tag.nivel.n1{color:var(--c-n)} .tag.nivel.n2{color:var(--c-v)} .tag.nivel.n3{color:var(--c-fr)}
+.tag.nivel.n1{color:var(--c-n)} .tag.nivel.n2{color:var(--c-v)} .tag.nivel.n3{color:var(--c-fr)} .tag.sincalc{color:var(--ink-2);border-style:dashed}
 .ir-ej .lista .tag{margin-left:4px}
 /* widgets */
 .widget{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:14px 0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
@@ -229,7 +229,7 @@ footer{margin-top:36px;color:var(--ink-2);font-size:13px}
 .fig-m .dash{stroke-dasharray:6 5}
 .fig-m .c-p{stroke:var(--c-p);fill:var(--c-p)} .fig-m .c-n{stroke:var(--c-n);fill:var(--c-n)} .fig-m .c-fr{stroke:var(--c-fr);fill:var(--c-fr)} .fig-m .c-v{stroke:var(--c-v);fill:var(--c-v)} .fig-m .c-eje{stroke:var(--ink-2);fill:var(--ink-2)}
 .fig-m .l.c-p,.fig-m .l.c-n,.fig-m .l.c-fr,.fig-m .l.c-v,.fig-m .l.c-eje{fill:none}
-.fig-m .f-p{fill:color-mix(in srgb,var(--c-p) 12%,transparent);stroke:none} .fig-m .f-n{fill:color-mix(in srgb,var(--c-n) 16%,transparent);stroke:none} .fig-m .f-v{fill:color-mix(in srgb,var(--c-v) 22%,transparent);stroke:none} .fig-m .f-fr{fill:color-mix(in srgb,var(--c-fr) 30%,transparent);stroke:none}
+.fig-m .f-p{fill:color-mix(in srgb,var(--c-p) 12%,transparent);stroke:none} .fig-m .f-n{fill:color-mix(in srgb,var(--c-n) 16%,transparent);stroke:none} .fig-m .f-v{fill:color-mix(in srgb,var(--c-v) 22%,transparent);stroke:none} .fig-m .f-fr{fill:color-mix(in srgb,var(--c-fr) 30%,transparent);stroke:none} .fig-m .f-b{fill:var(--sheet);stroke:none}
 .fig-m .pt{fill:var(--ink);stroke:var(--sheet);stroke-width:1.5}
 .fig-m .pt.c-p{fill:var(--c-p)} .fig-m .pt.c-fr{fill:var(--c-fr)} .fig-m .pt.c-n{fill:var(--c-n)}
 .fig-m .punta{fill:var(--ink);stroke:none} .fig-m .punta.c-eje{fill:var(--ink-2)} .fig-m .punta.c-p{fill:var(--c-p)} .fig-m .punta.c-fr{fill:var(--c-fr)}
@@ -264,7 +264,7 @@ details.dibujo[open]>summary{border-style:solid}
 <p>Hazlo primero en la libreta. Si te atascas, abre la siguiente pista: cada una te deja un poco más cerca, pero no lo resuelve todo.</p>
 <section class="guia" data-ej="razones-trigonometricas:d16-3" aria-label="Pistas y solución">
 <details class="pista"><summary><span class="n">Pista 1</span><span class="t">Haz el dibujo</span></summary><div class="cuerpo"><p>Dibuja la circunferencia y marca media vuelta: en grados son 180° y en radianes, la mitad de la longitud de la circunferencia de radio 1.</p>
-<details class="dibujo"><summary>Ver mi dibujo</summary><figure class="fig-m"><svg viewBox="0 0 300 300" role="img" aria-label="Media vuelta: un arco de longitud π en la circunferencia de radio 1." style="max-width:300px"><path class="f-p" d="M150 150 L242.8 150 A92.8 92.8 0 0 0 57.2 150 Z"/><path class="f-v" d="M150 150 L176 150 A26 26 0 0 0 124 150 Z"/><circle class="l c-eje sin dash" cx="150" cy="150" r="92.8"/><path class="l sin c-p" d="M242.8 150 A92.8 92.8 0 0 0 57.2 150" style="stroke-width:3.2"/><line class="l" x1="150" y1="150" x2="242.8" y2="150"/><line class="l" x1="150" y1="150" x2="57.2" y2="150"/><circle class="pt" cx="150" cy="150" r="3.6"/><text class="t" x="196.4" y="168" text-anchor="middle">1</text><path class="l sin c-v" d="M176 150 A26 26 0 0 0 124 150"/><text class="t c-v" x="150" y="113" text-anchor="middle">180° = π rad</text><text class="t c-p b" x="150" y="50.1" text-anchor="middle">π</text></svg><figcaption>Media vuelta: un arco de longitud π en la circunferencia de radio 1.</figcaption></figure></details>
+<details class="dibujo"><summary>Ver mi dibujo</summary><figure class="fig-m"><svg viewBox="0 0 300 300" role="img" aria-label="Media vuelta: un arco de longitud π en la circunferencia de radio 1." style="max-width:300px"><path class="f-p" d="M150 150 L242.8 150 A92.8 92.8 0 0 0 57.2 150 Z"/><path class="f-v" d="M150 150 L176 150 A26 26 0 0 0 124 150 Z"/><circle class="l sin c-eje dash" cx="150" cy="150" r="92.8"/><path class="l sin c-p" d="M242.8 150 A92.8 92.8 0 0 0 57.2 150" style="stroke-width:3.2"/><line class="l" x1="150" y1="150" x2="242.8" y2="150"/><line class="l" x1="150" y1="150" x2="57.2" y2="150"/><circle class="pt" cx="150" cy="150" r="3.6"/><text class="t" x="196.4" y="168" text-anchor="middle">1</text><path class="l sin c-v" d="M176 150 A26 26 0 0 0 124 150"/><text class="t c-v" x="150" y="113" text-anchor="middle">180° = π rad</text><text class="t c-p b" x="150" y="50.1" text-anchor="middle">π</text></svg><figcaption>Media vuelta: un arco de longitud π en la circunferencia de radio 1.</figcaption></figure></details>
 </div></details>
 <details class="pista"><summary><span class="n">Pista 2</span><span class="t">Regla de tres</span></summary><div class="cuerpo"><p>Si 180° son π rad, ¿cuántos radianes son x grados?</p>
 </div></details>

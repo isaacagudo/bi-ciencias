@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso previo · BI Ciencias</title>
+<meta name="description" content="Ecuaciones de segundo grado (fórmula, factorizar, completar cuadrados), el discriminante, inecuaciones de segundo grado y sistemas 2 × 2 sencillos (diapositivas 6, 7 y 26).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<style>
+:root{--c-a:#7b4fd6;--c-k:#b4407e;--axis:#8793a6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-a:#b39bff;--c-k:#f08cc0;--axis:#8e9ab0}}
+:root[data-theme="dark"]{--c-a:#b39bff;--c-k:#f08cc0;--axis:#8e9ab0}
+.fig{--cds-text-primary:var(--ink);--cds-text-secondary:var(--ink-2);--cds-chart-axis:var(--axis);--cds-chart-grid:var(--rule);
+  --cds-chart-reference-tint:var(--plane);--cds-chart-categorical-1:var(--c-p);--cds-chart-categorical-2:var(--c-n);
+  --cds-chart-categorical-3:var(--c-fr);--cds-chart-categorical-4:var(--c-a);--cds-chart-categorical-5:var(--c-k);
+  margin:18px 0 6px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px 10px 6px}
+.fig svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.fig.dg{max-width:640px}
+.doc p.lectura{font-size:15px;color:var(--ink-2);margin:4px 0 14px}
+.fig figcaption{font-size:13px;color:var(--ink-2);padding:4px 4px 2px}
+header.top{display:grid;gap:8px;margin:6px 0 18px}
+header.top .txt{display:grid;gap:8px;min-width:0}
+header.con-ico{grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.ico-top{border:1px solid var(--rule);border-radius:10px}
+@media (max-width:520px){header.con-ico{grid-template-columns:64px minmax(0,1fr);gap:12px}}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.cats a{font:600 13px var(--f-body);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:3px 11px 3px 5px;display:inline-flex;align-items:center;gap:6px}
+.cats .ico{width:30px;flex:none}
+.cats a[aria-current="page"] .ico .bk{fill:var(--paper)}
+.cats a:hover{border-color:var(--ink-2);color:var(--ink)}
+.cats a[aria-current="page"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.cats a.ej{border-color:var(--c-p);color:var(--c-p)}
+.cats a.ej[aria-current="page"]{background:var(--c-p);color:var(--sheet)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,760px) 1fr}}
+.toc{display:none}
+@media (min-width:1000px){.toc{display:block;position:sticky;top:16px;align-self:start;font-size:13.5px;max-height:calc(100vh - 32px);overflow:auto}
+  .toc h2{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .toc a{color:var(--ink-2);text-decoration:none;line-height:1.3;display:block}
+  .toc a:hover{color:var(--ink)}
+  .toc .sep{margin-top:8px;font-weight:700;color:var(--ink)}}
+.doc{min-width:0}
+.doc>h2:first-child{border-top:0;margin-top:0;padding-top:0}
+.doc h2{font-size:1.28rem;margin:38px 0 10px;padding-top:16px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.doc h3{font-size:1.06rem;margin:26px 0 8px}
+.doc p{margin:10px 0}
+.doc p.eq{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--c-p);border-radius:8px;padding:9px 12px;overflow-x:auto}
+.doc p.sub{margin:22px 0 4px}
+.doc p.res{background:var(--hl);border-radius:8px;padding:8px 12px}
+.doc blockquote.why{margin:10px 0 14px;padding:8px 14px;border-left:3px solid var(--rule);background:color-mix(in srgb,var(--sheet) 70%,transparent);border-radius:0 8px 8px 0;color:var(--ink)}
+.doc blockquote.why p{margin:4px 0}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc li{margin:4px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
+.doc table{border-collapse:collapse;width:100%;font-size:14.5px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule)}
+.doc th{font-weight:700;background:var(--paper)}
+.doc tr:last-child td{border-bottom:0}
+.grid-cats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin:18px 0 8px}
+.grid-cats a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;text-decoration:none;color:inherit}
+.grid-cats a:hover{border-color:var(--ink-2)}
+.grid-cats a{grid-template-columns:72px minmax(0,1fr)}
+.grid-cats .n{border-radius:8px;border:1px solid var(--rule)}
+.doc .widget[id^=simulador]{scroll-margin-top:12px}
+.grid-cats h3{font-size:1rem;line-height:1.25}
+.grid-cats p{margin:4px 0 0;font-size:13.5px;color:var(--ink-2)}
+/* ejercicios propuestos */
+.metodo{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.metodo ol{margin:6px 0 2px}
+.props{display:grid;gap:14px;margin:14px 0}
+.prop{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;scroll-margin-top:12px}
+.prop .cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.prop .num{font:700 1.05rem var(--f-display)}
+.prop .src{font:600 12px var(--f-mono);color:var(--ink-2);letter-spacing:.02em}
+.tag{font:600 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:1px 7px}
+.tag.nuevo{color:var(--c-n)}
+.tag.sel{color:var(--c-a)}
+.tag.sim{color:var(--c-p)}
+.prop h3{font-size:1rem;margin:0 0 6px;line-height:1.3}
+.prop .enun p{margin:6px 0}
+.prop .fig{margin:10px 0 4px}
+.prop .acc{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:10px}
+.prop details{flex:1 1 260px;min-width:0}
+.prop summary{cursor:pointer;font:600 13.5px var(--f-body);color:var(--ink-2);min-height:38px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:9px;padding:0 12px;list-style:none}
+.prop summary::-webkit-details-marker{display:none}
+.prop summary::before{content:"▸";font-size:12px}
+.prop details[open] summary::before{content:"▾"}
+.prop details[open] summary{color:var(--ink)}
+.prop details p{background:var(--hl);border-radius:8px;padding:8px 12px;margin:8px 0 0}
+.prop .btn{margin-left:auto}
+@media (max-width:520px){.prop .btn{margin-left:0;width:100%}}
+/* ejemplos resueltos dentro de cada apartado */
+.ejemplo{margin:18px 0 0;padding-top:4px}
+.ejemplo>h3{font-size:1.12rem;margin:30px 0 10px;scroll-margin-top:12px}
+.ejemplo>h3 .src{font:600 12px var(--f-mono);color:var(--ink-2);margin-left:6px}
+.ejemplo h4{font:700 .82rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 6px}
+.ejemplo+.ejemplo{border-top:1px dashed var(--rule);margin-top:30px}
+.ir-ej{display:grid;gap:8px;background:var(--sheet);border:1px solid var(--c-p);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ir-ej p{margin:0}
+.ir-ej .lista{font-size:14px;color:var(--ink-2);margin:0;padding-left:0;list-style:none;display:grid;gap:3px}
+.ir-ej .lista .tag{font-size:10px;padding:0 6px}
+.ir-ej .btn{justify-self:start}
+.grupo-ej{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.grupo-ej>span{display:inline-flex;align-items:center;gap:10px}
+.grupo-ej .ico{width:44px}
+.filtro a{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 5px}
+.filtro .ico{width:30px}
+.grupo-ej a{font-size:14px}
+.filtro{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.filtro a{font:600 13px var(--f-body);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:5px 11px}
+.filtro a:hover{border-color:var(--ink-2);color:var(--ink)}
+/* página de solución */
+.enun-box{background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:12px;padding:12px 16px}
+.enun-box .lbl{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.enun-box p{margin:6px 0}
+.res-box{background:var(--hl);border-radius:12px;padding:10px 16px;margin:14px 0}
+.res-box .lbl{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.res-box p{margin:4px 0}
+.saltos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.saltos a{font:600 13px var(--f-body);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:5px 11px}
+.doc .widget{margin:16px 0 8px}
+.doc .widget:empty{display:none}
+/* índice con resultados ocultos */
+.ver-res{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);cursor:pointer;margin:4px 0}
+.ver-res input{width:18px;height:18px;accent-color:var(--c-p)}
+.indice td.r{transition:filter .2s}
+.indice td:first-child{white-space:nowrap}
+.indice td small{display:block;color:var(--ink-2);font-size:12px}
+.indice tr.grupo th{background:var(--plane);font-size:14px}
+.indice tr.grupo a{color:inherit}
+.ver-res:has(input:not(:checked)) + .table-wrap td.r{filter:blur(5px);user-select:none}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--rule);padding-top:16px}
+.pager a{text-decoration:none;max-width:48%}
+.pager .mid{align-self:center}
+.pager small{display:block;color:var(--ink-2);font-size:12px}
+footer{margin-top:36px;color:var(--ink-2);font-size:13px}
+@media print{.cats,.toc,.pager,.crumbs,.widget,.saltos,.prop .btn,.prop summary{display:none}.layout{display:block}.fig,.table-wrap,p.eq,.prop{break-inside:avoid}}
+.tema-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13.5px;margin:0 0 10px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.tema-nav .lbl{font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.tema-nav a{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.tema-nav a:hover{color:var(--ink);text-decoration:underline}
+.tema-nav a[aria-current]{color:var(--ink);font-weight:700}
+.tema-nav a.ex{margin-left:auto;font-weight:700;color:var(--c-p)}
+.tema-nav .pronto{color:var(--ink-2);opacity:.55;white-space:nowrap}
+.doc p.eq{margin:6px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.doc p.eq+p.eq{margin-top:-1px;border-top-left-radius:0;border-top-right-radius:0}
+.doc p.eq:has(+p.eq){margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.doc p.eq .just{font-size:14px;color:var(--ink-2)}
+.doc p.eq .f .katex{font-size:1.12em}
+.doc strong.f{font-weight:inherit}
+.katex{font-size:1.08em}
+.katex-display{margin:.4em 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15}
+.fr .nu{border-bottom:1px solid currentColor;padding:0 3px}
+.doc ol[start]{margin-top:12px}
+.ficha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+.ficha strong{color:var(--ink)}
+/* pistas */
+.guia{display:grid;gap:10px;margin:14px 0}
+.guia details{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:0 14px}
+.guia summary{cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;gap:10px;font:700 15px var(--f-body)}
+.guia summary::-webkit-details-marker{display:none}
+.guia summary::before{content:"▸";font-size:12px;color:var(--ink-2)}
+.guia details[open] summary::before{content:"▾"}
+.guia .n{font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-v);border:1px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.guia details.pista[open]{border-color:var(--c-v)}
+.guia.js details.pista:not([open]):not(.usada) .t{display:none}
+.guia.js details.pista:not([open]):not(.usada) summary::after{content:"¿Atascada? Ábrela";font:400 14px var(--f-body);color:var(--ink-2)}
+.guia .cuerpo{padding:0 0 12px;min-width:0;overflow-x:auto}
+.guia .cuerpo p{margin:6px 0}
+.guia details.res summary .n{color:var(--c-n)}
+.guia details.res[open]{border-color:var(--c-n)}
+.guia details.sol summary .n{color:var(--c-p)}
+.guia details.sol[open]{border-color:var(--c-p)}
+.guia .estado{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14.5px;color:var(--ink-2);padding:4px 2px}
+.guia .estado .txt{flex:1 1 200px}
+.guia .estado .reset{background:none;border:0;color:var(--ink-2);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.tag.hecho{color:var(--c-n)}
+.tag.empezado{color:var(--c-v)}
+.tag.nivel.n1{color:var(--c-n)} .tag.nivel.n2{color:var(--c-v)} .tag.nivel.n3{color:var(--c-fr)} .tag.sincalc{color:var(--ink-2);border-style:dashed}
+.ir-ej .lista .tag{margin-left:4px}
+/* widgets */
+.widget{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:14px 0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.widget .w-tit{font:700 14px var(--f-body);margin:0}
+.widget .w-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14.5px}
+.widget .w-ctl label{display:inline-flex;align-items:center;gap:6px}
+.widget input[type=number],.widget input[type=text]{font:inherit;width:6.5em;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.widget input[type=text].largo{width:14em}
+.widget input[type=range]{width:min(220px,60vw)}
+.widget .w-out{font-size:15px}
+.widget .w-msg{font-size:14.5px;color:var(--ink-2);margin:0}
+.widget svg{display:block;width:100%;height:auto}
+.widget table{font-variant-numeric:tabular-nums}
+.table-wrap{position:relative}
+.widget td.num,.widget th.num{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+.widget .ok{color:var(--c-n);font-weight:700} .widget .mal{color:var(--c-fr);font-weight:700}
+.widget tr.marca td{background:color-mix(in srgb,var(--c-fr) 12%,transparent)}
+.widget tr.base td{background:color-mix(in srgb,var(--c-n) 12%,transparent)}
+.widget .chips{display:flex;flex-wrap:wrap;gap:6px}
+.widget .chips .btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rf{border-collapse:collapse;font-family:var(--f-mono);font-size:16px;margin:4px 0}
+.rf td{padding:6px 10px;text-align:right;min-width:2.6em}
+.rf td.a{border-right:2px solid var(--ink);color:var(--c-p);font-weight:700}
+.rf tr.suma td{border-top:2px solid var(--ink)}
+.rf td.r{background:color-mix(in srgb,var(--c-n) 16%,transparent);font-weight:700}
+.rf td.nuevo{color:var(--c-v);font-weight:700}
+.lista-enum{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-mono);font-size:14px;max-height:260px;overflow:auto}
+.lista-enum span{border:1px solid var(--rule);border-radius:6px;padding:2px 7px;background:var(--paper)}
+.pascal{display:grid;gap:4px;justify-items:center;font-family:var(--f-mono);font-size:14px}
+.pascal .fila{display:flex;gap:4px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.pascal .fila:hover,.pascal .fila[aria-pressed=true]{background:color-mix(in srgb,var(--c-p) 14%,transparent)}
+.pascal .fila span{min-width:2.4em;text-align:center;border:1px solid var(--rule);border-radius:6px;padding:2px 0;background:var(--paper)}
+@media (max-width:560px){.pascal{font-size:11px;gap:3px}.pascal .fila{gap:2px;padding:2px 1px}.pascal .fila span{min-width:2.1em}}
+.arbol{display:grid;gap:8px}
+.arbol .preg{font-weight:700}
+.arbol .res{border:1px solid var(--c-p);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--c-p) 6%,var(--sheet))}
+.arbol .camino{font-size:13.5px;color:var(--ink-2)}
+
+.fig-m{margin:14px 0;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:10px;text-align:center}
+.fig-m svg{display:block;width:100%;height:auto;margin:0 auto;overflow:visible}
+.fig-m figcaption{font-size:13.5px;color:var(--ink-2);padding:6px 4px 0;text-align:left}
+.fig-m .l{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig-m .l.sin{fill:none}
+.fig-m .dash{stroke-dasharray:6 5}
+.fig-m .c-p{stroke:var(--c-p);fill:var(--c-p)} .fig-m .c-n{stroke:var(--c-n);fill:var(--c-n)} .fig-m .c-fr{stroke:var(--c-fr);fill:var(--c-fr)} .fig-m .c-v{stroke:var(--c-v);fill:var(--c-v)} .fig-m .c-eje{stroke:var(--ink-2);fill:var(--ink-2)}
+.fig-m .l.c-p,.fig-m .l.c-n,.fig-m .l.c-fr,.fig-m .l.c-v,.fig-m .l.c-eje{fill:none}
+.fig-m .f-p{fill:color-mix(in srgb,var(--c-p) 12%,transparent);stroke:none} .fig-m .f-n{fill:color-mix(in srgb,var(--c-n) 16%,transparent);stroke:none} .fig-m .f-v{fill:color-mix(in srgb,var(--c-v) 22%,transparent);stroke:none} .fig-m .f-fr{fill:color-mix(in srgb,var(--c-fr) 30%,transparent);stroke:none} .fig-m .f-b{fill:var(--sheet);stroke:none}
+.fig-m .pt{fill:var(--ink);stroke:var(--sheet);stroke-width:1.5}
+.fig-m .pt.c-p{fill:var(--c-p)} .fig-m .pt.c-fr{fill:var(--c-fr)} .fig-m .pt.c-n{fill:var(--c-n)}
+.fig-m .punta{fill:var(--ink);stroke:none} .fig-m .punta.c-eje{fill:var(--ink-2)} .fig-m .punta.c-p{fill:var(--c-p)} .fig-m .punta.c-fr{fill:var(--c-fr)}
+.fig-m .grid{stroke:var(--rule);stroke-width:1}
+.fig-m .t{font:600 14px var(--f-body);fill:var(--ink);stroke:none;paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.fig-m .t.b{font-weight:700}
+.fig-m .t.c-p{fill:var(--c-p)} .fig-m .t.c-n{fill:var(--c-n)} .fig-m .t.c-fr{fill:var(--c-fr)} .fig-m .t.c-v{fill:var(--c-v)} .fig-m .t.c-eje{fill:var(--ink-2)}
+.fig-m .t.c-p,.fig-m .t.c-n,.fig-m .t.c-fr,.fig-m .t.c-v,.fig-m .t.c-eje{stroke:var(--sheet)}
+details.dibujo{margin:10px 0}
+details.dibujo>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);border:1px dashed var(--c-p);color:var(--c-p);border-radius:9px;padding:6px 12px;list-style:none;min-height:38px}
+details.dibujo>summary::-webkit-details-marker{display:none}
+details.dibujo>summary::before{content:"✎"}
+details.dibujo[open]>summary{border-style:solid}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="crumbs" aria-label="Ruta"><a href="../../">BI Ciencias</a><span aria-hidden="true">›</span><a href="../../#matematicas">Matemáticas</a><span aria-hidden="true">›</span><span>0 · Repaso previo</span></nav>
+  <nav class="tema-nav" aria-label="Secciones del Tema 3"><span class="lbl">Tema 3</span><a href="../../temas/repaso-complejos/" aria-current="true">0 · Repaso previo</a><a href="../../temas/binomica/">1 · Forma binómica</a><a href="../../temas/polar/">2 · Forma polar</a><a href="../../temas/potencias-complejas/">3 · Producto y potencias</a><a href="../../temas/raices-complejas/">4 · Raíces</a><a href="../../temas/polinomios/">5 · Polinomios</a><a href="../../temas/sistemas/">6 · Sistemas</a><a class="ex" href="../../examen/matematicas/?temas=repaso-t3,binomica,polar,potencias-c,raices,polinomios,sistemas">Examen</a></nav>
+  <header class="top con-ico"><div class="ico-top grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg></div><div class="txt"><div class="eyebrow">Matemáticas · Tema 3 · Sección 0</div><h1>Repaso previo</h1><p class="lead">Ecuaciones de segundo grado (fórmula, factorizar, completar cuadrados), el discriminante, inecuaciones de segundo grado y sistemas 2 × 2 sencillos (diapositivas 6, 7 y 26).</p></div></header>
+  <nav class="cats" aria-label="Apartados de la sección"><a href="../../temas/repaso-complejos/" aria-current="page"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><polygon class="pl" points="14,16 34,10 56,16 80,10 80,58 56,64 34,58 14,64"/><line class="ln q" x1="34" y1="10" x2="34" y2="58" style="stroke-width:1.2"/><line class="ln q" x1="56" y1="16" x2="56" y2="64" style="stroke-width:1.2"/>
+<path class="ln p" d="M22 52 C30 40, 40 50, 46 38 S62 26, 66 24" style="stroke-dasharray:4 4"/><path class="ffr" d="M66 12 C60 12 57 16 57 20 C57 26 66 34 66 34 C66 34 75 26 75 20 C75 16 72 12 66 12 Z"/><circle cx="66" cy="20" r="3.2" style="fill:var(--sheet)"/></svg>Mapa</a><a class="ej" href="../../temas/repaso-complejos/ejercicios/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><rect class="bk" x="20" y="8" width="44" height="58" rx="3"/><line class="ln q" x1="28" y1="22" x2="56" y2="22" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="32" x2="56" y2="32" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="42" x2="48" y2="42" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="52" x2="44" y2="52" style="stroke-width:1.6"/>
+<g transform="rotate(38 66 40)"><rect x="61" y="14" width="10" height="40" rx="1.5" class="fv"/><rect x="61" y="14" width="10" height="6" style="fill:var(--c-fr)"/><polygon points="61,54 71,54 66,64" style="fill:var(--sheet);stroke:var(--ink);stroke-width:1.4"/><polygon points="64.4,60.8 67.6,60.8 66,64" style="fill:var(--ink)"/></g></svg>Ejercicios</a><a href="../../temas/repaso-complejos/segundo-grado/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg>1 · Segundo grado</a><a href="../../temas/repaso-complejos/discriminante/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg>2 · Discriminante</a><a href="../../temas/repaso-complejos/inecuaciones/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><text x="48" y="46" text-anchor="middle" style="font:700 11px var(--f-display, sans-serif);fill:var(--ink)">ax² + bx + c > 0</text></svg>3 · Inecuaciones</a><a href="../../temas/repaso-complejos/sistemas-sencillos/"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="58" x2="88" y2="14" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="8" y1="18" x2="88" y2="56" style="stroke:var(--c-fr);stroke-width:2.6"/><circle cx="48" cy="36" r="4.5" style="fill:var(--ink)"/></svg>4 · Sistemas</a></nav>
+  <div class="layout">
+    <main class="doc">
+<h2 id="la-idea-todo-sale-de-ax-bx-c-0">La idea: todo sale de ax² + bx + c = 0</h2>
+<p>Este tema empieza donde se queda la fórmula de segundo grado. Si el discriminante es negativo, la ecuación <strong>no tiene soluciones reales</strong>… pero sí tiene soluciones <strong>complejas</strong>. Antes de dar ese paso conviene tener muy a mano:</p>
+<ol>
+<li><strong>Resolver</strong> una ecuación de segundo grado: con la fórmula, factorizando o completando cuadrados.</li>
+<li><strong>Contar las soluciones</strong> sin resolver, con el discriminante <strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">Δ = b^{2} - 4ac</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span></span></span></span></strong>.</li>
+<li><strong>Inecuaciones</strong>: dónde la parábola está por encima o por debajo del eje X.</li>
+<li><strong>Sistemas 2 × 2</strong> sencillos, que se retoman en la sección 6.</li>
+</ol>
+<figure class="fig-m"><svg viewBox="0 0 253.6 300" role="img" aria-label="Tres parábolas: corta al eje X dos veces (Δ &amp;gt; 0), lo toca (Δ = 0) o no lo toca (Δ &amp;lt; 0)." style="max-width:253.6px"><line class="l c-eje" x1="34" y1="196.4" x2="219.6" y2="196.4"/><path class="punta c-eje" d="M219.6 196.4 L211.3 199.9 L211.3 192.9Z"/><line class="l c-eje" x1="80.4" y1="266" x2="80.4" y2="34"/><path class="punta c-eje" d="M80.4 34 L83.9 42.3 L76.9 42.3Z"/><text class="t c-eje" x="210.6" y="208.4" text-anchor="end">x</text><text class="t c-eje" x="92.4" y="38" text-anchor="start">y</text><path class="l sin c-p" style="stroke-width:2.4" d="M61.4 35.1L61.8 37.7L62.3 40.3L62.8 42.9L63.2 45.4L63.7 48L64.2 50.5L64.6 53L65.1 55.4L65.6 57.9L66 60.3L66.5 62.8L66.9 65.2L67.4 67.6L67.9 69.9L68.3 72.3L68.8 74.6L69.3 76.9L69.7 79.2L70.2 81.5L70.7 83.7L71.1 86L71.6 88.2L72 90.4L72.5 92.6L73 94.7L73.4 96.9L73.9 99L74.4 101.1L74.8 103.2L75.3 105.3L75.8 107.3L76.2 109.3L76.7 111.4L77.2 113.4L77.6 115.3L78.1 117.3L78.5 119.2L79 121.1L79.5 123.1L79.9 124.9L80.4 126.8L80.9 128.6L81.3 130.5L81.8 132.3L82.3 134.1L82.7 135.8L83.2 137.6L83.6 139.3L84.1 141.1L84.6 142.8L85 144.4L85.5 146.1L86 147.7L86.4 149.4L86.9 151L87.4 152.6L87.8 154.1L88.3 155.7L88.8 157.2L89.2 158.7L89.7 160.2L90.1 161.7L90.6 163.1L91.1 164.6L91.5 166L92 167.4L92.5 168.8L92.9 170.1L93.4 171.5L93.9 172.8L94.3 174.1L94.8 175.4L95.2 176.7L95.7 177.9L96.2 179.2L96.6 180.4L97.1 181.6L97.6 182.8L98 183.9L98.5 185.1L99 186.2L99.4 187.3L99.9 188.4L100.4 189.4L100.8 190.5L101.3 191.5L101.7 192.5L102.2 193.5L102.7 194.5L103.1 195.5L103.6 196.4L104.1 197.3L104.5 198.2L105 199.1L105.5 200L105.9 200.8L106.4 201.6L106.8 202.4L107.3 203.2L107.8 204L108.2 204.8L108.7 205.5L109.2 206.2L109.6 206.9L110.1 207.6L110.6 208.2L111 208.9L111.5 209.5L112 210.1L112.4 210.7L112.9 211.2L113.3 211.8L113.8 212.3L114.3 212.8L114.7 213.3L115.2 213.8L115.7 214.3L116.1 214.7L116.6 215.1L117.1 215.5L117.5 215.9L118 216.2L118.4 216.6L118.9 216.9L119.4 217.2L119.8 217.5L120.3 217.8L120.8 218L121.2 218.3L121.7 218.5L122.2 218.7L122.6 218.8L123.1 219L123.6 219.1L124 219.3L124.5 219.4L124.9 219.5L125.4 219.5L125.9 219.6L126.3 219.6L126.8 219.6L127.3 219.6L127.7 219.6L128.2 219.5L128.7 219.5L129.1 219.4L129.6 219.3L130 219.1L130.5 219L131 218.8L131.4 218.7L131.9 218.5L132.4 218.3L132.8 218L133.3 217.8L133.8 217.5L134.2 217.2L134.7 216.9L135.2 216.6L135.6 216.2L136.1 215.9L136.5 215.5L137 215.1L137.5 214.7L137.9 214.3L138.4 213.8L138.9 213.3L139.3 212.8L139.8 212.3L140.3 211.8L140.7 211.2L141.2 210.7L141.6 210.1L142.1 209.5L142.6 208.9L143 208.2L143.5 207.6L144 206.9L144.4 206.2L144.9 205.5L145.4 204.8L145.8 204L146.3 203.2L146.8 202.4L147.2 201.6L147.7 200.8L148.1 200L148.6 199.1L149.1 198.2L149.5 197.3L150 196.4L150.5 195.5L150.9 194.5L151.4 193.5L151.9 192.5L152.3 191.5L152.8 190.5L153.2 189.4L153.7 188.4L154.2 187.3L154.6 186.2L155.1 185.1L155.6 183.9L156 182.8L156.5 181.6L157 180.4L157.4 179.2L157.9 177.9L158.4 176.7L158.8 175.4L159.3 174.1L159.7 172.8L160.2 171.5L160.7 170.1L161.1 168.8L161.6 167.4L162.1 166L162.5 164.6L163 163.1L163.5 161.7L163.9 160.2L164.4 158.7L164.8 157.2L165.3 155.7L165.8 154.1L166.2 152.6L166.7 151L167.2 149.4L167.6 147.7L168.1 146.1L168.6 144.4L169 142.8L169.5 141.1L170 139.3L170.4 137.6L170.9 135.8L171.3 134.1L171.8 132.3L172.3 130.5L172.7 128.6L173.2 126.8L173.7 124.9L174.1 123.1L174.6 121.1L175.1 119.2L175.5 117.3L176 115.3L176.4 113.4L176.9 111.4L177.4 109.3L177.8 107.3L178.3 105.3L178.8 103.2L179.2 101.1L179.7 99L180.2 96.9L180.6 94.7L181.1 92.6L181.6 90.4L182 88.2L182.5 86L182.9 83.7L183.4 81.5L183.9 79.2L184.3 76.9L184.8 74.6L185.3 72.3L185.7 69.9L186.2 67.6L186.7 65.2L187.1 62.8L187.6 60.3L188 57.9L188.5 55.4L189 53L189.4 50.5L189.9 48L190.4 45.4L190.8 42.9L191.3 40.3L191.8 37.7L192.2 35.1"/><path class="l sin c-n" style="stroke-width:2.4" d="M65.6 34.7L66 37.1L66.5 39.6L66.9 42L67.4 44.4L67.9 46.7L68.3 49.1L68.8 51.4L69.3 53.7L69.7 56L70.2 58.3L70.7 60.5L71.1 62.8L71.6 65L72 67.2L72.5 69.4L73 71.5L73.4 73.7L73.9 75.8L74.4 77.9L74.8 80L75.3 82.1L75.8 84.1L76.2 86.1L76.7 88.2L77.2 90.2L77.6 92.1L78.1 94.1L78.5 96L79 97.9L79.5 99.9L79.9 101.7L80.4 103.6L80.9 105.4L81.3 107.3L81.8 109.1L82.3 110.9L82.7 112.6L83.2 114.4L83.6 116.1L84.1 117.9L84.6 119.6L85 121.2L85.5 122.9L86 124.5L86.4 126.2L86.9 127.8L87.4 129.4L87.8 130.9L88.3 132.5L88.8 134L89.2 135.5L89.7 137L90.1 138.5L90.6 139.9L91.1 141.4L91.5 142.8L92 144.2L92.5 145.6L92.9 146.9L93.4 148.3L93.9 149.6L94.3 150.9L94.8 152.2L95.2 153.5L95.7 154.7L96.2 156L96.6 157.2L97.1 158.4L97.6 159.6L98 160.7L98.5 161.9L99 163L99.4 164.1L99.9 165.2L100.4 166.2L100.8 167.3L101.3 168.3L101.7 169.3L102.2 170.3L102.7 171.3L103.1 172.3L103.6 173.2L104.1 174.1L104.5 175L105 175.9L105.5 176.8L105.9 177.6L106.4 178.4L106.8 179.2L107.3 180L107.8 180.8L108.2 181.6L108.7 182.3L109.2 183L109.6 183.7L110.1 184.4L110.6 185L111 185.7L111.5 186.3L112 186.9L112.4 187.5L112.9 188L113.3 188.6L113.8 189.1L114.3 189.6L114.7 190.1L115.2 190.6L115.7 191.1L116.1 191.5L116.6 191.9L117.1 192.3L117.5 192.7L118 193L118.4 193.4L118.9 193.7L119.4 194L119.8 194.3L120.3 194.6L120.8 194.8L121.2 195.1L121.7 195.3L122.2 195.5L122.6 195.6L123.1 195.8L123.6 195.9L124 196.1L124.5 196.2L124.9 196.3L125.4 196.3L125.9 196.4L126.3 196.4L126.8 196.4L127.3 196.4L127.7 196.4L128.2 196.3L128.7 196.3L129.1 196.2L129.6 196.1L130 195.9L130.5 195.8L131 195.6L131.4 195.5L131.9 195.3L132.4 195.1L132.8 194.8L133.3 194.6L133.8 194.3L134.2 194L134.7 193.7L135.2 193.4L135.6 193L136.1 192.7L136.5 192.3L137 191.9L137.5 191.5L137.9 191.1L138.4 190.6L138.9 190.1L139.3 189.6L139.8 189.1L140.3 188.6L140.7 188L141.2 187.5L141.6 186.9L142.1 186.3L142.6 185.7L143 185L143.5 184.4L144 183.7L144.4 183L144.9 182.3L145.4 181.6L145.8 180.8L146.3 180L146.8 179.2L147.2 178.4L147.7 177.6L148.1 176.8L148.6 175.9L149.1 175L149.5 174.1L150 173.2L150.5 172.3L150.9 171.3L151.4 170.3L151.9 169.3L152.3 168.3L152.8 167.3L153.2 166.2L153.7 165.2L154.2 164.1L154.6 163L155.1 161.9L155.6 160.7L156 159.6L156.5 158.4L157 157.2L157.4 156L157.9 154.7L158.4 153.5L158.8 152.2L159.3 150.9L159.7 149.6L160.2 148.3L160.7 146.9L161.1 145.6L161.6 144.2L162.1 142.8L162.5 141.4L163 139.9L163.5 138.5L163.9 137L164.4 135.5L164.8 134L165.3 132.5L165.8 130.9L166.2 129.4L166.7 127.8L167.2 126.2L167.6 124.5L168.1 122.9L168.6 121.2L169 119.6L169.5 117.9L170 116.1L170.4 114.4L170.9 112.6L171.3 110.9L171.8 109.1L172.3 107.3L172.7 105.4L173.2 103.6L173.7 101.7L174.1 99.9L174.6 97.9L175.1 96L175.5 94.1L176 92.1L176.4 90.2L176.9 88.2L177.4 86.1L177.8 84.1L178.3 82.1L178.8 80L179.2 77.9L179.7 75.8L180.2 73.7L180.6 71.5L181.1 69.4L181.6 67.2L182 65L182.5 62.8L182.9 60.5L183.4 58.3L183.9 56L184.3 53.7L184.8 51.4L185.3 49.1L185.7 46.7L186.2 44.4L186.7 42L187.1 39.6L187.6 37.1L188 34.7"/><path class="l sin c-fr" style="stroke-width:2.4" d="M75.3 35.7L75.8 37.7L76.2 39.7L76.7 41.8L77.2 43.8L77.6 45.7L78.1 47.7L78.5 49.6L79 51.5L79.5 53.5L79.9 55.3L80.4 57.2L80.9 59L81.3 60.9L81.8 62.7L82.3 64.5L82.7 66.2L83.2 68L83.6 69.7L84.1 71.5L84.6 73.2L85 74.8L85.5 76.5L86 78.1L86.4 79.8L86.9 81.4L87.4 83L87.8 84.5L88.3 86.1L88.8 87.6L89.2 89.1L89.7 90.6L90.1 92.1L90.6 93.5L91.1 95L91.5 96.4L92 97.8L92.5 99.2L92.9 100.5L93.4 101.9L93.9 103.2L94.3 104.5L94.8 105.8L95.2 107.1L95.7 108.3L96.2 109.6L96.6 110.8L97.1 112L97.6 113.2L98 114.3L98.5 115.5L99 116.6L99.4 117.7L99.9 118.8L100.4 119.8L100.8 120.9L101.3 121.9L101.7 122.9L102.2 123.9L102.7 124.9L103.1 125.9L103.6 126.8L104.1 127.7L104.5 128.6L105 129.5L105.5 130.4L105.9 131.2L106.4 132L106.8 132.8L107.3 133.6L107.8 134.4L108.2 135.2L108.7 135.9L109.2 136.6L109.6 137.3L110.1 138L110.6 138.6L111 139.3L111.5 139.9L112 140.5L112.4 141.1L112.9 141.6L113.3 142.2L113.8 142.7L114.3 143.2L114.7 143.7L115.2 144.2L115.7 144.7L116.1 145.1L116.6 145.5L117.1 145.9L117.5 146.3L118 146.6L118.4 147L118.9 147.3L119.4 147.6L119.8 147.9L120.3 148.2L120.8 148.4L121.2 148.7L121.7 148.9L122.2 149.1L122.6 149.2L123.1 149.4L123.6 149.5L124 149.7L124.5 149.8L124.9 149.9L125.4 149.9L125.9 150L126.3 150L126.8 150L127.3 150L127.7 150L128.2 149.9L128.7 149.9L129.1 149.8L129.6 149.7L130 149.5L130.5 149.4L131 149.2L131.4 149.1L131.9 148.9L132.4 148.7L132.8 148.4L133.3 148.2L133.8 147.9L134.2 147.6L134.7 147.3L135.2 147L135.6 146.6L136.1 146.3L136.5 145.9L137 145.5L137.5 145.1L137.9 144.7L138.4 144.2L138.9 143.7L139.3 143.2L139.8 142.7L140.3 142.2L140.7 141.6L141.2 141.1L141.6 140.5L142.1 139.9L142.6 139.3L143 138.6L143.5 138L144 137.3L144.4 136.6L144.9 135.9L145.4 135.2L145.8 134.4L146.3 133.6L146.8 132.8L147.2 132L147.7 131.2L148.1 130.4L148.6 129.5L149.1 128.6L149.5 127.7L150 126.8L150.5 125.9L150.9 124.9L151.4 123.9L151.9 122.9L152.3 121.9L152.8 120.9L153.2 119.8L153.7 118.8L154.2 117.7L154.6 116.6L155.1 115.5L155.6 114.3L156 113.2L156.5 112L157 110.8L157.4 109.6L157.9 108.3L158.4 107.1L158.8 105.8L159.3 104.5L159.7 103.2L160.2 101.9L160.7 100.5L161.1 99.2L161.6 97.8L162.1 96.4L162.5 95L163 93.5L163.5 92.1L163.9 90.6L164.4 89.1L164.8 87.6L165.3 86.1L165.8 84.5L166.2 83L166.7 81.4L167.2 79.8L167.6 78.1L168.1 76.5L168.6 74.8L169 73.2L169.5 71.5L170 69.7L170.4 68L170.9 66.2L171.3 64.5L171.8 62.7L172.3 60.9L172.7 59L173.2 57.2L173.7 55.3L174.1 53.5L174.6 51.5L175.1 49.6L175.5 47.7L176 45.7L176.4 43.8L176.9 41.8L177.4 39.7L177.8 37.7L178.3 35.7"/><circle class="pt" cx="103.6" cy="196.4" r="3.6"/><text class="t b" x="94.6" y="189.2" text-anchor="end">1</text><circle class="pt" cx="150" cy="196.4" r="3.6"/><text class="t b" x="159" y="189.2" text-anchor="start">3</text><text class="t c-p" x="203.4" y="56.6" text-anchor="middle">Δ &gt; 0</text><text class="t c-n" x="82.7" y="70.5" text-anchor="middle">Δ = 0</text><text class="t c-fr" x="166.6" y="163.3" text-anchor="start">Δ &lt; 0</text></svg><figcaption>Tres parábolas: corta al eje X dos veces (Δ &gt; 0), lo toca (Δ = 0) o no lo toca (Δ &lt; 0).</figcaption></figure>
+<div class="grid-cats"><a class="card" href="../../temas/repaso-complejos/segundo-grado/"><span class="n grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg></span><span><h3>1 · Resolver ax² + bx + c = 0</h3><p>Tres caminos: la fórmula, factorizar (también con Ruffini) y completar cuadrados, que es de donde sale la fórmula.</p></span></a><a class="card" href="../../temas/repaso-complejos/discriminante/"><span class="n grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/></svg></span><span><h3>2 · Cuántas soluciones tiene, sin resolver</h3><p>Δ = b² − 4ac decide si hay dos raíces reales, una doble o ninguna; con un parámetro, se plantea una condición sobre Δ.</p></span></a><a class="card" href="../../temas/repaso-complejos/inecuaciones/"><span class="n grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><text x="48" y="46" text-anchor="middle" style="font:700 11px var(--f-display, sans-serif);fill:var(--ink)">ax² + bx + c > 0</text></svg></span><span><h3>3 · Inecuaciones de segundo grado</h3><p>Se pasa todo a un lado, se hallan las raíces y se mira el dibujo de la parábola: dentro o fuera de las raíces.</p></span></a><a class="card" href="../../temas/repaso-complejos/sistemas-sencillos/"><span class="n grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><line x1="8" y1="58" x2="88" y2="14" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="8" y1="18" x2="88" y2="56" style="stroke:var(--c-fr);stroke-width:2.6"/><circle cx="48" cy="36" r="4.5" style="fill:var(--ink)"/></svg></span><span><h3>4 · Sistemas 2 × 2 (repaso)</h3><p>Sustitución, igualación o reducción; geométricamente, dos rectas que se cortan, son paralelas o coinciden.</p></span></a><a class="card" href="ejercicios/"><span class="n grid-paper"><svg class="ico" viewBox="0 0 96 72" aria-hidden="true" focusable="false"><rect class="bk" x="20" y="8" width="44" height="58" rx="3"/><line class="ln q" x1="28" y1="22" x2="56" y2="22" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="32" x2="56" y2="32" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="42" x2="48" y2="42" style="stroke-width:1.6"/><line class="ln q" x1="28" y1="52" x2="44" y2="52" style="stroke-width:1.6"/>
+<g transform="rotate(38 66 40)"><rect x="61" y="14" width="10" height="40" rx="1.5" class="fv"/><rect x="61" y="14" width="10" height="6" style="fill:var(--c-fr)"/><polygon points="61,54 71,54 66,64" style="fill:var(--sheet);stroke:var(--ink);stroke-width:1.4"/><polygon points="64.4,60.8 67.6,60.8 66,64" style="fill:var(--ink)"/></g></svg></span><span><h3>Ejercicios</h3><p>21 ejercicios: 5 nuevos para coger soltura y 16 de las diapositivas, de menos a más y con pistas paso a paso.</p></span></a></div>
+<h2 id="las-formulas-en-una-tabla">Las fórmulas en una tabla</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Fórmula</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fórmula cuadrática</td>
+<td><strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x = \frac{-b \pm \sqrt{b^{2} - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2764em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5904em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">a</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9134em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span></span></span><span style="top:-2.8734em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1266em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></strong></td>
+<td>Resolver siempre</td>
+</tr>
+<tr>
+<td>Discriminante</td>
+<td><strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">Δ = b^{2} - 4ac</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span></span></span></span></strong></td>
+<td>Δ &gt; 0 dos raíces, Δ = 0 una doble, Δ &lt; 0 ninguna real</td>
+</tr>
+<tr>
+<td>Factorizar</td>
+<td><strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ax^{2} + bx + c = a(x - x_{1})(x - x_{2})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></strong></td>
+<td>Inecuaciones y Ruffini</td>
+</tr>
+<tr>
+<td>Cuadrado perfecto</td>
+<td><strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>p</mi><mi>x</mi><mo>+</mo><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^{2} + 2px + p^{2} = (x + p)^{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal">p</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></strong></td>
+<td>Completar cuadrados</td>
+</tr>
+<tr>
+<td>Suma y producto</td>
+<td><strong class="f"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mo>−</mo><mfrac><mi>b</mi><mi>a</mi></mfrac><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>⋅</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>c</mi><mi>a</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x_{1} + x_{2} = -\frac{b}{a}, x_{1}\cdot x_{2} = \frac{c}{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></strong></td>
+<td>Comprobar las raíces</td>
+</tr>
+</tbody></table></div>
+<h2 id="errores-tipicos">Errores típicos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cómo se ve</th>
+<th>Cómo evitarlo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dividir entre x</td>
+<td>x² = 3x ⟹ x = 3</td>
+<td>Se pierde x = 0: factoriza, x(x − 3) = 0</td>
+</tr>
+<tr>
+<td>Signo de −b</td>
+<td>b = −5 ⟹ −b = −5</td>
+<td>−b = 5: sustituye con paréntesis</td>
+</tr>
+<tr>
+<td>Raíz de x²</td>
+<td>x² = 9 ⟹ x = 3</td>
+<td>x = ±3</td>
+</tr>
+<tr>
+<td>Sentido de la inecuación</td>
+<td>x² ≤ 9 ⟹ x ≤ ±3</td>
+<td>Dibuja la parábola: −3 ≤ x ≤ 3</td>
+</tr>
+<tr>
+<td>Multiplicar por un negativo</td>
+<td>−x² + 4 &gt; 0 ⟹ x² − 4 &gt; 0</td>
+<td>Al cambiar el signo, cambia el sentido: x² − 4 &lt; 0</td>
+</tr>
+</tbody></table></div>
+<h2 id="vocabulario-en-ingles">Vocabulario en inglés</h2>
+<p><em>Quadratic equation</em> (ecuación de segundo grado), <em>quadratic formula</em> (fórmula cuadrática), <em>discriminant</em> (discriminante), <em>root / zero</em> (raíz), <em>completing the square</em> (completar cuadrados), <em>factorize</em> (factorizar), <em>inequality</em> (inecuación), <em>real roots</em> (raíces reales), <em>repeated root</em> (raíz doble), <em>simultaneous equations</em> (sistema de ecuaciones).</p>
+<h2 id="los-ejercicios-clasificados">Los ejercicios, clasificados</h2>
+<p>21 ejercicios: 5 nuevos para coger soltura y 16 de las diapositivas. Los nuevos llevan una letra (R); los de las diapositivas, «<a href="../../temas/repaso-complejos/ejercicios/d26-3/">D26·3</a>» = diapositiva 26, ejercicio 3; los del libro, «<a href="../../temas/repaso-complejos/ejercicios/l3-12/">L3·12</a>» = capítulo 3, ejercicio 12 (algunos llevan la etiqueta «Sin calculadora»). Nivel 1: para empezar; 2: medio; 3: tipo examen.</p>
+<div class="table-wrap indice"><div class="table-wrap"><table><thead><tr><th>Ejercicio</th><th>Nivel</th><th>Qué se pide</th></tr></thead><tbody><tr class="grupo"><th colspan="3"><a href="segundo-grado/">1 · Resolver ax² + bx + c = 0</a></th></tr><tr><td><a href="ejercicios/r1/">R1</a></td><td>1</td><td>Resolver x² − 5x + 6 = 0 con la fórmula y factorizando</td></tr><tr><td><a href="ejercicios/d6-5/"><a href="../../temas/repaso-complejos/ejercicios/d6-5/">D6·5</a></a></td><td>1</td><td>k para que x² + 8x + k sea un cuadrado perfecto</td></tr><tr><td><a href="ejercicios/d6-1/"><a href="../../temas/repaso-complejos/ejercicios/d6-1/">D6·1</a></a></td><td>1</td><td>Resolver 11x² + 11 = 1102</td></tr><tr><td><a href="ejercicios/d6-4/"><a href="../../temas/repaso-complejos/ejercicios/d6-4/">D6·4</a></a></td><td>1</td><td>Resolver x² + 8x + 15 = 0 factorizando (Ruffini)</td></tr><tr><td><a href="ejercicios/d6-6/"><a href="../../temas/repaso-complejos/ejercicios/d6-6/">D6·6</a></a></td><td>2</td><td>Resolver x² + 5x − 24 = 0 completando cuadrados</td></tr><tr><td><a href="ejercicios/d26-2/"><a href="../../temas/repaso-complejos/ejercicios/d26-2/">D26·2</a></a></td><td>2</td><td>Resolver px² + 3 = 3px + x, con p ≠ 0</td></tr><tr><td><a href="ejercicios/l3-11a/"><a href="../../temas/repaso-complejos/ejercicios/l3-11a/">L3·11a</a></a></td><td>2</td><td>Resolver 8x² + 6x − 5 = 0 factorizando</td></tr><tr><td><a href="ejercicios/l3-10a/"><a href="../../temas/repaso-complejos/ejercicios/l3-10a/">L3·10a</a></a></td><td>2</td><td>Escribir las soluciones de x² − 6x − 43 = 0 como p ± q√13</td></tr><tr><td><a href="ejercicios/d26-1/"><a href="../../temas/repaso-complejos/ejercicios/d26-1/">D26·1</a></a></td><td>3</td><td>Deducir la fórmula de la ecuación de segundo grado</td></tr><tr class="grupo"><th colspan="3"><a href="discriminante/">2 · Cuántas soluciones tiene, sin resolver</a></th></tr><tr><td><a href="ejercicios/r2/">R2</a></td><td>1</td><td>Número de soluciones reales de tres ecuaciones</td></tr><tr><td><a href="ejercicios/r5/">R5</a></td><td>1</td><td>m para que x² + 6x + m = 0 tenga una raíz doble</td></tr><tr><td><a href="ejercicios/l3-11b/"><a href="../../temas/repaso-complejos/ejercicios/l3-11b/">L3·11b</a></a></td><td>2</td><td>k para que 8x² + 6x − 5 = k no tenga soluciones reales</td></tr><tr><td><a href="ejercicios/l3-12/"><a href="../../temas/repaso-complejos/ejercicios/l3-12/">L3·12</a></a></td><td>3</td><td>k para que 3kx² + k√3x + 3 = 0 tenga dos raíces reales</td></tr><tr><td><a href="ejercicios/l3-1/"><a href="../../temas/repaso-complejos/ejercicios/l3-1/">L3·1</a></a></td><td>3</td><td>Demostrar que x(x − a − b) = 1 − ab siempre tiene soluciones reales</td></tr><tr class="grupo"><th colspan="3"><a href="inecuaciones/">3 · Inecuaciones de segundo grado</a></th></tr><tr><td><a href="ejercicios/r3/">R3</a></td><td>1</td><td>Resolver x² ≤ 9 y x² &gt; 9</td></tr><tr><td><a href="ejercicios/d26-3/"><a href="../../temas/repaso-complejos/ejercicios/d26-3/">D26·3</a></a></td><td>1</td><td>Resolver 2x² − 5x − 3 ≥ 0</td></tr><tr><td><a href="ejercicios/d6-2/"><a href="../../temas/repaso-complejos/ejercicios/d6-2/">D6·2</a></a></td><td>2</td><td>Resolver 3x² − 2x ≤ 2 + 5x − x²</td></tr><tr><td><a href="ejercicios/l3-10b/"><a href="../../temas/repaso-complejos/ejercicios/l3-10b/">L3·10b</a></a></td><td>2</td><td>Resolver x² − 6x − 43 ≤ 0</td></tr><tr><td><a href="ejercicios/l3-13/"><a href="../../temas/repaso-complejos/ejercicios/l3-13/">L3·13</a></a></td><td>3</td><td>Resolver (x + 4)(3 − x) &gt; 0, 2x² − 11x + 9 &lt; 0 y las dos a la vez</td></tr><tr class="grupo"><th colspan="3"><a href="sistemas-sencillos/">4 · Sistemas 2 × 2 (repaso)</a></th></tr><tr><td><a href="ejercicios/r4/">R4</a></td><td>1</td><td>Resolver x + y = 5, 2x − y = 1</td></tr><tr><td><a href="ejercicios/d6-3/"><a href="../../temas/repaso-complejos/ejercicios/d6-3/">D6·3</a></a></td><td>2</td><td>Resolver x = 5y + 1, 2x − 3 = 10y</td></tr></tbody></table></div></div>
+
+    <nav class="pager" aria-label="Anterior y siguiente"><span></span><a href="segundo-grado/" style="text-align:right"><small>Siguiente</small>Resolver ax² + bx + c = 0</a></nav>
+    </main>
+    <aside class="toc" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#la-idea-todo-sale-de-ax-bx-c-0">La idea: todo sale de ax² + bx + c = 0</a></li><li><a href="#las-formulas-en-una-tabla">Las fórmulas en una tabla</a></li><li><a href="#errores-tipicos">Errores típicos</a></li><li><a href="#vocabulario-en-ingles">Vocabulario en inglés</a></li><li><a href="#los-ejercicios-clasificados">Los ejercicios, clasificados</a></li></ol></aside>
+  </div>
+  <footer>Material de repaso del Tema 3 · Números complejos. Abre las páginas en el navegador (ordenador, tableta o móvil): las fórmulas, los simuladores y las pistas necesitan la web, no la vista previa de WhatsApp o de Archivos.</footer>
+</div>
+</body>
+</html>

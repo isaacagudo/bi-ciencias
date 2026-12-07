@@ -31,6 +31,17 @@ const TEMAS = [
       { slug: 'triangulos', num: 4, corto: 'Triángulos' },
       { slug: 'identidades', num: 5, corto: 'Identidades y ecuaciones' },
     ] }),
+  crear({ id: 't3', num: 3, corto: 'Tema 3', titulo: 'Tema 3 · Números complejos', examen: 'repaso-t3,binomica,polar,potencias-c,raices,polinomios,sistemas',
+    lema: 'Forma binómica y polar, De Moivre, raíces n-ésimas, polinomios y sistemas de ecuaciones, siempre con el dibujo en el plano de Argand',
+    secciones: [
+      { slug: 'repaso-complejos', num: 0, corto: 'Repaso previo' },
+      { slug: 'binomica', num: 1, corto: 'Forma binómica' },
+      { slug: 'polar', num: 2, corto: 'Forma polar' },
+      { slug: 'potencias-complejas', num: 3, corto: 'Producto y potencias' },
+      { slug: 'raices-complejas', num: 4, corto: 'Raíces' },
+      { slug: 'polinomios', num: 5, corto: 'Polinomios' },
+      { slug: 'sistemas', num: 6, corto: 'Sistemas' },
+    ] }),
 ];
 TEMAS.css = `.tema-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13.5px;margin:0 0 10px;padding:6px 0;border-bottom:1px solid var(--rule)}
 .tema-nav .lbl{font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}

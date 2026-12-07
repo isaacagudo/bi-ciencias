@@ -23,7 +23,7 @@ function lienzo(xmin, xmax, ymin, ymax, { W = 560, Hmax = 400, pad = 34 } = {}) 
     s, X, Y, out, fondo,
     seg(P, Q, { k = '', dash = false, w = 0, cls = '' } = {}) { out.push(`<line class="l${c(k)}${dash ? ' dash' : ''}${cls ? ' ' + cls : ''}" x1="${X(P[0])}" y1="${Y(P[1])}" x2="${X(Q[0])}" y2="${Y(Q[1])}"${w ? ` style="stroke-width:${w}"` : ''}/>`); },
     pol(Ps, { k = '', fill = '', dash = false, cerrar = true } = {}) { const d = Ps.map((P, i) => `${i ? 'L' : 'M'}${X(P[0])} ${Y(P[1])}`).join('') + (cerrar ? 'Z' : ''); (fill ? fondo : out).push(`<path class="l${c(k)}${fill ? ' f-' + fill : ' sin'}${dash ? ' dash' : ''}" d="${d}"/>`); },
-    circ(C, r, { k = '', fill = '', dash = false } = {}) { (fill ? fondo : out).push(`<circle class="l${c(k)}${fill ? ' f-' + fill : ' sin'}${dash ? ' dash' : ''}" cx="${X(C[0])}" cy="${Y(C[1])}" r="${num(r * s)}"/>`); },
+    circ(C, r, { k = '', fill = '', dash = false } = {}) { (fill ? fondo : out).push(`<circle class="${fill ? 'f-' + fill : 'l sin' + c(k) + (dash ? ' dash' : '')}" cx="${X(C[0])}" cy="${Y(C[1])}" r="${num(r * s)}"/>`); },
     elipse(C, rx, ry, { k = '', dash = false, mitad = '' } = {}) {
       if (!mitad) { out.push(`<ellipse class="l sin${c(k)}${dash ? ' dash' : ''}" cx="${X(C[0])}" cy="${Y(C[1])}" rx="${num(rx * s)}" ry="${num(ry * s)}"/>`); return; }
       const sw = mitad === 'abajo' ? 0 : 1;   // mitad delantera (abajo) o trasera (arriba)
@@ -93,10 +93,12 @@ const T = {};
 //            ["ang","V","A","B","texto",{k}] ["recto","V","A","B"] ["flecha","A","B"] ["circ","C",r] ["norte","A"] ["rumbo","A",grados,"texto"] ["recta",m,n,{k}]
 //            ["curva","x*x",x0,x1,{k}] (expresión en JavaScript, con sin, cos, tan, abs, sqrt y PI)
 T.geo = (p) => {
-  const pts = p.pts || {}, P = v => typeof v === 'string' ? pts[v] : v;
-  let bb = p.ejes ? [p.ejes.x[0], p.ejes.x[1], p.ejes.y[0], p.ejes.y[1]] : margen(caja(Object.values(pts)), p.margen ?? 0.12);
+  // ejes.ky: la y se dibuja dividida entre ky (parábolas altas en un recuadro razonable); las coordenadas se siguen dando sin escalar
+  const pts = p.pts || {}, ky = (p.ejes && p.ejes.ky) || 1, P0 = v => typeof v === 'string' ? pts[v] : v, P = v => { const q = P0(v); return ky === 1 || !q ? q : [q[0], q[1] / ky]; };
+  const sueltos = []; for (const e of p.el || []) for (const a of e) if (Array.isArray(a)) { if (a.length === 2 && typeof a[0] === 'number') sueltos.push(a); else for (const b of a) if (Array.isArray(b) && typeof b[0] === 'number') sueltos.push(b); }
+  let bb = p.caja ? p.caja.slice() : p.ejes ? [p.ejes.x[0], p.ejes.x[1], p.ejes.y[0] / ky, p.ejes.y[1] / ky] : margen(caja([...Object.values(pts), ...sueltos]), p.margen ?? 0.12);
   const L = lienzo(...bb, { W: p.ancho || 520, Hmax: p.alto || 360 });
-  if (p.ejes) L.ejes(p.ejes.xt || [], p.ejes.yt || [], { rejilla: p.ejes.rejilla, xl: p.ejes.xl || 'x', yl: p.ejes.yl || 'y' });
+  if (p.ejes) L.ejes(p.ejes.xt || [], (p.ejes.yt || []).map(([v, t]) => [v / ky, t]), { rejilla: p.ejes.rejilla, xl: p.ejes.xl || 'x', yl: p.ejes.yl || 'y' });
   for (const [tipo, ...a] of p.el || []) {
     const o = typeof a[a.length - 1] === 'object' && !Array.isArray(a[a.length - 1]) ? a.pop() : {};
     if (tipo === 'seg') L.seg(P(a[0]), P(a[1]), o);
@@ -108,9 +110,13 @@ T.geo = (p) => {
     else if (tipo === 'recto') L.recto(P(a[0]), P(a[1]), P(a[2]), o);
     else if (tipo === 'flecha') L.flecha(P(a[0]), P(a[1]), o);
     else if (tipo === 'circ') L.circ(P(a[0]), a[1], o);
-    else if (tipo === 'curva') { const f = new Function('x', `const {sin, cos, tan, abs, sqrt, PI} = Math; return ${a[0]};`); L.curva(x => { const y = f(x); return y < bb[2] || y > bb[3] ? NaN : y; }, a[1] ?? bb[0], a[2] ?? bb[1], { k: o.k || 'p', dash: o.dash }); }
+    else if (tipo === 'arco0') {   // arco alrededor del origen desde el eje real (o desde el punto a[2]) hasta el punto a[0], en sentido antihorario
+      const Z = P(a[0]), A0 = a[2] ? Math.atan2(P(a[2])[1], P(a[2])[0]) * 180 / Math.PI : 0; let a1 = Math.atan2(Z[1], Z[0]) * 180 / Math.PI; while (a1 <= A0) a1 += 360;
+      const rr = (o.r || 26) / L.s; L.arco([0, 0], rr, A0, a1, { k: o.k || 'v', fill: o.k || 'v' }); const am = (A0 + a1) / 2 * Math.PI / 180;
+      if (a[1]) L.txt([(rr + 16 / L.s) * Math.cos(am), (rr + 16 / L.s) * Math.sin(am)], a[1], { k: o.k || 'v' }); }
+    else if (tipo === 'curva') { const f = new Function('x', `const {sin, cos, tan, abs, sqrt, PI} = Math; return ${a[0]};`); L.curva(x => { const y = f(x) / ky; return y < bb[2] || y > bb[3] ? NaN : y; }, a[1] ?? bb[0], a[2] ?? bb[1], { k: o.k || 'p', dash: o.dash }); }
     else if (tipo === 'recta') {   // y = m·x + n recortada al recuadro (m = "v": recta vertical x = n)
-      const [m, n] = a, [x0, x1, y0, y1] = bb;
+      const m = a[0] === 'v' ? 'v' : a[0] / ky, n = a[0] === 'v' ? a[1] : a[1] / ky, [x0, x1, y0, y1] = bb;
       if (m === 'v') L.seg([n, y0], [n, y1], o);
       else { const cand = [[x0, m * x0 + n], [x1, m * x1 + n]]; if (m) cand.push([(y0 - n) / m, y0], [(y1 - n) / m, y1]);
         const ok = cand.filter(([x, y]) => x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9).sort((u, v) => u[0] - v[0]);
@@ -241,6 +247,60 @@ T.grafica = (p) => {
   return L;
 };
 
+// argand: plano complejo. {lim: 4 | [x0, x1, y0, y1], z: [{p: [a, b], t: "z", k: "p", vec: true, pos: "ne"}], arg: 0 (índice: módulo y argumento),
+//   seg: [[i, j, {k, dash}]], pol: [índices], circ: [{r, c: [x, y], k, dash, fill}], rayos: [{ang, k, dash}], rectas: [[m, n, {k, dash}]] (m = "v": vertical),
+//   bandas: [{x: [a, b]} | {y: [a, b]}], paral: [i, j] (paralelogramo de la suma), giro: [i, j, "texto"] (arco de un argumento a otro), rejilla, ticks}
+T.argand = (p) => {
+  const lim = p.lim ?? 4, [x0, x1, y0, y1] = Array.isArray(lim) ? lim : [-lim, lim, -lim, lim];
+  const pts = { O: [0, 0] }, el = [], zs = p.z || [];
+  zs.forEach((z, i) => { pts['Z' + i] = z.p; });
+  const tk = p.ticks ?? 1, xt = [], yt = [];
+  if (tk) { for (let x = Math.ceil(x0 / tk) * tk; x <= x1; x += tk) if (x) xt.push([x, String(x).replace('-', '−')]); for (let y = Math.ceil(y0 / tk) * tk; y <= y1; y += tk) if (y) yt.push([y, `${String(y).replace('-', '−')}i`]); }
+  for (const b of p.bandas || []) { if (b.x) el.push(['pol', [[b.x[0], y0], [b.x[1], y0], [b.x[1], y1], [b.x[0], y1]], { fill: b.fill || 'p' }]); else el.push(['pol', [[x0, b.y[0]], [x1, b.y[0]], [x1, b.y[1]], [x0, b.y[1]]], { fill: b.fill || 'p' }]); }
+  for (const c of p.circ || []) el.push(['circ', c.c || 'O', c.r, { k: c.k || 'eje', dash: c.dash ?? !c.fill, fill: c.fill || '' }]);
+  for (const c of p.circ || []) if (c.fill && c.borde !== false) el.push(['circ', c.c || 'O', c.r, { k: c.k || 'p', dash: !!c.dash }]);
+  for (const r of p.rectas || []) el.push(['recta', r[0], r[1], r[2] || { k: 'fr' }]);
+  for (const r of p.rayos || []) { const c = Math.cos(r.ang * Math.PI / 180), sn = Math.sin(r.ang * Math.PI / 180), ts = [c > 1e-9 ? x1 / c : c < -1e-9 ? x0 / c : Infinity, sn > 1e-9 ? y1 / sn : sn < -1e-9 ? y0 / sn : Infinity], L = Math.min(...ts); el.push(['seg', 'O', [L * c, L * sn], { k: r.k || 'fr', dash: !!r.dash, w: 2.6 }]); }
+  if (p.paral) { const [i, j] = p.paral, A = zs[i].p, B = zs[j].p, S = [A[0] + B[0], A[1] + B[1]]; el.push(['pol', ['O', 'Z' + i, S, 'Z' + j], { fill: 'v' }]); el.push(['seg', 'Z' + i, S, { dash: true, k: 'eje' }]); el.push(['seg', 'Z' + j, S, { dash: true, k: 'eje' }]); }
+  if (p.pol) el.push(['pol', p.pol.map(i => 'Z' + i), { fill: 'p' }], ['pol', p.pol.map(i => 'Z' + i), { k: 'p' }]);
+  for (const [i, j, o] of p.seg || []) el.push(['seg', 'Z' + i, 'Z' + j, o || { dash: true, k: 'eje' }]);
+  if (p.arg !== undefined) { const Z = zs[p.arg].p, r = Math.hypot(...Z); el.push(['seg', 'O', [Z[0], 0], { dash: true, k: 'n' }], ['seg', [Z[0], 0], Z, { dash: true, k: 'n' }]); if (!p.sinArco) { el.push(['ang', 'O', [1, 0], 'Z' + p.arg, p.etqArg ?? 'θ', { k: 'v' }]);
+    if (Math.atan2(Z[1], Z[0]) < 0) el.pop(), el.push(/^[−-]/.test(p.etqArg || '') ? ['arco0', [1, 0], p.etqArg, 'Z' + p.arg] : ['arco0', 'Z' + p.arg, p.etqArg ?? 'θ']); } }
+  if (p.giro) { const [i, j, t] = p.giro; el.push(['arco0', 'Z' + j, t || '', 'Z' + i]); }
+  zs.forEach((z, i) => { if (z.vec !== false) el.push(['flecha', 'O', 'Z' + i, { k: z.k || 'p' }]); });
+  zs.forEach((z, i) => { el.push(['pt', 'Z' + i, z.pos || (z.p[0] >= 0 ? (z.p[1] >= 0 ? 'ne' : 'se') : (z.p[1] >= 0 ? 'no' : 'so')), z.t ?? '', { k: z.k || 'p' }]); });
+  if (p.etqMod !== undefined && p.arg !== undefined) el.push(['cota', 'O', 'Z' + p.arg, p.etqMod, { lado: zs[p.arg].p[0] >= 0 ? 1 : -1, k: 'p' }]);
+  const L = T.geo({ ejes: { x: [x0, x1], y: [y0, y1], xt, yt, xl: 'Re', yl: 'Im', rejilla: p.rejilla ?? tk <= 2 }, pts, el, ancho: p.ancho || 380, alto: p.alto || 340 });
+  return L;
+};
+// matriz ampliada de un sistema, con la operación de cada fila a la derecha: {m: [[2, 1, -1, 5], …], ops: ["", "F₂ − 2F₁", …], marcar: [[fila, col]] (en rojo)}
+T.matriz = (p) => {
+  const m = p.m, filas = m.length, cols = m[0].length, cw = 1.4, ch = 1, ancho = cols * cw + 0.6, opsW = (p.ops || []).some(o => o) ? 4.2 : 0;
+  const L = lienzo(-0.6, ancho + opsW, -filas * ch - 0.3, 0.3, { W: p.ancho || 420, Hmax: p.alto || 60 + filas * 34, pad: 14 });
+  const fmt = v => typeof v === 'number' ? String(+v.toFixed(4)).replace('.', ',').replace('-', '−') : String(v);
+  const br = (x, dir) => L.pol([[x + dir * 0.25, 0.15], [x, 0.15], [x, -filas * ch + 0.05], [x + dir * 0.25, -filas * ch + 0.05]], { cerrar: false });
+  br(-0.2, 1); br(cols * cw + 0.2, -1);
+  L.seg([(cols - 1) * cw + 0.05, 0.1], [(cols - 1) * cw + 0.05, -filas * ch], { k: 'eje' });
+  const mk = new Set((p.marcar || []).map(([f, c]) => `${f},${c}`));
+  m.forEach((fila, i) => fila.forEach((v, j) => L.txt([j * cw + cw / 2, -i * ch - ch / 2], fmt(v), { k: mk.has(`${i},${j}`) ? 'fr' : '', bold: mk.has(`${i},${j}`), size: 15 })));
+  (p.ops || []).forEach((o, i) => { if (o) L.txt([cols * cw + 0.5, -i * ch - ch / 2], o, { pos: 'e', k: 'v', size: 13, d: 0 }); });
+  return L;
+};
+// esquema de Ruffini: {coef: [1, -6, 21, -26], a: 2}
+T.ruffini = (p) => {
+  const c = p.coef, a = p.a, n = c.length, b = [c[0]], pr = [null];
+  for (let i = 1; i < n; i++) { pr.push(b[i - 1] * a); b.push(c[i] + pr[i]); }
+  const cw = 1.3, L = lienzo(-1.4, n * cw, -3.2, 0.2, { W: p.ancho || Math.min(460, 80 + n * 62), Hmax: 150, pad: 12 });
+  const fmt = v => String(+(+v).toFixed(4)).replace('.', ',').replace('-', '−');
+  c.forEach((v, i) => L.txt([i * cw + cw / 2, -0.5], fmt(v), { size: 15 }));
+  pr.forEach((v, i) => { if (v !== null) L.txt([i * cw + cw / 2, -1.5], fmt(v), { size: 15, k: 'p' }); });
+  b.forEach((v, i) => L.txt([i * cw + cw / 2, -2.6], fmt(v), { size: 15, bold: true, k: i === n - 1 ? 'fr' : '' }));
+  L.txt([-0.7, -1.5], fmt(a), { size: 15, k: 'v', bold: true });
+  L.seg([-0.15, 0.1], [-0.15, -2.05]); L.seg([-1.3, -2.05], [n * cw, -2.05]);
+  L.pol([[(n - 1) * cw + 0.08, -2.15], [(n - 1) * cw + 0.08, -3.1], [n * cw - 0.05, -3.1]], { cerrar: false, k: 'fr' });
+  return L;
+};
+
 function figura(tipo, params, pie) {
   if (!T[tipo]) throw new Error(`figura desconocida: ${tipo}`);
   return T[tipo](params).svg(pie, params.alt);
@@ -254,7 +314,7 @@ const CSS = `
 .fig-m .dash{stroke-dasharray:6 5}
 .fig-m .c-p{stroke:var(--c-p);fill:var(--c-p)} .fig-m .c-n{stroke:var(--c-n);fill:var(--c-n)} .fig-m .c-fr{stroke:var(--c-fr);fill:var(--c-fr)} .fig-m .c-v{stroke:var(--c-v);fill:var(--c-v)} .fig-m .c-eje{stroke:var(--ink-2);fill:var(--ink-2)}
 .fig-m .l.c-p,.fig-m .l.c-n,.fig-m .l.c-fr,.fig-m .l.c-v,.fig-m .l.c-eje{fill:none}
-.fig-m .f-p{fill:color-mix(in srgb,var(--c-p) 12%,transparent);stroke:none} .fig-m .f-n{fill:color-mix(in srgb,var(--c-n) 16%,transparent);stroke:none} .fig-m .f-v{fill:color-mix(in srgb,var(--c-v) 22%,transparent);stroke:none} .fig-m .f-fr{fill:color-mix(in srgb,var(--c-fr) 30%,transparent);stroke:none}
+.fig-m .f-p{fill:color-mix(in srgb,var(--c-p) 12%,transparent);stroke:none} .fig-m .f-n{fill:color-mix(in srgb,var(--c-n) 16%,transparent);stroke:none} .fig-m .f-v{fill:color-mix(in srgb,var(--c-v) 22%,transparent);stroke:none} .fig-m .f-fr{fill:color-mix(in srgb,var(--c-fr) 30%,transparent);stroke:none} .fig-m .f-b{fill:var(--sheet);stroke:none}
 .fig-m .pt{fill:var(--ink);stroke:var(--sheet);stroke-width:1.5}
 .fig-m .pt.c-p{fill:var(--c-p)} .fig-m .pt.c-fr{fill:var(--c-fr)} .fig-m .pt.c-n{fill:var(--c-n)}
 .fig-m .punta{fill:var(--ink);stroke:none} .fig-m .punta.c-eje{fill:var(--ink-2)} .fig-m .punta.c-p{fill:var(--c-p)} .fig-m .punta.c-fr{fill:var(--c-fr)}

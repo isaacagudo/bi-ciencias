@@ -52,6 +52,27 @@ const ICONOS = {
   condiciones: glifo('≥ 1', 28, 'n', 48, 46),
   binomio: glifo('(a+b)ⁿ', 24, 'n'),
 
+
+  // Tema 3 · Números complejos
+  parabola: `<line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/>`,
+  completar: glifo('(x + ½b)²', 15, 'n'),
+  inecuacion: glifo('ax² + bx + c > 0', 11, 'n'),
+  complejo: glifo('a + bi', 24, 'n'),
+  potenciasi: glifo('i⁴ = 1', 22, 'n'),
+  conjugado: `<line x1="8" y1="36" x2="88" y2="36" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="30" y1="6" x2="30" y2="66" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="30" y1="36" x2="72" y2="14" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="30" y1="36" x2="72" y2="58" style="stroke:var(--c-fr);stroke-width:2.6;stroke-dasharray:5 4"/><circle cx="72" cy="14" r="3.6" style="fill:var(--c-p)"/><circle cx="72" cy="58" r="3.6" style="fill:var(--c-fr)"/>`,
+  opcomplejas: glifo('z₁·z₂', 24, 'n'),
+  raizcompleja: glifo('√−1', 26, 'n'),
+  argumento: `<line x1="8" y1="58" x2="88" y2="58" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="22" y1="66" x2="22" y2="6" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="22" y1="58" x2="74" y2="18" style="stroke:var(--c-p);stroke-width:2.6"/><circle cx="74" cy="18" r="3.6" style="fill:var(--c-p)"/><path d="M42 58 A20 20 0 0 0 38 46" style="fill:none;stroke:var(--c-v);stroke-width:2.4"/>${glifo('r', 13, 'p', 44, 32)}`,
+  formas: glifo('re^{iθ}'.replace('^{iθ}', 'ⁱᶿ'), 24, 'n'),
+  regiones: `<circle cx="48" cy="36" r="26" style="fill:color-mix(in srgb,var(--c-p) 18%,transparent);stroke:var(--c-p);stroke-width:2"/><circle cx="48" cy="36" r="11" style="fill:var(--sheet);stroke:var(--c-p);stroke-width:2"/>`,
+  giro: `<line x1="8" y1="58" x2="88" y2="58" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="30" y1="66" x2="30" y2="6" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="30" y1="58" x2="76" y2="40" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="30" y1="58" x2="50" y2="12" style="stroke:var(--c-fr);stroke-width:2.6"/><path d="M58 47 A30 30 0 0 0 43 30" style="fill:none;stroke:var(--c-v);stroke-width:2.4"/>`,
+  demoivre: glifo('(cis α)ⁿ', 22, 'n'),
+  raicesn: `<circle cx="48" cy="36" r="27" style="fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:4 3"/><path d="M75 36 L56 62 L26 52 L26 20 L56 10 Z" style="fill:color-mix(in srgb,var(--c-p) 16%,transparent);stroke:var(--c-p);stroke-width:2.4"/>`,
+  unidadraices: glifo('zⁿ = 1', 24, 'n'),
+  fundamental: glifo('a ± bi', 24, 'n'),
+  vieta: glifo('Σ, Π', 26, 'n'),
+  sistemas: `<line x1="8" y1="58" x2="88" y2="14" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="8" y1="18" x2="88" y2="56" style="stroke:var(--c-fr);stroke-width:2.6"/><circle cx="48" cy="36" r="4.5" style="fill:var(--ink)"/>`,
+  gauss: glifo('[A | b]', 22, 'n'),
   // Tema 2 · Geometría y trigonometría
   pitagoras: `<path d="M16 60 L80 60 L16 14 Z" style="fill:color-mix(in srgb,var(--c-p) 14%,transparent);stroke:var(--ink);stroke-width:2"/><path d="M16 50 h10 v10" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>${glifo('c²', 15, 'n', 56, 32)}`,
   elevacion: `<line x1="70" y1="12" x2="70" y2="62" style="stroke:var(--ink);stroke-width:4"/><line x1="10" y1="62" x2="88" y2="62" style="stroke:var(--ink-2);stroke-width:2"/><line x1="16" y1="62" x2="70" y2="12" style="stroke:var(--c-p);stroke-width:2"/><path d="M32 62 A16 16 0 0 0 28 51" style="fill:none;stroke:var(--c-v);stroke-width:2.4"/>${glifo('α', 15, 'v', 40, 56)}`,

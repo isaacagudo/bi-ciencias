@@ -13,10 +13,10 @@ const SIMB = { '·': '\\cdot ', '−': '-', '≥': '\\geq ', '≤': '\\leq ', '�
 const CORTE = new Set(['+', '−', '-', '=', '≥', '≤', '<', '>', ',', ':', '⟹', '∈', ';']);   // fin del numerador hacia la izquierda
 const LETRA = /[A-Za-zÁÉÍÓÚáéíóúÑñüÜ]/;
 // palabras cortas que sí son texto dentro de una fórmula (las de 4 letras o más lo son siempre)
-const CORTAS = new Set(['y', 'o', 'a', 'e', 'es', 'por', 'con', 'de', 'un', 'la', 'el', 'si', 'no', 'en', 'que', 'los', 'las', 'del', 'al', 'una', 'son', 'par', 'sea', 'sin', 'cm', 'mod', 'vez', 'ni']);
+const CORTAS = new Set(['y', 'o', 'a', 'e', 'es', 'por', 'con', 'de', 'un', 'la', 'el', 'si', 'no', 'en', 'que', 'los', 'las', 'del', 'al', 'una', 'son', 'par', 'sea', 'sin', 'cm', 'mod', 'vez', 'ni', 'eje', 'ejes', 'lado', 'da']);
 const ROMANAS = new Set(['VR', 'PR']);
 const UNIDADES = new Set(['rad', 'cm', 'mm', 'km', 'dm']);   // unidades de varias letras, en redonda
-const FUNCIONES = new Set(['sen', 'cos', 'tan', 'sec', 'cosec', 'csc', 'cot', 'arcsen', 'arccos', 'arctan', 'log', 'ln', 'lím', 'máx', 'mín']);   // se escriben en redonda: sen x, tan α   // nombres de fórmulas que no son producto de variables
+const FUNCIONES = new Set(['sen', 'cos', 'tan', 'sec', 'cosec', 'csc', 'cot', 'arcsen', 'arccos', 'arctan', 'log', 'ln', 'lím', 'máx', 'mín', 'cis', 'Arg', 'arg', 'Re', 'Im']);   // se escriben en redonda: sen x, tan α   // nombres de fórmulas que no son producto de variables
 const esPalabra = v => v.length >= 4 || CORTAS.has(v.toLowerCase());
 
 // ---------------------------------------------------------------- análisis: texto -> lista de piezas
@@ -39,6 +39,12 @@ function analizar(s) {
         out[out.length - 1][campo] = t;
         continue;
       }
+      else if (SUP[c] !== undefined && /^[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵏ]+√/.test(s.slice(i))) {   // raíz con índice: ³√(8i), ⁿ√ρ, ¹²√2
+        let idx = ''; while (s[i] !== '√') idx += SUP[s[i++]];
+        i++;
+        if (s[i] === '(') { i++; const h = lista(); i++; p = { t: 'raiz', idx, hijos: h }; }
+        else { let v = ''; while (i < s.length && /[0-9A-Za-zρ]/.test(s[i])) { v += s[i++]; if (/[A-Za-zρ]/.test(v)) break; } p = { t: 'raiz', idx, hijos: [{ t: /\d/.test(v) ? 'num' : 'var', v }] }; }
+      }
       else if (c === '√' || c === '∛') {
         const idx = c === '∛' ? 3 : 0;
         i++;
@@ -57,6 +63,7 @@ function analizar(s) {
       else if (c === ' ') { while (s[i] === ' ') i++; p = { t: 'esp' }; }
       else if (c === '/') { i++; p = { t: 'op', v: '/' }; }
       else { i++; p = { t: CORTE.has(c) ? 'op' : 'otro', v: c }; }
+      if (s[i] === '\u0304') { i++; p.barra = true; }   // z̄, ω̄: conjugado
       // exponentes y subíndices pegados
       let sup = '', sub = '';
       while (i < s.length && (SUP[s[i]] !== undefined || SUB[s[i]] !== undefined)) { if (SUP[s[i]] !== undefined) sup += SUP[s[i]]; else sub += SUB[s[i]]; i++; }
@@ -93,6 +100,7 @@ function pieza(p) {
     }
     case 'op': case 'otro': base = SIMB[p.v] !== undefined ? SIMB[p.v] : p.v === '!' ? '!' : p.v === '✔' ? '' : p.v.replace(/([%&#_{}$])/g, '\\$1'); break;
   }
+  if (p.barra) base = `\\overline{${base}}`;
   if (p.sub) base += `_{${p.sub}}`;
   if (p.v === 'Σ' && (p.subTex || p.supTex)) return `\\sum${p.subTex ? `_{${p.subTex}}` : ''}${p.supTex ? `^{${p.supTex}}` : ''} `;
   if (p.subTex) base += `_{${p.subTex}}`;
@@ -182,14 +190,14 @@ const desentidad = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&
 const esFormula = s => {
   const t = desentidad(s);
   if (/<[a-z]/i.test(s) || /[¿?¡]/.test(t)) return false;   // lleva etiquetas dentro o es una pregunta
-  if (/[A-Za-zÁÉÍÓÚáéíóúÑñ]{4,}/.test(t)) return false;
+  if (/[A-Za-zÁÉÍÓÚáéíóúÑñ]{4,}/.test(t.replace(/\b(arcsen|arccos|arctan|cosec)\b/g, ''))) return false;
   if (/^[A-Za-z]$/.test(t.trim())) return true;   // una variable sola: **k**
   return /[\d=+−·/√≥≤<>!⋯ℤℕ∈²³ⁿᵏʳ⁺⁻⁰¹⁴⁵⁶⁷⁸⁹()\[\]]/.test(t) && !/[.:]$/.test(t.trim());
 };
 
 // Amplía [a, b) a la fórmula completa que la rodea: símbolos, números, variables de una letra y espacios,
 // hasta una palabra (2 letras o más, o «y», «o», «a», «e» sueltas), una coma o punto seguidos de espacio, «:» …
-const MATE = /[0-9A-Za-z +\-−=≥≤<>·⋯…()\[\]²³ⁿᵏʳ⁺⁻⁰¹⁴⁵⁶⁷⁸⁹₀₁₂ₙₖ√!∈ℤℕ/α-ωϑϕ°]/;
+const MATE = /[0-9A-Za-z +\-−=≥≤<>·⋯…±|̄′()\[\]²³ⁿᵏʳ⁺⁻⁰¹⁴⁵⁶⁷⁸⁹₀₁₂ₙₖ√!∈ℤℕ/α-ωϑϕ°]/;
 const NEXOS = new Set(['y', 'o', 'a', 'e']);
 function ampliar(s, a0, b0, min) {
   const palabra = (j, paso) => {   // ¿empieza en j (hacia paso) una palabra?

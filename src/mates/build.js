@@ -18,7 +18,7 @@ const HERE = __dirname, ROOT = path.join(HERE, '../..');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const slugId = id => id.toLowerCase().replace(/·/g, '-').replace(/[^a-z0-9-]/g, '');
 const NIVEL = { 1: 'Nivel 1 · para empezar', 2: 'Nivel 2 · medio', 3: 'Nivel 3 · tipo examen' };
-const tagNivel = e => `<span class="tag nivel n${e.nivel}">${NIVEL[e.nivel]}</span>`;
+const tagNivel = e => `<span class="tag nivel n${e.nivel}">${NIVEL[e.nivel]}</span>${e.calculadora === 'no' ? '<span class="tag sincalc">Sin calculadora</span>' : ''}`;
 
 // ---------------------------------------------------------------- lectura
 function leer(file) {
@@ -69,11 +69,22 @@ let porId = {};
 
 // ---------------------------------------------------------------- Markdown -> HTML
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
-const enlazar = (html, up, propio) => html.replace(/\bD\d{1,2}·\d{1,2}\b/g, id => porId[id] && id !== propio ? `<a href="${up}${porId[id]}">${id}</a>` : id);
+const enlazar = (html, up, propio) => html.replace(/(<svg[\s\S]*?<\/svg>)|(<[^>]*>)|([^<]+)/g, (m, svg, tag, txt) => svg || tag ? m : txt.replace(/\b(?:[DL]\d{1,2}·\d{1,2}[a-h]?|H\d{1,2}[a-h]?)\b/g, id => porId[id] && id !== propio ? `<a href="${up}${porId[id]}">${id}</a>` : id));
 const widgetHtml = (tipo, cfg = '{}') => {
   try { JSON.parse(cfg); } catch (e) { throw new Error(`widget ${tipo}: configuración JSON mal escrita: ${cfg}`); }
   return `<div class="widget" data-w="${tipo}" data-cfg="${esc(cfg)}"><p class="w-msg"><em>Este simulador se abre al cargar la página en el navegador.</em></p></div>`;
 };
+
+// Notación con subíndices y exponentes escritos a mano (8_(60°), ρ_α, e^(iθ)):
+//   - dentro de **…**, se escapan los _ para que Markdown no los tome por cursiva;
+//   - fuera, cada trozo con _( o ^( se pone en negrita para que se componga como fórmula.
+const PIEZA = /(^|[\s(¿¡])([^\s*|`]*?[_^]\((?:[^()]|\([^()]*\))*\)[^\s*|,.;:`]*)/g;
+function notacion(md) {
+  return md.split('\n').map(l => {
+    if (/^\s*(\[\[|@@FIG|<)/.test(l)) return l;
+    return l.split('**').map((t, i) => i % 2 ? t.replace(/_/g, '\\_') : t.replace(PIEZA, (_, a, f) => `${a}**${f.replace(/_/g, '\\_')}**`)).join('**');
+  }).join('\n');
+}
 function render(md, { up = '', extra = {}, propio = '' } = {}) {
   const heads = [], figs = [];
   // figuras en una línea propia: [[figura:tipo|{json}|pie]] (visible) o [[dibujo:tipo|{json}|pie]] (oculta tras «Ver mi dibujo»)
@@ -84,7 +95,7 @@ function render(md, { up = '', extra = {}, propio = '' } = {}) {
     figs.push(modo === 'dibujo' ? `<details class="dibujo"><summary>Ver mi dibujo</summary>${svg}</details>` : svg);
     return `\n@@FIG${figs.length - 1}@@\n`;
   });
-  let html = marked.parse(md, { gfm: true });
+  let html = marked.parse(notacion(md), { gfm: true });
   html = html.replace(/<p>@@FIG(\d+)@@<\/p>/g, (_, n) => figs[+n]);
   for (const k in extra) html = html.replace(`<p>[[${k}]]</p>`, extra[k]);
   html = html.replace(/<p>\[\[widget:(\w+)(?:\|([\s\S]*?))?\]\]<\/p>/g, (_, t, c) => widgetHtml(t, (c || '{}').replace(/&quot;/g, '"').replace(/&amp;/g, '&')));
@@ -110,7 +121,7 @@ function render(md, { up = '', extra = {}, propio = '' } = {}) {
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
   return { html: enlazar(html, up, propio), heads };
 }
-const inline = md => marked.parseInline(md);
+const inline = md => marked.parseInline(notacion(md));
 
 // ---------------------------------------------------------------- página
 function page(S, { title, h1, eyebrow, desc, body, toc, depth, current, crumbs, pager, ico = '' }) {
@@ -148,7 +159,7 @@ ${body}
   </div>
   <footer>Material de repaso del ${esc(S.tema.titulo)}. Abre las páginas en el navegador (ordenador, tableta o móvil): las fórmulas, los simuladores y las pistas necesitan la web, no la vista previa de WhatsApp o de Archivos.</footer>
 </div>
-${js ? `<script src="${up}assets/mates/mates.js" defer></script>\n` : ''}${S.tema.id !== 't1' && /data-w=/.test(body) ? `<script src="${up}assets/mates/figuras.js" defer></script>\n<script src="${up}assets/mates/trig.js" defer></script>\n` : ''}</body>
+${js ? `<script src="${up}assets/mates/mates.js" defer></script>\n` : ''}${S.tema.id !== 't1' && /data-w=/.test(body) ? `<script src="${up}assets/mates/figuras.js" defer></script>\n<script src="${up}assets/mates/${S.tema.id === 't2' ? 'trig' : 'complejos'}.js" defer></script>\n` : ''}</body>
 </html>
 `);
 }
@@ -171,7 +182,7 @@ function construir(S) {
     const apartados = `<div class="grid-cats">${cats.map(c => `<a class="card" href="${href(c, up)}"><span class="n grid-paper">${icono(c.icono)}</span><span><h3>${c.n} · ${c.nombre}</h3><p>${c.desc}</p></span></a>`).join('')}<a class="card" href="ejercicios/"><span class="n grid-paper">${icono('ejercicios')}</span><span><h3>Ejercicios</h3><p>${Resumen}, de menos a más y con pistas paso a paso.</p></span></a></div>`;
     const filas = cats.filter(c => c.ejercicios.length).map(c => `<tr class="grupo"><th colspan="3"><a href="${c.slug}/">${c.n} · ${esc(c.nombre)}</a></th></tr>` + c.ejercicios.map(e =>
       `<tr><td><a href="ejercicios/${e.slug}/">${e.id}</a></td><td>${e.nivel}</td><td>${inline(e.pide || e.titulo)}</td></tr>`).join('')).join('');
-    const indice = `<p>${Resumen}. Los nuevos llevan una letra (${[...new Set(todos.filter(e => e.nuevo).map(e => e.id.replace(/\d+$/, '')))].join(', ')}); los de las diapositivas, «D33·1» = diapositiva 33, ejercicio 1. Nivel 1: para empezar; 2: medio; 3: tipo examen.</p>
+    const indice = `<p>${Resumen}. Los nuevos llevan una letra (${[...new Set(todos.filter(e => e.nuevo).map(e => e.id.replace(/\d+$/, '')))].join(', ')}); ${mapa.fuentes || 'los de las diapositivas, «D33·1» = diapositiva 33, ejercicio 1.'} Nivel 1: para empezar; 2: medio; 3: tipo examen.</p>
 <div class="table-wrap indice"><table><thead><tr><th>Ejercicio</th><th>Nivel</th><th>Qué se pide</th></tr></thead><tbody>${filas}</tbody></table></div>`;
     const r = render(mapa.intro, { up, extra: { apartados, indice } });
     const primera = cats.find(c => !c.enlace);

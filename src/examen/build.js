@@ -14,10 +14,10 @@ const PAGINAS = [
     lead: 'Elige los apartados y cuántos ejercicios quieres. Cada examen tiene datos nuevos, la puntuación sobre 10 y la solución paso a paso de cada ejercicio, con la simulación de esos mismos datos.',
     nota: 'Toma g = 9,8 m/s². Explica cada paso: el dibujo con las fuerzas, la ley que aplicas, las ecuaciones y las unidades.',
     pie: 'Material de estudio. Si el enunciado no da g, se usa 9,8 m/s². El enlace de cada examen lo vuelve a abrir igual, con los mismos datos.' },
-  { materia: 'matematicas', out: 'examen/matematicas/index.html', up: '../../', ficheros: ['mates-t1.js', 'mates-t2.js'], katex: true,
+  { materia: 'matematicas', out: 'examen/matematicas/index.html', up: '../../', ficheros: ['mates-t1.js', 'mates-t2.js', 'mates-t3.js'], katex: true,
     titulo: 'Generador de exámenes · Matemáticas', h2: 'Examen de Matemáticas', ruta: 'Examen de Matemáticas',
     desc: 'Exámenes de Matemáticas (Tema 1: sucesiones, demostraciones, recuento y binomio; Tema 2: geometría y trigonometría) con datos aleatorios, puntuación y soluciones paso a paso.',
-    lead: 'Temas 1 y 2. Elige las secciones y apartados y cuántos ejercicios quieres: cada examen tiene datos nuevos, la puntuación sobre 10 y la solución paso a paso de cada ejercicio, con el porqué de cada paso.',
+    lead: 'Temas 1, 2 y 3. Elige las secciones y apartados y cuántos ejercicios quieres: cada examen tiene datos nuevos, la puntuación sobre 10 y la solución paso a paso de cada ejercicio, con el porqué de cada paso.',
     nota: 'Explica cada paso: qué método usas y por qué. Da los resultados exactos (fracciones, raíces) salvo que se pida una aproximación.',
     pie: 'Material de estudio. Los tipos de ejercicio siguen los de las diapositivas y los ejercicios propuestos. El enlace de cada examen lo vuelve a abrir igual, con los mismos datos.' },
 ];
