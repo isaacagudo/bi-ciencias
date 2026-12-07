@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../assets/base.css">
+<script src="../../assets/tema.js"></script>
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <style>
 :root{--c-a:#7b4fd6;--c-k:#b4407e;--axis:#8793a6}
@@ -289,8 +290,11 @@ html{scroll-behavior:smooth}
 .chu-f strong{font-weight:600}
 .chu-pie{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:7px;border-top:1px dashed color-mix(in srgb,var(--chu-c) 35%,var(--rule));font-size:12.5px;font-weight:700;color:var(--chu-c)}
 .chuleta.repaso .chu-cuerpo{filter:blur(6px);opacity:.5;user-select:none}
-.chuleta.repaso .chu-nota:hover .chu-cuerpo,.chuleta.repaso .chu-nota:focus-visible .chu-cuerpo,.chuleta.repaso .chu-nota.vista .chu-cuerpo{filter:none;opacity:1;user-select:auto}
-@media (hover:none){.chuleta.repaso .chu-nota:hover .chu-cuerpo{filter:blur(6px);opacity:.5}.chuleta.repaso .chu-nota.vista .chu-cuerpo{filter:none;opacity:1}}
+.chuleta.repaso .chu-nota{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.chuleta.repaso .chu-nota:hover .chu-cuerpo,.chuleta.repaso .chu-nota:focus-visible .chu-cuerpo,.chuleta.repaso .chu-nota.vista .chu-cuerpo,.chuleta.repaso .chu-nota.mirando .chu-cuerpo{filter:none;opacity:1}
+.chuleta.repaso .chu-nota.mirando{transform:translateY(-4px) rotate(.5deg) scale(1.02);box-shadow:0 16px 30px -10px rgba(23,32,44,.4);z-index:2}
+.chuleta.deslizando .chu-nota{transition:transform .1s ease,box-shadow .1s ease}
+@media (hover:none){.chuleta.repaso .chu-nota:hover .chu-cuerpo{filter:blur(6px);opacity:.5}.chuleta.repaso .chu-nota.vista .chu-cuerpo,.chuleta.repaso .chu-nota.mirando .chu-cuerpo{filter:none;opacity:1}}
 @media print{
   .chuleta{break-inside:avoid}
   body.solo-chuleta .page>*:not(.chuleta){display:none!important}
@@ -320,7 +324,7 @@ html{scroll-behavior:smooth}
 <div><p class="eyebrow">Resumen visual</p><h2 id="chuleta-tit">Tema 1 · Secuencias, series y demostraciones, de un vistazo</h2><p class="chu-lead">Todo el tema en una pantalla. Pulsa una nota para ir a su sección.</p></div>
 <div class="chu-ctl"><button type="button" class="btn chu-repaso" aria-pressed="false" title="Tapa el contenido de las notas: intenta recordarlo y pulsa para comprobar"><span class="chu-sw" aria-hidden="true"></span>Modo repaso</button><button type="button" class="btn chu-imprimir" title="Imprime solo el mural en un A4 apaisado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v6H6zM4 9h16a2 2 0 0 1 2 2v6h-4v5H6v-5H2v-6a2 2 0 0 1 2-2zm4 8v3h8v-5H8zm10-5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Imprimir</button></div>
 </header>
-<p class="chu-aviso" hidden>Modo repaso: intenta recordar cada nota antes de destaparla. Un toque la destapa; el segundo te lleva a su página.</p>
+<p class="chu-aviso" hidden>Modo repaso: intenta recordar cada nota antes de destaparla. Un toque la destapa y el segundo te lleva a su página; en la tableta, deja el dedo quieto un instante y deslízalo por las notas, como con el ratón.</p>
 <ul class="chu-leyenda" aria-label="Colores"><li><i class="chu-amarillo"></i>Idea o concepto</li><li><i class="chu-azul"></i>Fórmulas y leyes</li><li><i class="chu-verde"></i>Ejemplos y casos</li><li><i class="chu-rojo"></i>Trucos para el examen</li><li><i class="chu-violeta"></i>Para practicar</li></ul>
 <div class="chu-mural">
 <a class="chu-nota chu-amarillo chu-ancho" href="#secciones" style="--giro:-0.6deg">
@@ -389,19 +393,49 @@ html{scroll-behavior:smooth}
 <script>
 (function () {
   var s = document.getElementById('chuleta'); if (!s) return;
-  var b = s.querySelector('.chu-repaso'), aviso = s.querySelector('.chu-aviso'), notas = s.querySelectorAll('.chu-nota'), clave = 'chuleta:repaso';
+  var b = s.querySelector('.chu-repaso'), aviso = s.querySelector('.chu-aviso'), mural = s.querySelector('.chu-mural'), notas = [].slice.call(s.querySelectorAll('.chu-nota')), clave = 'chuleta:repaso';
+  var enRepaso = function () { return s.classList.contains('repaso'); };
+  var marcar = function (clase, n) { notas.forEach(function (m) { m.classList.toggle(clase, m === n); }); };
   function modo(on) {
     s.classList.toggle('repaso', on); b.setAttribute('aria-pressed', String(on)); aviso.hidden = !on;
-    notas.forEach(function (n) { n.classList.remove('vista'); });
+    marcar('vista', null); marcar('mirando', null);
     try { localStorage.setItem(clave, on ? '1' : '0'); } catch (e) {}
   }
-  b.addEventListener('click', function () { modo(!s.classList.contains('repaso')); });
+  b.addEventListener('click', function () { modo(!enRepaso()); });
   try { if (localStorage.getItem(clave) === '1') modo(true); } catch (e) {}
+  // Clic o toque: la primera vez destapa esa nota (y tapa la que estuviera abierta); la segunda, navega
+  var sinClic = false;
   notas.forEach(function (n) {
     n.addEventListener('click', function (e) {
-      if (s.classList.contains('repaso') && !n.classList.contains('vista')) { e.preventDefault(); n.classList.add('vista'); }
+      if (!enRepaso()) return;
+      if (sinClic) { e.preventDefault(); return; }
+      if (!n.classList.contains('vista')) { e.preventDefault(); marcar('vista', n); }
     });
   });
+  mural.addEventListener('click', function (e) { if (enRepaso() && !e.target.closest('.chu-nota')) marcar('vista', null); });
+  // Pantalla táctil: dejar el dedo quieto un momento y deslizarlo destapa la nota que hay debajo, como el ratón;
+  // al soltar se vuelve a tapar. Un deslizamiento rápido sigue moviendo la página.
+  var t0 = null;
+  var bajo = function (x, y) { var el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.chu-nota') : null; };
+  mural.addEventListener('touchstart', function (e) {
+    if (!enRepaso() || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    t0 = { x: t.clientX, y: t.clientY, mira: false, movido: false };
+    t0.reloj = setTimeout(function () { if (t0 && !t0.movido) { t0.mira = true; s.classList.add('deslizando'); marcar('vista', null); marcar('mirando', bajo(t0.x, t0.y)); } }, 160);
+  }, { passive: true });
+  mural.addEventListener('touchmove', function (e) {
+    if (!t0) return;
+    var t = e.touches[0];
+    if (t0.mira) { if (e.cancelable) e.preventDefault(); marcar('mirando', bajo(t.clientX, t.clientY)); return; }
+    if (Math.abs(t.clientX - t0.x) > 8 || Math.abs(t.clientY - t0.y) > 8) { t0.movido = true; clearTimeout(t0.reloj); }
+  }, { passive: false });
+  var fin = function () {
+    if (!t0) return;
+    clearTimeout(t0.reloj);
+    if (t0.mira) { marcar('mirando', null); s.classList.remove('deslizando'); sinClic = true; setTimeout(function () { sinClic = false; }, 450); }
+    t0 = null;
+  };
+  mural.addEventListener('touchend', fin); mural.addEventListener('touchcancel', fin);
   s.querySelector('.chu-imprimir').addEventListener('click', function () {
     var st = document.createElement('style'); st.textContent = '@page{size:A4 landscape;margin:9mm}';
     document.head.appendChild(st); document.body.classList.add('solo-chuleta');

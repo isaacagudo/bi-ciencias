@@ -14,15 +14,15 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#0e1218; --sheet:#151b24; --grid:#1f2733; --ink:#e7ebf1; --ink-2:#a3aec0; --rule:#2b3544;
-    --plane:#1c2431; --plane-edge:#62718b;
+    --paper:#171d26; --sheet:#202833; --grid:#2b3442; --ink:#eef1f6; --ink-2:#b4bdcc; --rule:#3a4556;
+    --plane:#2a3444; --plane-edge:#71809a;
     --c-p:#86a6ff; --c-n:#45d2a3; --c-fr:#ff7f6f; --c-v:#f2b74b; --c-a:#b39bff; --c-k:#f08cc0; --hl:rgba(255,212,0,.2);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0e1218; --sheet:#151b24; --grid:#1f2733; --ink:#e7ebf1; --ink-2:#a3aec0; --rule:#2b3544;
-  --plane:#1c2431; --plane-edge:#62718b;
+  --paper:#171d26; --sheet:#202833; --grid:#2b3442; --ink:#eef1f6; --ink-2:#b4bdcc; --rule:#3a4556;
+  --plane:#2a3444; --plane-edge:#71809a;
   --c-p:#86a6ff; --c-n:#45d2a3; --c-fr:#ff7f6f; --c-v:#f2b74b; --c-a:#b39bff; --c-k:#f08cc0; --hl:rgba(255,212,0,.2);
   color-scheme:dark;
 }
@@ -57,3 +57,11 @@ h3{font-family:var(--f-display);font-weight:700;font-size:1.05rem;margin:0}
 .ico .ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ico .p{stroke:var(--c-p)} .ico .n{stroke:var(--c-n)} .ico .fr{stroke:var(--c-fr)} .ico .v{stroke:var(--c-v)} .ico .a{stroke:var(--c-a)} .ico .k{stroke:var(--c-k)} .ico .i{stroke:var(--ink)} .ico .q{stroke:var(--ink-2)}
 .ico .fp{fill:var(--c-p)} .ico .fn{fill:var(--c-n)} .ico .ffr{fill:var(--c-fr)} .ico .fv{fill:var(--c-v)} .ico .fa{fill:var(--c-a)} .ico .fk{fill:var(--c-k)} .ico .fi{fill:var(--ink)} .ico .fq{fill:var(--ink-2)}
+
+/* botón de modo claro u oscuro (assets/tema.js): al final de la barra de ruta */
+.btn-tema{margin-left:auto;appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:3px 11px 3px 8px;min-height:30px;font:600 12.5px var(--f-body);cursor:pointer}
+.btn-tema:hover{border-color:var(--ink-2)}
+.btn-tema svg{width:16px;height:16px;fill:currentColor}
+.btn-tema.flota{position:fixed;top:10px;right:10px;z-index:50;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media (max-width:420px){.btn-tema span{display:none}.btn-tema{padding:3px 7px}}
+@media print{.btn-tema{display:none}}

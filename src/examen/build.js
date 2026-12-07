@@ -159,7 +159,8 @@ const html = `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="${P.up}assets/base.css">${P.katex ? `\n<link rel="stylesheet" href="${P.up}assets/katex/katex.min.css">` : ''}
+<link rel="stylesheet" href="${P.up}assets/base.css">
+<script src="${P.up}assets/tema.js"></script>${P.katex ? `\n<link rel="stylesheet" href="${P.up}assets/katex/katex.min.css">` : ''}
 <style>${CSS}${P.katex ? require('../comun/figuras.js').CSS : ''}</style>
 </head>
 <body>

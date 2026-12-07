@@ -143,6 +143,7 @@ function page({ title, eyebrow, desc, body, toc, depth, current, crumbs, widgets
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="${up}assets/base.css">
+<script src="${up}assets/tema.js"></script>
 <style>${CSS}${antes ? CHU.CSS : ''}</style>
 </head>
 <body>
