@@ -53,6 +53,8 @@ const ICONOS = {
   binomio: glifo('(a+b)ⁿ', 24, 'n'),
 
 
+  // comunes: chuleta visual
+  trampa: `<path d="M48 10 L84 64 H12 Z" style="fill:color-mix(in srgb,var(--c-fr) 16%,transparent);stroke:var(--c-fr);stroke-width:3;stroke-linejoin:round"/><line x1="48" y1="28" x2="48" y2="46" style="stroke:var(--c-fr);stroke-width:5;stroke-linecap:round"/><circle cx="48" cy="55" r="3.4" style="fill:var(--c-fr)"/>`,
   // Tema 3 · Números complejos
   parabola: `<line x1="8" y1="46" x2="88" y2="46" style="stroke:var(--ink-2);stroke-width:1.6"/><path d="M14 10 Q48 90 82 10" style="fill:none;stroke:var(--c-p);stroke-width:2.6"/><circle cx="29" cy="46" r="3.6" style="fill:var(--c-fr)"/><circle cx="67" cy="46" r="3.6" style="fill:var(--c-fr)"/>`,
   completar: glifo('(x + ½b)²', 15, 'n'),

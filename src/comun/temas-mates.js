@@ -7,7 +7,7 @@ const hayExamen = () => fs.existsSync(path.join(__dirname, '../../examen/matemat
 function crear(T) {
   T.existe = existe;
   // Fila de navegación entre secciones. up = ruta hasta la raíz de la web; actual = slug de la sección. Las que aún no existen, sin enlace
-  T.nav = (up, actual) => `<nav class="tema-nav" aria-label="Secciones del ${T.corto}"><span class="lbl">${T.corto}</span>${T.secciones.map(s =>
+  T.nav = (up, actual) => `<nav class="tema-nav" aria-label="Secciones del ${T.corto}"><span class="lbl">${T.corto}</span>${existe(`tema-${T.num}`) || actual === `tema-${T.num}` ? `<a class="res" href="${up}temas/tema-${T.num}/"${actual === `tema-${T.num}` ? ' aria-current="true"' : ''}>Resumen</a>` : ''}${T.secciones.map(s =>
     s.slug === actual || existe(s.slug) ? `<a href="${up}temas/${s.slug}/"${s.slug === actual ? ' aria-current="true"' : ''}>${s.num} · ${s.corto}</a>` : `<span class="pronto" title="Próximamente">${s.num} · ${s.corto}</span>`).join('')}${hayExamen() ? `<a class="ex" href="${up}examen/matematicas/?temas=${T.examen}">Examen</a>` : ''}</nav>`;
   return T;
 }
@@ -49,6 +49,7 @@ TEMAS.css = `.tema-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14
 .tema-nav a:hover{color:var(--ink);text-decoration:underline}
 .tema-nav a[aria-current]{color:var(--ink);font-weight:700}
 .tema-nav a.ex{margin-left:auto;font-weight:700;color:var(--c-p)}
+.tema-nav a.res{font-weight:700;color:var(--c-v)}
 .tema-nav .pronto{color:var(--ink-2);opacity:.55;white-space:nowrap}`;
 TEMAS.css && TEMAS.forEach(T => { T.css = TEMAS.css; });
 module.exports = TEMAS;

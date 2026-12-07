@@ -201,6 +201,25 @@ En `geo`, `ejes.ky` divide las y para que una parábola alta quepa (las coordena
 
 Simuladores (`assets/mates/complejos.js`; en Node exporta `polar`, `raices`, `clasificar` y `bin`): `argand`, `potenciasi`, `operacion` (suma, producto y cociente), `raicesn`, `parabola` y `sistema2`. El `ruffini` del Tema 1 también sirve.
 
+## Resumen visual de cada tema (chuleta)
+
+Mural de notas al principio de cada tema: las ideas, las fórmulas clave, las trampas de examen y por dónde practicar, que también sirve de índice (cada nota lleva a su sección o apartado). Tiene «Modo repaso» (tapa el contenido de las notas; un toque las destapa y el segundo navega; se recuerda en el navegador) e «Imprimir» (solo el mural, A4 apaisado). Componente común en `src/comun/chuleta.js`.
+
+- Matemáticas: una página por tema en `temas/tema-N/`, generada desde `src/mates/resumenes/tN.md` (cabecera con `desc`, el bloque de la chuleta y debajo Markdown libre, como los errores de todo el tema). Sale como «Resumen» en la fila de secciones del tema y como primera tarjeta del tema en la portada. En la chuleta, `{examen}` y `{ejercicios}` se sustituyen solos.
+- Física: el bloque va al principio del mapa del tema (`src/energia/contenido/00-mapa.md`).
+- El mismo bloque en el mapa de una sección de Matemáticas daría un mini resumen de la sección (`src/mates/build.js` ya lo admite).
+
+```
+::: chuleta
+[amarillo ancho] icono · Título corto → #id-en-esta-pagina
+- viñeta corta (como mucho 4, de unas 12 palabras)
+= fórmula clave (una por línea; en Matemáticas se compone con KaTeX)
+[azul] icono · Otra nota → ../seccion/apartado
+:::
+```
+
+Colores: amarillo (idea), azul (fórmulas), verde (ejemplos y casos), rojo (trampas), violeta (practicar); «ancho» ocupa dos columnas. Para que el mural no deje huecos con 4 columnas, conviene que las notas sumen un múltiplo de 4 (las anchas cuentan 2). El icono es una clave de `src/iconos.js` (`trampa` para las trampas).
+
 ## Generador de exámenes (`examen/`, `assets/examen/`)
 
 Hay una página por materia, generadas por `src/examen/build.js` (lista `PAGINAS`): `examen/` (Física) y `examen/matematicas/` (Matemáticas, con los patrones en `assets/examen/mates-t1.js`, `mates-t2.js` y `mates-t3.js`, un «tema» del generador por sección y las fórmulas en TeX compuestas con KaTeX en el navegador). Un tema se registra con `materia` (por defecto `fisica`) para salir en su página. Antes de subir cambios en los patrones de matemáticas, comprobar cientos de casos por patrón en Node (cada solución devuelve `val`).

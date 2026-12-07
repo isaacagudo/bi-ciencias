@@ -12,6 +12,7 @@ const { icono } = require('../iconos.js');
 const CSS = require('../comun/estilos.js') + require('../comun/estilos-mates.js') + require('../comun/figuras.js').CSS;
 const TEMAS = require('../comun/temas-mates.js');
 const { mates, errores } = require('../comun/mates.js');
+const CHU = require('../comun/chuleta.js');
 const FIG = require('../comun/figuras.js');
 
 const HERE = __dirname, ROOT = path.join(HERE, '../..');
@@ -124,7 +125,7 @@ function render(md, { up = '', extra = {}, propio = '' } = {}) {
 const inline = md => marked.parseInline(notacion(md));
 
 // ---------------------------------------------------------------- página
-function page(S, { title, h1, eyebrow, desc, body, toc, depth, current, crumbs, pager, ico = '' }) {
+function page(S, { title, h1, eyebrow, desc, body, toc, depth, current, crumbs, pager, ico = '', antes = '', sinChips = false }) {
   const up = '../'.repeat(depth), base = up + `temas/${S.slug}/`;
   const chips = `<a href="${base}"${current === '' ? ' aria-current="page"' : ''}>${icono('mapa')}Mapa</a><a class="ej" href="${base}ejercicios/"${current === 'ejercicios' ? ' aria-current="page"' : ''}>${icono('ejercicios')}Ejercicios</a>` +
     S.cats.map(c => `<a href="${c.enlace ? up + c.enlace : `${base}${c.slug}/`}"${current === c.slug ? ' aria-current="page"' : ''}>${icono(c.icono)}${c.n} · ${c.corto}</a>`).join('');
@@ -142,14 +143,15 @@ function page(S, { title, h1, eyebrow, desc, body, toc, depth, current, crumbs, 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="${up}assets/base.css">
 <link rel="stylesheet" href="${up}assets/katex/katex.min.css">
-<style>${CSS}</style>
+<style>${CSS}${antes ? CHU.CSS : ''}</style>
 </head>
 <body>
 <div class="page">
   <nav class="crumbs" aria-label="Ruta"><a href="${up}">BI Ciencias</a><span aria-hidden="true">›</span><a href="${up}#matematicas">Matemáticas</a>${crumbs.map(([t, h]) => `<span aria-hidden="true">›</span>${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join('')}</nav>
   ${S.tema.nav(up, S.slug)}
   <header class="top${ico ? ' con-ico' : ''}">${ico ? `<div class="ico-top grid-paper">${icono(ico)}</div>` : ''}<div class="txt"><div class="eyebrow">${esc(eyebrow)}</div><h1>${h1 || esc(title)}</h1>${desc ? `<p class="lead">${esc(desc)}</p>` : ''}</div></header>
-  <nav class="cats" aria-label="Apartados de la sección">${chips}</nav>
+  ${sinChips ? '' : `<nav class="cats" aria-label="Apartados de la sección">${chips}</nav>`}
+  ${antes}
   <div class="layout">
     <main class="doc">
 ${body}
@@ -184,9 +186,13 @@ function construir(S) {
       `<tr><td><a href="ejercicios/${e.slug}/">${e.id}</a></td><td>${e.nivel}</td><td>${inline(e.pide || e.titulo)}</td></tr>`).join('')).join('');
     const indice = `<p>${Resumen}. Los nuevos llevan una letra (${[...new Set(todos.filter(e => e.nuevo).map(e => e.id.replace(/\d+$/, '')))].join(', ')}); ${mapa.fuentes || 'los de las diapositivas, «D33·1» = diapositiva 33, ejercicio 1.'} Nivel 1: para empezar; 2: medio; 3: tipo examen.</p>
 <div class="table-wrap indice"><table><thead><tr><th>Ejercicio</th><th>Nivel</th><th>Qué se pide</th></tr></thead><tbody>${filas}</tbody></table></div>`;
-    const r = render(mapa.intro, { up, extra: { apartados, indice } });
+    const chu = CHU.extraer(mapa.intro);
+    const r = render(chu.md, { up, extra: { apartados, indice } });
+    const antes = chu.notas ? CHU.html(chu.notas, { titulo: mapa.titulo, icono, inline: x => inline(x),
+      href: n => { const c = cats.find(c => c.slug === n.destino.replace(/\/$/, '')); return c && c.enlace ? up + c.enlace : null; },
+      etiqueta: n => { const k = cats.findIndex(c => c.slug === n.destino.replace(/\/$/, '')); return k >= 0 ? `Apartado ${k + 1}` : null; } }) : '';
     const primera = cats.find(c => !c.enlace);
-    escribir('', page(S, { title: TIT, eyebrow: mapa.eyebrow, desc: mapa.desc, body: r.html, toc: r.heads, depth: 2, current: '', ico: mapa.icono,
+    escribir('', page(S, { title: TIT, eyebrow: mapa.eyebrow, desc: mapa.desc, body: r.html, antes, toc: (antes ? [{ id: 'chuleta', txt: 'Resumen visual' }] : []).concat(r.heads), depth: 2, current: '', ico: mapa.icono,
       crumbs: [[`${S.num} · ${S.corto}`, null]], pager: pagerHtml(null, { href: `${primera.slug}/`, txt: primera.nombre }) }));
   }
   // apartados
@@ -251,6 +257,34 @@ ${e.resultado ? `<details class="res"><summary><span class="n">Resultado</span><
 }
 SECC.filter(S => lista.includes(S.slug)).forEach(construir);
 
+// ---------------------------------------------------------------- resumen visual de cada tema: temas/tema-N/
+// Fuente: src/mates/resumenes/tN.md (cabecera con desc, bloque «::: chuleta» y, debajo, Markdown libre).
+// En la chuleta, {examen} y {ejercicios} se sustituyen por los temas del generador y el número de ejercicios del tema.
+const resumenSlug = T => `tema-${T.num}`;
+for (const T of TEMAS) {
+  const src = path.join(HERE, 'resumenes', `${T.id}.md`);
+  if (!fs.existsSync(src)) continue;
+  const txt = fs.readFileSync(src, 'utf8'), m = txt.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = {}; for (const l of m[1].split('\n')) { const i = l.indexOf(':'); meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }
+  const secs = SECC.filter(S => S.tema.id === T.id);
+  let nEj = secs.reduce((a, S) => a + S.todos.length, 0);
+  if (T.id === 't1') nEj += fs.readdirSync(path.join(HERE, '../induccion/contenido')).reduce((a, f) => a + (fs.readFileSync(path.join(HERE, '../induccion/contenido', f), 'utf8').match(/^=== /gm) || []).length, 0);
+  const chu = CHU.extraer(m[2].replace(/\{examen\}/g, T.examen).replace(/\{ejercicios\}/g, nEj));
+  const up = '../../', S0 = { slug: resumenSlug(T), cats: [], mapa: { titulo: T.titulo }, tema: T };
+  porId = porTema[T.id] || {};
+  const r = render(chu.md, { up });
+  const antes = CHU.html(chu.notas, { titulo: T.titulo, icono, inline: x => inline(x), lead: 'Todo el tema en una pantalla. Pulsa una nota para ir a su sección.',
+    etiqueta: n => { const sl = (n.destino.match(/^\.\.\/([^/#?]+)/) || [])[1], s = T.secciones.find(x => x.slug === sl); return s ? `Sección ${s.num}` : sl === 'induccion' ? 'Sección 2' : null; } });
+  const tarjetas = secs.map(S => `<a class="card" href="../${S.slug}/"><span class="n grid-paper">${icono(S.mapa.icono)}</span><span><h3>${S.num} · ${esc(S.mapa.titulo)}</h3><p>${S.mapa.portada || S.mapa.desc}</p></span></a>`).join('') +
+    `<a class="card" href="${up}examen/matematicas/?temas=${T.examen}"><span class="n grid-paper">${icono('examen')}</span><span><h3>Generar un examen</h3><p>Ejercicios de las secciones que elijas, con datos nuevos y la solución paso a paso.</p></span></a>`;
+  const body = `<h2 id="secciones">Las secciones del tema</h2>\n<div class="grid-cats">${tarjetas}</div>\n${r.html}`;
+  const f = path.join(ROOT, 'temas', resumenSlug(T), 'index.html');
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, page(S0, { title: `${T.titulo} · Resumen`, h1: esc(T.titulo), eyebrow: `Matemáticas · ${T.corto} · Resumen visual`, desc: meta.desc, body, antes, sinChips: true,
+    toc: [{ id: 'chuleta', txt: 'Resumen visual' }, { id: 'secciones', txt: 'Las secciones del tema' }].concat(r.heads), depth: 2, current: '', crumbs: [[`${T.corto} · Resumen`, null]], ico: 'mapa' }));
+  total++;
+}
+
 // ---------------------------------------------------------------- portada: un bloque por tema
 {
   const f = path.join(ROOT, 'index.html');
@@ -262,6 +296,7 @@ SECC.filter(S => lista.includes(S.slug)).forEach(construir);
   html = html.replace(/\s*<!-- tema:induccion -->[\s\S]*?<!-- \/tema:induccion -->/, '');   // inducción va ahora dentro del Tema 1
   for (const T of TEMAS) {
     const items = [];
+    if (fs.existsSync(path.join(ROOT, 'temas', resumenSlug(T), 'index.html'))) items.push(item(`temas/${resumenSlug(T)}/`, 'mapa', { txt: 'De un vistazo', cls: 'tema' }, 'Resumen visual del tema', 'Las ideas, las fórmulas clave y las trampas de examen de todo el tema en una pantalla, como índice para ir a cada sección.'));
     for (const s of T.secciones) {
       const S = SECC.find(x => x.slug === s.slug);
       if (S) items.push(item(`temas/${S.slug}/`, S.mapa.icono, { txt: `Sección ${S.num}`, cls: 'tema' }, S.mapa.titulo, S.mapa.portada || S.mapa.desc));

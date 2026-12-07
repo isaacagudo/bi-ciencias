@@ -4,6 +4,54 @@ titulo: Trabajo, potencia y energía
 eyebrow: Mapa del tema
 desc: Todos los ejercicios del tema por categorías: enunciados para practicar, resultados para comprobar y soluciones paso a paso con simulaciones.
 ---
+::: chuleta
+[amarillo ancho] mapa · ¿Qué herramienta uso? → #que-herramienta-uso
+- ¿Piden tiempo o aceleración? Dinámica (ΣF = m·a) y MRUA
+- ¿Velocidades, alturas, muelles o distancias? Trabajo y energía
+- Solo peso y muelles: se conserva la energía mecánica
+- Con rozamiento o fuerza aplicada: suma W nc con su signo
+[azul] trabajo · Trabajo de una fuerza → trabajo-de-una-fuerza
+- Cuenta solo la parte de F a lo largo del desplazamiento
+- φ < 90°: W > 0; φ > 90°: W < 0
+- F perpendicular al desplazamiento: W = 0
+= W = F·Δs·cos φ
+[verde] rozamiento · Rozamiento en horizontal → trabajo-con-rozamiento
+- Fuerza oblicua: primero N, con ΣFy = 0
+- Fr = μ·N, siempre contra el movimiento
+= W roz = −μ·N·d
+[azul] cinetica · Teorema de las fuerzas vivas → energia-cinetica
+- El trabajo de todas las fuerzas cambia la Ec
+- Frenadas, balas y fuerzas medias
+= W total = ½·m·v² − ½·m·v₀²
+[amarillo] conservacion · Conservación de la energía → conservacion
+- Solo trabajan el peso y los muelles
+- El nivel h = 0 lo eliges tú
+= Ec₀ + Ep₀ = Ec + Ep
+[azul] muelle · Muelles → muelles
+- x: lo que se estira o comprime, en metros
+- En la compresión máxima, v = 0
+= F = k·x · Ep = ½·k·x²
+[verde] plano · Planos inclinados → planos-inclinados
+- Sin otras fuerzas perpendiculares, N = m·g·cos α
+- El rozamiento resta al subir y al bajar
+= Ec₀ + Ep₀ + W nc = Ec + Ep
+[azul] potencia · Potencia y rendimiento → potencia-y-rendimiento
+- 1 CV ≈ 735 W; el consumo se mide en kWh
+- El rendimiento nunca pasa de 1 (100 %)
+= P = W/t = F·v · η = P útil/P total
+[amarillo] cuestiones · Cuestiones de teoría → cuestiones
+- Respuesta corta, razón física y un ejemplo
+- Signos del trabajo y qué fuerzas conservan la energía
+[rojo] trampa · Trampas de examen → #errores-frecuentes-con-los-signos-y-las-unidades
+- N no siempre vale m·g
+- W roz ya es negativo: no lo restes otra vez
+- En W roz va la distancia d, no la altura
+- Unidades del SI antes de sustituir: km/h ÷ 3,6
+[violeta] ejercicios · A practicar → ejercicios/
+- 67 ejercicios y cuestiones, con resultado y solución
+- Después, un examen con datos nuevos
+:::
+
 Todos los ejercicios de los apuntes del tema, ordenados en 8 categorías. Cada categoría tiene su **idea clave** (la teoría que hace falta) y **dos ejemplos resueltos** paso a paso con su simulación. El resto de los ejercicios está en la sección **[Ejercicios](ejercicios/)**, agrupados por temática y sin teoría en medio, junto con ejercicios nuevos para practicar más y los cuatro de Selectividad de planos inclinados: primero se intentan en la libreta y después se comprueban con «Ver solo el resultado» o con la solución paso a paso.
 
 Cómo se citan los ejercicios: **Teoría** = los que aparecen dentro de la teoría (1 a 19), **Ejercicios** = la lista de las páginas 10 y 11 (1 a 10), **Cuestiones** = «Cuestiones y ejercicios» de las páginas 11 y 12 (1 a 12) y **Repaso** = «Ejercicios de repaso» de la página 13 (1 a 5). Si el enunciado no da g, se usa **g = 9,8 m/s²**.

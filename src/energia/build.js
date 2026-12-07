@@ -121,9 +121,10 @@ const inline = md => marked.parseInline(md);
 
 // ---------------------------------------------------------------- estilos
 const CSS = require('../comun/estilos.js');
+const CHU = require('../comun/chuleta.js');
 
 // ---------------------------------------------------------------- plantilla de página
-function page({ title, eyebrow, desc, body, toc, depth, current, crumbs, widgets = [], pager, ico = '' }) {
+function page({ title, eyebrow, desc, body, toc, depth, current, crumbs, widgets = [], pager, ico = '', antes = '' }) {
   const up = '../'.repeat(depth), topic = '../'.repeat(depth - 2);
   const chips = `<a href="${topic}"${current === '' ? ' aria-current="page"' : ''}>${icono('mapa')}Mapa del tema</a><a class="ej" href="${topic}ejercicios/"${current === 'ejercicios' ? ' aria-current="page"' : ''}>${icono('ejercicios')}Ejercicios</a><a class="ej" href="${up}examen/?temas=energia">${icono('examen')}Examen</a>` +
     cats.map((c, i) => `<a href="${topic}${c.slug}/"${current === c.slug ? ' aria-current="page"' : ''}>${icono(c.icono)}${i + 1} · ${c.corto}</a>`).join('');
@@ -142,13 +143,14 @@ function page({ title, eyebrow, desc, body, toc, depth, current, crumbs, widgets
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="${up}assets/base.css">
-<style>${CSS}</style>
+<style>${CSS}${antes ? CHU.CSS : ''}</style>
 </head>
 <body>
 <div class="page">
   <nav class="crumbs" aria-label="Ruta"><a href="${up}">BI Ciencias</a><span aria-hidden="true">›</span><a href="${up}#fisica">Física</a>${crumbs.map(([t, h]) => `<span aria-hidden="true">›</span>${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join('')}</nav>
   <header class="top${ico ? ' con-ico' : ''}">${ico ? `<div class="ico-top grid-paper">${icono(ico)}</div>` : ''}<div class="txt"><div class="eyebrow">${esc(eyebrow)}</div><h1>${title}</h1>${desc ? `<p class="lead">${esc(desc)}</p>` : ''}</div></header>
   <nav class="cats" aria-label="Categorías del tema">${chips}</nav>
+  ${antes}
   <div class="layout">
     <main class="doc">
 ${body}
@@ -177,8 +179,11 @@ const indiceHtml = `<p>${cats.reduce((a, c) => a + c.ejercicios.length, 0)} ejer
 <label class="ver-res"><input type="checkbox"> Mostrar los resultados</label>
 <div class="table-wrap indice"><table><thead><tr><th>Ejercicio</th><th>Qué se pide</th><th>Resultado</th></tr></thead><tbody>${filas}</tbody></table></div>`;
 {
-  const r = render(mapa.intro, { base: '', extra: { categorias: catsHtml, indice: indiceHtml } });
-  const f = escribir('', page({ title: esc(mapa.titulo), eyebrow: mapa.eyebrow, desc: mapa.desc, body: r.html, toc: r.heads, depth: 2, current: '', ico: 'mapa',
+  const chu = CHU.extraer(mapa.intro);
+  const r = render(chu.md, { base: '', extra: { categorias: catsHtml, indice: indiceHtml } });
+  const antes = chu.notas ? CHU.html(chu.notas, { titulo: mapa.titulo, icono, inline, lead: 'Todo el tema en una pantalla. Pulsa una nota para ir a su apartado.',
+    etiqueta: n => { const k = cats.findIndex(c => c.slug === n.destino.replace(/\/$/, '')); return k >= 0 ? `Apartado ${k + 1}` : null; } }) : '';
+  const f = escribir('', page({ title: esc(mapa.titulo), eyebrow: mapa.eyebrow, desc: mapa.desc, body: r.html, antes, toc: (antes ? [{ id: 'chuleta', txt: 'Resumen visual' }] : []).concat(r.heads), depth: 2, current: '', ico: 'mapa',
     crumbs: [[TEMA, null]], pager: pagerHtml(null, { href: `${cats[0].slug}/`, txt: cats[0].nombre }) }));
   console.log(path.relative(process.cwd(), f));
 }
