@@ -42,11 +42,11 @@ desc: Todos los ejercicios del tema por categorías: enunciados para practicar, 
 [amarillo] cuestiones · Cuestiones de teoría → cuestiones
 - Respuesta corta, razón física y un ejemplo
 - Signos del trabajo y qué fuerzas conservan la energía
-[rojo] trampa · Trampas de examen → #errores-frecuentes-con-los-signos-y-las-unidades
-- N no siempre vale m·g
-- W roz ya es negativo: no lo restes otra vez
-- En W roz va la distancia d, no la altura
-- Unidades del SI antes de sustituir: km/h ÷ 3,6
+[rojo] trampa · Trucos para el examen → #errores-frecuentes-con-los-signos-y-las-unidades
+- Dibuja las fuerzas: N no siempre vale m·g
+- W roz ya lleva el signo menos: no lo restes otra vez
+- En W roz va la distancia recorrida, no la altura
+- Pasa a unidades del SI: km/h ÷ 3,6
 [violeta] ejercicios · A practicar → ejercicios/
 - 67 ejercicios y cuestiones, con resultado y solución
 - Después, un examen con datos nuevos

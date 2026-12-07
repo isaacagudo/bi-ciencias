@@ -107,4 +107,4 @@ Para ser divisible por 6 hay que ser par. ¿Puede ser par un producto de impares
 
 De hecho, falla siempre: el producto de impares es impar (como en el ejemplo del apartado 1), y un impar nunca es divisible por 2, ni por tanto por 6.
 
-> **Una trampa de examen.** El enunciado invita a demostrarlo, pero es falso. Por eso conviene probar siempre algún caso antes de empezar una demostración.
+> **Ojo en el examen.** El enunciado invita a demostrarlo, pero es falso. Por eso conviene probar siempre algún caso antes de empezar una demostración.

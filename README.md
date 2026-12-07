@@ -203,7 +203,7 @@ Simuladores (`assets/mates/complejos.js`; en Node exporta `polar`, `raices`, `cl
 
 ## Resumen visual de cada tema (chuleta)
 
-Mural de notas al principio de cada tema: las ideas, las fórmulas clave, las trampas de examen y por dónde practicar, que también sirve de índice (cada nota lleva a su sección o apartado). Tiene «Modo repaso» (tapa el contenido de las notas; un toque las destapa y el segundo navega; se recuerda en el navegador) e «Imprimir» (solo el mural, A4 apaisado). Componente común en `src/comun/chuleta.js`.
+Mural de notas al principio de cada tema: las ideas, las fórmulas clave, los trucos para el examen y por dónde practicar, que también sirve de índice (cada nota lleva a su sección o apartado). Tiene «Modo repaso» (tapa el contenido de las notas; un toque las destapa y el segundo navega; se recuerda en el navegador) e «Imprimir» (solo el mural, A4 apaisado). Componente común en `src/comun/chuleta.js`.
 
 - Matemáticas: una página por tema en `temas/tema-N/`, generada desde `src/mates/resumenes/tN.md` (cabecera con `desc`, el bloque de la chuleta y debajo Markdown libre, como los errores de todo el tema). Sale como «Resumen» en la fila de secciones del tema y como primera tarjeta del tema en la portada. En la chuleta, `{examen}` y `{ejercicios}` se sustituyen solos.
 - Física: el bloque va al principio del mapa del tema (`src/energia/contenido/00-mapa.md`).
@@ -218,7 +218,7 @@ Mural de notas al principio de cada tema: las ideas, las fórmulas clave, las tr
 :::
 ```
 
-Colores: amarillo (idea), azul (fórmulas), verde (ejemplos y casos), rojo (trampas), violeta (practicar); «ancho» ocupa dos columnas. Para que el mural no deje huecos con 4 columnas, conviene que las notas sumen un múltiplo de 4 (las anchas cuentan 2). El icono es una clave de `src/iconos.js` (`trampa` para las trampas).
+Colores: amarillo (idea), azul (fórmulas), verde (ejemplos y casos), rojo (trucos para el examen), violeta (practicar); «ancho» ocupa dos columnas. Para que el mural no deje huecos con 4 columnas, conviene que las notas sumen un múltiplo de 4 (las anchas cuentan 2). El icono es una clave de `src/iconos.js` (`trampa` para los trucos de examen).
 
 ## Generador de exámenes (`examen/`, `assets/examen/`)
 

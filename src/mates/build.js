@@ -296,7 +296,7 @@ for (const T of TEMAS) {
   html = html.replace(/\s*<!-- tema:induccion -->[\s\S]*?<!-- \/tema:induccion -->/, '');   // inducción va ahora dentro del Tema 1
   for (const T of TEMAS) {
     const items = [];
-    if (fs.existsSync(path.join(ROOT, 'temas', resumenSlug(T), 'index.html'))) items.push(item(`temas/${resumenSlug(T)}/`, 'mapa', { txt: 'De un vistazo', cls: 'tema' }, 'Resumen visual del tema', 'Las ideas, las fórmulas clave y las trampas de examen de todo el tema en una pantalla, como índice para ir a cada sección.'));
+    if (fs.existsSync(path.join(ROOT, 'temas', resumenSlug(T), 'index.html'))) items.push(item(`temas/${resumenSlug(T)}/`, 'mapa', { txt: 'De un vistazo', cls: 'tema' }, 'Resumen visual del tema', 'Las ideas, las fórmulas clave y los trucos para el examen de todo el tema en una pantalla, como índice para ir a cada sección.'));
     for (const s of T.secciones) {
       const S = SECC.find(x => x.slug === s.slug);
       if (S) items.push(item(`temas/${S.slug}/`, S.mapa.icono, { txt: `Sección ${S.num}`, cls: 'tema' }, S.mapa.titulo, S.mapa.portada || S.mapa.desc));

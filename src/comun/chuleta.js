@@ -5,16 +5,16 @@
 //   [azul] icono · Título corto → destino
 //   - viñeta corta (10-12 palabras como mucho)
 //   = fórmula clave (una por línea, en negrita al componer)
-//   [rojo ancho] aviso · Trampas de examen → #errores-tipicos
+//   [rojo ancho] trampa · Trucos para el examen → #errores-tipicos
 //   :::
 //
-// Colores: amarillo (idea o concepto), azul (fórmulas y leyes), verde (ejemplos y casos), rojo (errores y trampas),
+// Colores: amarillo (idea o concepto), azul (fórmulas y leyes), verde (ejemplos y casos), rojo (trucos para el examen),
 // violeta (practicar). «ancho» ocupa dos columnas. Destino: el slug de un apartado (otra página), «#id» (en esta
 // página, con desplazamiento suave) o una ruta relativa como «ejercicios/». El icono es una clave de src/iconos.js.
 // Uso: const { extraer, html, CSS } = require('../comun/chuleta.js')
 
-const ETIQUETA = { amarillo: 'Idea', azul: 'Fórmulas', verde: 'Ejemplo', rojo: '¡Ojo!', violeta: 'Practicar' };
-const LEYENDA = [['amarillo', 'Idea o concepto'], ['azul', 'Fórmulas y leyes'], ['verde', 'Ejemplos y casos'], ['rojo', 'Trampas de examen'], ['violeta', 'Para practicar']];
+const ETIQUETA = { amarillo: 'Idea', azul: 'Fórmulas', verde: 'Ejemplo', rojo: 'Truco', violeta: 'Practicar' };
+const LEYENDA = [['amarillo', 'Idea o concepto'], ['azul', 'Fórmulas y leyes'], ['verde', 'Ejemplos y casos'], ['rojo', 'Trucos para el examen'], ['violeta', 'Para practicar']];
 
 // separa el bloque «::: chuleta … :::» del resto del Markdown
 function extraer(md) {
