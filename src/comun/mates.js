@@ -34,7 +34,7 @@ function analizar(s) {
         const campo = c === '^' ? 'supTex' : 'subTex';
         i++;
         let t;
-        if (s[i] === '(') { i++; const h = lista(); i++; t = tex(h); }
+        if (s[i] === '(') { i++; const h = lista(); i++; t = barra(tex(h)); }
         else { let v = ''; if (s[i] === '−' || s[i] === '-') v += s[i++]; while (i < s.length && /[0-9A-Za-z]/.test(s[i])) v += s[i++]; if (!v.replace(/[−-]/, '')) v += s[i++] || ''; t = tex(analizar(v)); }
         out[out.length - 1][campo] = t;
         continue;
@@ -66,7 +66,8 @@ function analizar(s) {
       if (s[i] === '\u0304') { i++; p.barra = true; }   // z̄, ω̄: conjugado
       // exponentes y subíndices pegados
       let sup = '', sub = '';
-      while (i < s.length && (SUP[s[i]] !== undefined || SUB[s[i]] !== undefined)) { if (SUP[s[i]] !== undefined) sup += SUP[s[i]]; else sub += SUB[s[i]]; i++; }
+      while (i < s.length && (SUP[s[i]] !== undefined || SUB[s[i]] !== undefined) && !(!['num', 'var', 'grupo', 'raiz', 'fun', 'rom', 'uni'].includes(p.t) && /^[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵏ]+√/.test(s.slice(i)))) {   // tras = o · o un espacio, ¹²√2 es un índice de raíz, no un exponente
+        if (SUP[s[i]] !== undefined) sup += SUP[s[i]]; else sub += SUB[s[i]]; i++; }
       if (sup) p.sup = sup; if (sub) p.sub = sub;
       out.push(p);
     }
@@ -114,6 +115,14 @@ const operando = ps => {
   if (q.length === 1 && q[0].t === 'grupo' && !q[0].sup) return tex(q[0].hijos);
   return tex(ps);
 };
+// en exponentes y subíndices, las fracciones van con barra (e^{i\pi/2}, 2_{\pi/3}): una fracción apilada ahí sale diminuta
+function barra(t) {
+  const fuera = x => { let d = 0; for (const c of x) { if ('({['.includes(c)) d++; else if (')}]'.includes(c)) d--; else if (!d && '+-'.includes(c)) return true; } return false; };
+  const env = x => fuera(x) ? `(${x})` : x;
+  let r = t, prev;
+  do { prev = r; r = r.replace(/\\frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/, (_, n, d) => `${env(n)}/${env(d)}`); } while (r !== prev);
+  return r;
+}
 function tex(ps) {
   ps = ps.slice();
   // S∞ -> S con subíndice infinito

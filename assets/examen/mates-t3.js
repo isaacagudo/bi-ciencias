@@ -55,6 +55,10 @@
       s += (s ? (c < 0 ? ' - ' : ' + ') : (c < 0 ? '-' : '')) + co + x; });
     return s || '0';
   };
+  // ángulos múltiplos de π/6 (k·π/6) para la forma exponencial
+  const ang = k => { if (!k) return '0'; const g = gcd(k, 6), p = k / g, q = 6 / g, A = Math.abs(p), num = `${A === 1 ? '' : A}\\pi`; return `${p < 0 ? '-' : ''}${q === 1 ? num : `${num}/${q}`}`; };
+  const rk = k => { let x = ((k % 12) + 12) % 12; if (x > 6) x -= 12; return x; };   // argumento en (−π, π]
+  const expo = (rr, k, rt) => { const R0 = rt || ex(rr), RT = /frac/.test(R0) ? `\\left(${R0}\\right)` : R0; if (!k) return `${RT}`; return `${RT === '1' ? '' : RT}e^{${k < 0 ? '-' : ''}i${ang(Math.abs(k))}}`; };
   const ev = (cs, x) => cs.reduce((acc, c) => acc * x + c, 0);
   const ruf = (cs, a) => { const b = [cs[0]]; for (let i = 1; i < cs.length; i++) b.push(cs[i] + a * b[i - 1]); return { q: b.slice(0, -1), r: b[b.length - 1] }; };
 
@@ -220,6 +224,22 @@
         const pasos = eq(`\\sqrt{m^2 + ${d.y * d.y}} = ${d.h} \\Rightarrow m^2 = ${d.h * d.h - d.y * d.y} \\Rightarrow m = \\pm ${d.x}`) +
           fig('argand', { lim: d.h + 1, ticks: d.h > 8 ? 4 : 1, circ: [{ r: d.h }], rectas: [[0, d.y, { k: 'fr' }]], z: [{ p: [d.x, d.y], t: `${d.x}${d.y < 0 ? '−' : '+'}${Math.abs(d.y)}i`, vec: false }, { p: [-d.x, d.y], t: `−${d.x}${d.y < 0 ? '−' : '+'}${Math.abs(d.y)}i`, vec: false }] }, `La recta Im(z) = ${t(d.y)} corta a la circunferencia de radio ${d.h} en dos puntos.`);
         return { resultado: m(`m = \\pm ${d.x}`), pasos, val: { x: d.x } };
+      },
+    },
+    {
+      id: 'exponencial', titulo: 'Operar en forma exponencial',
+      datos(r) { const r1 = r.pick([2, 3, 4, 6]), r2 = r.pick([1, 2, 3]), k1 = r.int(1, 11), k2 = r.int(1, 11), n = r.pick([2, 3, 4]); if (k1 === k2 || (n === 4 && r1 === 6)) return null; return { r1, r2, k1, k2, n }; },
+      enunciado: d => `Dados ${m(`z_1 = ${expo(d.r1, d.k1)}`)} y ${m(`z_2 = ${expo(d.r2, d.k2)}`)}, calcula en forma exponencial (con el argumento entre −π y π) ${m('z_1 z_2')}, ${m('z_1 / z_2')} y ${m(`z_1^{${d.n}}`)}. Pasa ${m('z_1 z_2')} a forma binómica.`,
+      solucion(d) {
+        const kp = rk(d.k1 + d.k2), kq = rk(d.k1 - d.k2), kn = rk(d.n * d.k1), rp = d.r1 * d.r2, rn = d.r1 ** d.n, b = [rp * Math.cos(kp * Math.PI / 6), rp * Math.sin(kp * Math.PI / 6)];
+        const pasos = met('El ángulo se comporta como un exponente: en el producto se suman, en el cociente se restan y en la potencia se multiplica por n. Si se pasa de π, se resta 2π.') +
+          eq(`z_1 z_2 = ${d.r1}\\cdot ${d.r2}\\, e^{i(${ang(d.k1)} + ${ang(d.k2)})} = ${rp}e^{i${ang(d.k1 + d.k2)}}${kp !== d.k1 + d.k2 ? ` = ${expo(rp, kp)}` : ''}`) +
+          eq(`\\frac{z_1}{z_2} = ${fr(d.r1, d.r2)}\\, e^{i(${ang(d.k1)} - ${ang(d.k2)})} = ${expo(d.r1 / d.r2, kq, fr(d.r1, d.r2))}`) +
+          eq(`z_1^{${d.n}} = ${d.r1}^{${d.n}}\\, e^{i\\cdot ${d.n}\\cdot ${ang(d.k1)}} = ${rn}e^{i${ang(d.n * d.k1)}}${kn !== d.n * d.k1 ? ` = ${expo(rn, kn)}` : ''}`) +
+          eq(`${expo(rp, kp)} = ${rp}\\cos\\left(${ang(kp)}\\right) + ${rp}\\operatorname{sen}\\left(${ang(kp)}\\right) i = ${cbin(...b)}`) +
+          fig('argand', { lim: lim(b, [d.r1 * Math.cos(d.k1 * Math.PI / 6), d.r1 * Math.sin(d.k1 * Math.PI / 6)]), ticks: rp > 12 ? 4 : rp > 6 ? 2 : 1, rejilla: false, z: [{ p: [d.r1 * Math.cos(d.k1 * Math.PI / 6), d.r1 * Math.sin(d.k1 * Math.PI / 6)], t: 'z₁' }, { p: [d.r2 * Math.cos(d.k2 * Math.PI / 6), d.r2 * Math.sin(d.k2 * Math.PI / 6)], t: 'z₂', k: 'n' }, { p: b, t: 'z₁z₂', k: 'fr' }], ancho: 320, alto: 300 }, 'El producto tiene la suma de los dos ángulos.') +
+          por('se puede usar «e elevado a»', 'Porque e^(iθ) = cos θ + i sen θ y multiplicar complejos suma los ángulos, igual que multiplicar potencias suma los exponentes.');
+        return { resultado: res(m(`z_1 z_2 = ${expo(rp, kp)} = ${cbin(...b)}`), m(`z_1/z_2 = ${expo(d.r1 / d.r2, kq, fr(d.r1, d.r2))}`), m(`z_1^{${d.n}} = ${expo(rn, kn)}`)), pasos, val: { rp, kp, rq: d.r1 / d.r2, kq, rn, kn, b } };
       },
     },
   ];
@@ -443,6 +463,7 @@
     { slug: 'modulo-argumento', nombre: 'Módulo y argumento', icono: 'argumento', patrones: [polar[0]] },
     { slug: 'formas', nombre: 'A binómica', icono: 'formas', patrones: [polar[1]] },
     { slug: 'condiciones', nombre: 'Condiciones', icono: 'regiones', patrones: [polar[2]] },
+    { slug: 'euler', nombre: 'Forma exponencial', icono: 'euler', patrones: [polar[3]] },
   ] });
   X.registrar({ tema: 'potencias-c', grupo: G, materia: MAT, nombre: '3 · Producto y potencias', ruta: 'temas/potencias-complejas/', apartados: [
     { slug: 'producto-polar', nombre: 'Producto en polar', icono: 'giro', patrones: [potencias[0]] },

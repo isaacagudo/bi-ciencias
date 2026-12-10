@@ -197,7 +197,7 @@ Figuras nuevas:
 | `matriz` | `m` (matriz ampliada), `ops` (operación de cada fila), `marcar` | Un paso del método de Gauss |
 | `ruffini` | `coef`, `a` | Esquema de Ruffini con el resto en rojo |
 
-En `geo`, `ejes.ky` divide las y para que una parábola alta quepa (las coordenadas se siguen dando sin escalar) y `caja` fija el recuadro cuando no hay ejes. Los polares se escriben `8_(60°)` o `ρ_θ` (dentro de negrita o sueltos: el generador los compone con KaTeX); en las etiquetas de las figuras, con subíndices Unicode (`8₆₀°`). El conversor entiende también `³√(8i)`, `ⁿ√ρ`, `z̄` (conjugado), `cis`, `Arg`, `Re` e `Im`.
+En `geo`, `ejes.ky` divide las y para que una parábola alta quepa (las coordenadas se siguen dando sin escalar) y `caja` fija el recuadro cuando no hay ejes. Los polares se escriben `8_(60°)` o `ρ_θ` (dentro de negrita o sueltos: el generador los compone con KaTeX); en las etiquetas de las figuras, con subíndices Unicode (`8₆₀°`). El conversor entiende también `³√(8i)`, `ⁿ√ρ`, `z̄` (conjugado), `cis`, `Arg`, `Re` e `Im`; un índice de raíz detrás de `=` o `·` (`= ¹²√2`) no se toma como exponente, y las fracciones dentro de `^( )` y `_( )` salen con barra (`e^(iπ/2)` → e^{iπ/2}) para que no queden diminutas. Para un cociente de exponenciales, sin espacios: `(10e^(i7π/6))/(5e^(iπ/2))`. La forma exponencial tiene su apartado (`polar/contenido/05-euler.md`) y su patrón de examen (`exponencial`).
 
 Simuladores (`assets/mates/complejos.js`; en Node exporta `polar`, `raices`, `clasificar` y `bin`): `argand`, `potenciasi`, `operacion` (suma, producto y cociente), `raicesn`, `parabola` y `sistema2`. El `ruffini` del Tema 1 también sirve.
 

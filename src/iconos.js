@@ -65,6 +65,7 @@ const ICONOS = {
   opcomplejas: glifo('z₁·z₂', 24, 'n'),
   raizcompleja: glifo('√−1', 26, 'n'),
   argumento: `<line x1="8" y1="58" x2="88" y2="58" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="22" y1="66" x2="22" y2="6" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="22" y1="58" x2="74" y2="18" style="stroke:var(--c-p);stroke-width:2.6"/><circle cx="74" cy="18" r="3.6" style="fill:var(--c-p)"/><path d="M42 58 A20 20 0 0 0 38 46" style="fill:none;stroke:var(--c-v);stroke-width:2.4"/>${glifo('r', 13, 'p', 44, 32)}`,
+  euler: `<circle cx="48" cy="36" r="26" style="fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:4 3"/><line x1="48" y1="36" x2="66" y2="17" style="stroke:var(--c-p);stroke-width:2.6"/><circle cx="66" cy="17" r="3.6" style="fill:var(--c-p)"/>${glifo('eⁱᶿ', 20, 'n', 40, 58)}`,
   formas: glifo('re^{iθ}'.replace('^{iθ}', 'ⁱᶿ'), 24, 'n'),
   regiones: `<circle cx="48" cy="36" r="26" style="fill:color-mix(in srgb,var(--c-p) 18%,transparent);stroke:var(--c-p);stroke-width:2"/><circle cx="48" cy="36" r="11" style="fill:var(--sheet);stroke:var(--c-p);stroke-width:2"/>`,
   giro: `<line x1="8" y1="58" x2="88" y2="58" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="30" y1="66" x2="30" y2="6" style="stroke:var(--ink-2);stroke-width:1.6"/><line x1="30" y1="58" x2="76" y2="40" style="stroke:var(--c-p);stroke-width:2.6"/><line x1="30" y1="58" x2="50" y2="12" style="stroke:var(--c-fr);stroke-width:2.6"/><path d="M58 47 A30 30 0 0 0 43 30" style="fill:none;stroke:var(--c-v);stroke-width:2.4"/>`,

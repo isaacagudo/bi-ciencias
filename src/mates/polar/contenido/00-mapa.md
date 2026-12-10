@@ -2,7 +2,7 @@
 titulo: Forma polar
 corto: Forma polar
 eyebrow: Matemáticas · Tema 3 · Sección 2
-desc: Módulo y argumento según el cuadrante, formas polar, trigonométrica y exponencial (cis), paso de una forma a otra, condiciones sobre el módulo y el argumento, y regiones del plano (diapositivas 14 a 16 y 20).
+desc: Módulo y argumento según el cuadrante, formas polar, trigonométrica (cis) y exponencial, paso de una forma a otra, condiciones sobre el módulo y el argumento, regiones del plano y la forma exponencial e^(iθ) con sus reglas (diapositivas 14 a 16 y 20).
 portada: Módulo y argumento, las formas polar, trigonométrica (cis) y exponencial (Euler), y regiones del plano complejo.
 icono: argumento
 fuentes: los de las diapositivas, «D16» = diapositiva 16; los de la hoja de 60 ejercicios, «H27» = ejercicio 27; los del libro, «L10·6» = capítulo 10, ejercicio 6.
