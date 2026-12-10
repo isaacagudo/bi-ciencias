@@ -4,28 +4,199 @@ titulo: Raíces n-ésimas de un complejo
 nombre: Calcular las n raíces
 corto: Raíces n-ésimas
 eyebrow: Apartado 1 · diapositivas 23 a 25
-desc: Módulo ⁿ√ρ y argumentos (θ + 360°k)/n: las raíces son los vértices de un polígono regular.
+desc: Por qué hay n raíces, el método en cinco pasos y una escalera de seis ejemplos, de √(−9) a una ecuación z³ = w.
 icono: raicesn
 ---
-## Idea clave: deshacer la potencia
+## Idea clave: deshacer la potencia con De Moivre
 
-Si **w = r_φ** cumple **wⁿ = ρ_θ**, por la regla de las potencias **rⁿ = ρ** y **nφ = θ + 360°k** (los ángulos que difieren en vueltas completas dan el mismo número). Por eso:
+Buscamos los **w** que cumplen **wⁿ = z**. Escribimos los dos en forma polar, **z = ρ_θ** y **w = r_φ**, y elevamos con De Moivre:
 
-**r = ⁿ√ρ, φ = (θ + 360°k)/n, con k = 0, 1, …, n − 1**
+**wⁿ = (r_φ)ⁿ = (rⁿ)_(nφ)**
 
-Con k = n se repite la de k = 0 (se ha dado una vuelta entera).
+Para que **wⁿ = z** hacen falta dos cosas:
+
+- **Mismo módulo:** **rⁿ = ρ ⟹ r = ⁿ√ρ** (un número real positivo: la raíz «de toda la vida»).
+- **Mismo ángulo, salvo vueltas completas:** **nφ = θ + 2kπ ⟹ φ = (θ + 2kπ)/n**.
+
+**w_k = (ⁿ√ρ)_((θ + 2kπ)/n), con k = 0, 1, …, n − 1**
+
+En grados, **φ = (θ + 360°k)/n**. Con k = n se repite la de k = 0, porque se ha dado una vuelta entera: **hay exactamente n raíces**.
 
 [[widget:raicesn|{"r":8,"t":90,"n":3}]]
 
-> **¿Por qué solo n raíces y no infinitas?** Porque al sumar 360° a θ, el ángulo de la raíz avanza 360°/n; tras n pasos se ha dado la vuelta completa y se vuelve a la primera.
+> **¿Por qué aparece el 2kπ?** Porque θ, θ + 2π, θ + 4π… son el mismo ángulo: al elevar a n no se distinguen. Pero al dividir entre n ya no dan lo mismo: θ/n, (θ + 2π)/n, (θ + 4π)/n… son ángulos distintos, separados **2π/n**. De ahí salen las n raíces.
 
-## Ejemplo · Diapositivas 24 y 25: ⁶√(1 + i)
+> **¿Por qué forman un polígono regular?** Todas tienen el mismo módulo ⁿ√ρ (están en una circunferencia) y entre una y la siguiente hay siempre el mismo ángulo, 2π/n. Dos raíces son opuestas, tres forman un triángulo equilátero, cuatro un cuadrado, cinco un pentágono…
 
-**1 + i = √2_(π/4)**. Módulo de las raíces: **⁶√(√2) = ¹²√2 ≈ 1,059**. Argumentos: **(π/4 + 2kπ)/6 = π/24 + kπ/3**:
+## El método en cinco pasos
+
+1. **Pasa z a polar:** **ρ = √(a² + b²)** y θ con el dibujo (cuidado con el cuadrante).
+2. **Módulo de todas las raíces:** **ⁿ√ρ**.
+3. **Primer ángulo:** **θ/n** (es k = 0).
+4. **Los demás:** suma **2π/n** (o 360°/n) cada vez, hasta tener n raíces. Es lo mismo que calcular (θ + 2kπ)/n para cada k, pero más rápido.
+5. **Si lo piden en binómica**, a = r cos φ y b = r sen φ. Comprueba una: **(w₀)ⁿ** tiene que dar z.
+
+> **Ojo con…** dividir solo θ entre n y olvidar el 2kπ (sale una raíz, no n); dividir el módulo entre n en vez de sacar la raíz n-ésima; y empezar en k = 1 (se pierde la raíz de ángulo θ/n). Puedes llamarlas w₀, …, w₅ o w₁, …, w₆; lo importante es que k empiece en 0.
+
+## Escalón 1 · √(−9): un real negativo
+
+En los reales, √(−9) no existe. En los complejos tiene **dos** raíces.
+
+1. **Polar:** −9 está en el eje real negativo: **ρ = 9, θ = π** (180°).
+2. **Módulo:** **√9 = 3**.
+3. **Primer ángulo:** **π/2** (90°).
+4. **El otro:** **π/2 + 2π/2 = 3π/2** (270°).
+5. **Binómica:** **w₀ = 3_(π/2) = 3i** y **w₁ = 3_(3π/2) = −3i**.
+
+**√(−9) = ±3i**. Comprobación: (3i)² = 9i² = −9 ✔.
+
+[[figura:argand|{"lim":10,"ticks":3,"circ":[{"r":3}],"z":[{"p":[-9,0],"t":"−9","k":"n","pos":"n"},{"p":[0,3],"t":"w₀ = 3i","pos":"e"},{"p":[0,-3],"t":"w₁ = −3i","k":"fr","pos":"e"}],"seg":[[1,2,{"k":"p","dash":true}]]}|Dos raíces opuestas, en la circunferencia de radio 3.]]
+
+## Escalón 2 · ⁵√32: un real positivo, cinco raíces
+
+1. **Polar:** **ρ = 32, θ = 0**.
+2. **Módulo:** **⁵√32 = 2**.
+3. **Primer ángulo:** **0/5 = 0**: la raíz real de siempre, **w₀ = 2**.
+4. **Los demás:** se suma **2π/5** (72°) cada vez.
+
+| k | Ángulo | Raíz | Binómica (aprox.) |
+| --- | --- | --- | --- |
+| 0 | **0** | **2_0** | **2** |
+| 1 | **2π/5** (72°) | **2_(2π/5)** | **0,618 + 1,902i** |
+| 2 | **4π/5** (144°) | **2_(4π/5)** | **−1,618 + 1,176i** |
+| 3 | **6π/5** (216°) | **2_(6π/5)** | **−1,618 − 1,176i** |
+| 4 | **8π/5** (288°) | **2_(8π/5)** | **0,618 − 1,902i** |
+
+[[figura:argand|{"lim":2.6,"circ":[{"r":2}],"z":[{"p":[2,0],"t":"w₀ = 2","pos":"ne"},{"p":[0.618,1.902],"t":"w₁","vec":false},{"p":[-1.618,1.176],"t":"w₂","vec":false},{"p":[-1.618,-1.176],"t":"w₃","vec":false},{"p":[0.618,-1.902],"t":"w₄","vec":false}],"pol":[0,1,2,3,4]}|Un pentágono regular de radio 2 con un vértice en el 2 real.]]
+
+> **¿Y las raíces que no son 2?** Son complejas y van por parejas conjugadas (w₁ con w₄, w₂ con w₃), porque 32 es real: el polígono es simétrico respecto al eje real.
+
+## Escalón 3 · √(2i): un imaginario puro
+
+1. **Polar:** 2i está en el eje imaginario positivo: **ρ = 2, θ = π/2**.
+2. **Módulo:** **√2**.
+3. **Primer ángulo:** **(π/2)/2 = π/4**.
+4. **El otro:** **π/4 + π = 5π/4**.
+5. **Binómica:** **w₀ = √2 cos(π/4) + √2 sen(π/4) i = 1 + i** y **w₁ = −1 − i**.
+
+**√(2i) = ±(1 + i)**. Comprobación: (1 + i)² = 1 + 2i + i² = 2i ✔.
+
+[[figura:argand|{"lim":2.4,"circ":[{"r":1.414}],"z":[{"p":[0,2],"t":"2i","k":"n","pos":"e"},{"p":[1,1],"t":"1 + i"},{"p":[-1,-1],"t":"−1 − i","k":"fr"}]}|El ángulo de 2i se reparte a la mitad: π/4.]]
+
+## Escalón 4 · ⁴√(−8 + 8√3 i): primero hay que pasar a polar
+
+Aquí el paso 1 ya tiene trabajo: el número viene en binómica.
+
+1. **Polar:** **ρ = √(64 + 192) = √256 = 16**. Está en el **segundo cuadrante** (a < 0, b > 0), con ángulo de referencia arctan(√3) = π/3, así que **θ = π − π/3 = 2π/3** (120°).
+2. **Módulo:** **⁴√16 = 2**.
+3. **Primer ángulo:** **(2π/3)/4 = π/6** (30°).
+4. **Los demás:** se suma **2π/4 = π/2** (90°): **π/6, 2π/3, 7π/6, 5π/3**.
+5. **Binómica:**
+
+| k | Raíz | Binómica |
+| --- | --- | --- |
+| 0 | **2_(π/6)** | **√3 + i** |
+| 1 | **2_(2π/3)** | **−1 + √3 i** |
+| 2 | **2_(7π/6)** | **−√3 − i** |
+| 3 | **2_(5π/3)** | **1 − √3 i** |
+
+Comprobación con w₀: **(√3 + i)² = 2 + 2√3 i** y **(2 + 2√3 i)² = 4 + 8√3 i − 12 = −8 + 8√3 i** ✔.
+
+[[figura:argand|{"lim":2.8,"circ":[{"r":2}],"rayos":[{"ang":120,"k":"n","dash":true}],"z":[{"p":[1.732,1],"t":"w₀ = √3 + i"},{"p":[-1,1.732],"t":"w₁","vec":false},{"p":[-1.732,-1],"t":"w₂","vec":false},{"p":[1,-1.732],"t":"w₃","vec":false}],"pol":[0,1,2,3]}|Las cuatro raíces forman un cuadrado de radio 2. La línea verde marca la dirección de −8 + 8√3 i, que está mucho más lejos (módulo 16).]]
+
+> **¿Por qué no basta con arctan(8√3/(−8))?** La calculadora da −π/3, que es el ángulo del cuarto cuadrante. El dibujo dice que el número está en el segundo: hay que sumar π.
+
+## Escalón 5 · ⁶√(1 + i): raíces que se quedan en polar
+
+1. **Polar:** **ρ = √(1 + 1) = √2** y **θ = arctan(1/1) = π/4** (primer cuadrante).
+2. **Módulo:** **⁶√(√2) = ¹²√2 ≈ 1,059** (la raíz sexta de una raíz cuadrada es una raíz duodécima).
+3. **Primer ángulo:** **(π/4)/6 = π/24** (7,5°).
+4. **Los demás:** se suma **2π/6 = π/3 = 8π/24** cada vez: **π/24, 9π/24, 17π/24, 25π/24, 33π/24, 41π/24**.
 
 **w₀ = (¹²√2)_(π/24), w₁ = (¹²√2)_(9π/24), w₂ = (¹²√2)_(17π/24), w₃ = (¹²√2)_(25π/24), w₄ = (¹²√2)_(33π/24), w₅ = (¹²√2)_(41π/24)**
 
-[[figura:argand|{"lim":1.4,"ticks":0,"circ":[{"r":1.059}],"z":[{"p":[1.050,0.138],"t":"w₀"},{"p":[0.405,0.979],"t":"w₁","vec":false},{"p":[-0.645,0.841],"t":"w₂","vec":false},{"p":[-1.050,-0.138],"t":"w₃","vec":false},{"p":[-0.405,-0.979],"t":"w₄","vec":false},{"p":[0.645,-0.841],"t":"w₅","vec":false}],"pol":[0,1,2,3,4,5]}|Un hexágono regular de radio ¹²√2, con el primer vértice a π/24 = 7,5°.]]
+Estos ángulos no son notables, así que las raíces se dejan en polar. Si hace falta la binómica, con la calculadora: w₀ ≈ 1,050 + 0,138i.
+
+[[figura:argand|{"lim":1.4,"ticks":0,"circ":[{"r":1.059}],"z":[{"p":[1.050,0.138],"t":"w₀"},{"p":[0.405,0.979],"t":"w₁","vec":false},{"p":[-0.645,0.841],"t":"w₂","vec":false},{"p":[-1.050,-0.138],"t":"w₃","vec":false},{"p":[-0.405,-0.979],"t":"w₄","vec":false},{"p":[0.645,-0.841],"t":"w₅","vec":false}],"pol":[0,1,2,3,4,5]}|Un hexágono regular de radio ¹²√2, con el primer vértice a π/24 = 7,5° (diapositivas 24 y 25).]]
+
+> **¿Por qué sumar π/3 en vez de calcular cada (π/4 + 2kπ)/6?** Da lo mismo: (π/4 + 2kπ)/6 = π/24 + k·π/3. Sumar el salto es más rápido y se equivoca uno menos con las fracciones.
+
+## Escalón 6 · z³ = (1 + i)/(1 − i): una ecuación
+
+Resolver **zⁿ = (algo)** es calcular las raíces n-ésimas de ese algo, pero antes hay que dejarlo como un solo número.
+
+1. **Simplifica:** **(1 + i)/(1 − i) = (1 + i)²/((1 − i)(1 + i)) = 2i/2 = i**. La ecuación es **z³ = i**.
+2. **Polar:** **i = 1_(π/2)**.
+3. **Módulo:** **∛1 = 1**. **Primer ángulo:** **(π/2)/3 = π/6**. **Salto:** **2π/3**.
+4. **Raíces:** **1_(π/6), 1_(5π/6), 1_(3π/2)**, es decir,
+
+**z = √3/2 + (1/2)i, z = −√3/2 + (1/2)i, z = −i**
+
+Comprobación con la más fácil: **(−i)³ = −i³ = −(−i) = i** ✔.
+
+[[figura:argand|{"lim":1.5,"ticks":0,"circ":[{"r":1}],"z":[{"p":[0,1],"t":"i","k":"n","pos":"ne","vec":false},{"p":[0.866,0.5],"t":"z₀"},{"p":[-0.866,0.5],"t":"z₁","vec":false},{"p":[0,-1],"t":"z₂ = −i","vec":false,"pos":"e"}],"pol":[1,2,3]}|Triángulo equilátero en la circunferencia unidad.]]
+
+=== N5 | Nuevo | √(−25)
+nivel: 1
+pide: Las raíces cuadradas de −25
+resultado: **±5i**
+widget: raicesn {"r":25,"t":180,"n":2}
+--- enunciado
+Calcula las raíces cuadradas de **−25** (como en el escalón 1).
+--- pista Haz el dibujo
+−25 está en el eje real negativo, a 180°. Sus raíces, en la circunferencia de radio 5, a la mitad de ese ángulo y a la mitad más 180°.
+
+[[dibujo:argand|{"lim":26,"ticks":5,"rejilla":false,"circ":[{"r":5}],"z":[{"p":[-25,0],"t":"−25","k":"n","pos":"n"},{"p":[0,5],"t":"5i","pos":"e"},{"p":[0,-5],"t":"−5i","k":"fr","pos":"e"}]}|Dos raíces opuestas en el eje imaginario.]]
+--- pista Los cinco pasos
+ρ = 25, θ = π; módulo √25 = 5; ángulos π/2 y π/2 + π.
+--- solucion
+**−25 = 25_π ⟹ w_k = 5_((π + 2kπ)/2)**: **w₀ = 5_(π/2) = 5i** y **w₁ = 5_(3π/2) = −5i**.
+
+Comprobación: (5i)² = 25i² = −25 ✔.
+
+=== N6 | Nuevo | ⁴√(−4)
+nivel: 2
+pide: Las raíces cuartas de −4 en binómica
+resultado: **1 + i, −1 + i, −1 − i y 1 − i**
+widget: raicesn {"r":4,"t":180,"n":4}
+--- enunciado
+Calcula las raíces cuartas de **−4** y dalas en forma binómica.
+--- pista Haz el dibujo
+Un cuadrado de radio ⁴√4 = √2, girado: el primer vértice está a π/4.
+
+[[dibujo:argand|{"lim":4.5,"circ":[{"r":1.414}],"z":[{"p":[-4,0],"t":"−4","k":"n","pos":"n"},{"p":[1,1],"t":"1 + i"},{"p":[-1,1],"t":"","vec":false},{"p":[-1,-1],"t":"","vec":false},{"p":[1,-1],"t":"","vec":false}],"pol":[1,2,3,4]}|Los vértices están en las diagonales.]]
+--- pista El salto
+El salto entre raíces es 2π/4 = π/2.
+--- solucion
+1. **−4 = 4_π**.
+2. Módulo: **⁴√4 = √2**.
+3. Primer ángulo: **π/4**; salto **π/2**: **π/4, 3π/4, 5π/4, 7π/4**.
+4. Binómica: **√2_(π/4) = 1 + i**, **√2_(3π/4) = −1 + i**, **√2_(5π/4) = −1 − i**, **√2_(7π/4) = 1 − i**.
+
+Comprobación: (1 + i)⁴ = ((1 + i)²)² = (2i)² = −4 ✔.
+
+=== N7 | Nuevo | ∛(−4√2 + 4√2 i)
+nivel: 3
+pide: Las raíces cúbicas de −4√2 + 4√2 i
+resultado: **2 con π/4 = √2 + √2 i · 2 con 11π/12 · 2 con 19π/12**
+widget: raicesn {"r":8,"t":135,"n":3}
+--- enunciado
+Calcula las raíces cúbicas de **−4√2 + 4√2 i**. Da en binómica la que tenga un ángulo notable y deja las otras en polar.
+--- pista Haz el dibujo
+El número está en el segundo cuadrante, en la bisectriz. Sus raíces forman un triángulo equilátero de radio 2.
+
+[[dibujo:argand|{"lim":6.5,"ticks":2,"circ":[{"r":2}],"z":[{"p":[-5.657,5.657],"t":"−4√2 + 4√2 i","k":"n"},{"p":[1.414,1.414],"t":"w₀"},{"p":[-1.932,0.518],"t":"w₁","vec":false},{"p":[0.518,-1.932],"t":"w₂","vec":false}],"pol":[1,2,3]}|Triángulo equilátero con un vértice a π/4.]]
+--- pista El paso 1
+ρ = √(32 + 32) = 8. Segundo cuadrante con ángulo de referencia π/4: θ = 3π/4.
+--- solucion
+1. **ρ = √(32 + 32) = √64 = 8** y **θ = π − π/4 = 3π/4** (segundo cuadrante).
+2. Módulo: **∛8 = 2**.
+3. Primer ángulo: **(3π/4)/3 = π/4**; salto **2π/3 = 8π/12**.
+4. **w₀ = 2_(π/4) = √2 + √2 i**, **w₁ = 2_(11π/12)**, **w₂ = 2_(19π/12)**.
+
+Comprobación con w₀: (√2 + √2 i)² = 4i y 4i(√2 + √2 i) = −4√2 + 4√2 i ✔.
+
+> **¿Por qué 11π/12?** π/4 + 2π/3 = 3π/12 + 8π/12 = 11π/12. Y 11π/12 + 8π/12 = 19π/12.
 
 === N1 | Nuevo | √(4i)
 nivel: 1
