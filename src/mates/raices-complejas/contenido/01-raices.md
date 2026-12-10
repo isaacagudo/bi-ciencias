@@ -32,9 +32,11 @@ En grados, **φ = (θ + 360°k)/n**. Con k = n se repite la de k = 0, porque se 
 
 1. **Pasa z a polar:** **ρ = √(a² + b²)** y θ con el dibujo (cuidado con el cuadrante).
 2. **Módulo de todas las raíces:** **ⁿ√ρ**.
-3. **Primer ángulo:** **θ/n** (es k = 0).
-4. **Los demás:** suma **2π/n** (o 360°/n) cada vez, hasta tener n raíces. Es lo mismo que calcular (θ + 2kπ)/n para cada k, pero más rápido.
+3. **Escribe la fórmula de los ángulos:** **φ_k = (θ + 2kπ)/n** (en grados, (θ + 360°k)/n).
+4. **Sustituye k = 0, 1, …, n − 1**, uno a uno, y simplifica cada fracción. Salen n ángulos.
 5. **Si lo piden en binómica**, a = r cos φ y b = r sen φ. Comprueba una: **(w₀)ⁿ** tiene que dar z.
+
+> **Control rápido:** dos ángulos seguidos tienen que diferir en **2π/n**, y con k = n volverías al primero más una vuelta. Si no pasa, hay una cuenta mal.
 
 > **Ojo con…** dividir solo θ entre n y olvidar el 2kπ (sale una raíz, no n); dividir el módulo entre n en vez de sacar la raíz n-ésima; y empezar en k = 1 (se pierde la raíz de ángulo θ/n). Puedes llamarlas w₀, …, w₅ o w₁, …, w₆; lo importante es que k empiece en 0.
 
@@ -44,8 +46,8 @@ En los reales, √(−9) no existe. En los complejos tiene **dos** raíces.
 
 1. **Polar:** −9 está en el eje real negativo: **ρ = 9, θ = π** (180°).
 2. **Módulo:** **√9 = 3**.
-3. **Primer ángulo:** **π/2** (90°).
-4. **El otro:** **π/2 + 2π/2 = 3π/2** (270°).
+3. **Fórmula:** **φ_k = (π + 2kπ)/2**.
+4. **k = 0:** **π/2** (90°). **k = 1:** **(π + 2π)/2 = 3π/2** (270°).
 5. **Binómica:** **w₀ = 3_(π/2) = 3i** y **w₁ = 3_(3π/2) = −3i**.
 
 **√(−9) = ±3i**. Comprobación: (3i)² = 9i² = −9 ✔.
@@ -56,16 +58,16 @@ En los reales, √(−9) no existe. En los complejos tiene **dos** raíces.
 
 1. **Polar:** **ρ = 32, θ = 0**.
 2. **Módulo:** **⁵√32 = 2**.
-3. **Primer ángulo:** **0/5 = 0**: la raíz real de siempre, **w₀ = 2**.
-4. **Los demás:** se suma **2π/5** (72°) cada vez.
+3. **Fórmula:** **φ_k = (0 + 2kπ)/5 = 2kπ/5**.
+4. **Sustituye k = 0, …, 4.** Con k = 0 sale la raíz real de siempre, **w₀ = 2**.
 
-| k | Ángulo | Raíz | Binómica (aprox.) |
-| --- | --- | --- | --- |
-| 0 | **0** | **2_0** | **2** |
-| 1 | **2π/5** (72°) | **2_(2π/5)** | **0,618 + 1,902i** |
-| 2 | **4π/5** (144°) | **2_(4π/5)** | **−1,618 + 1,176i** |
-| 3 | **6π/5** (216°) | **2_(6π/5)** | **−1,618 − 1,176i** |
-| 4 | **8π/5** (288°) | **2_(8π/5)** | **0,618 − 1,902i** |
+| k | (θ + 2kπ)/n | Ángulo | Raíz | Binómica (aprox.) |
+| --- | --- | --- | --- | --- |
+| 0 | **(0 + 0)/5** | **0** | **2_0** | **2** |
+| 1 | **(0 + 2π)/5** | **2π/5** (72°) | **2_(2π/5)** | **0,618 + 1,902i** |
+| 2 | **(0 + 4π)/5** | **4π/5** (144°) | **2_(4π/5)** | **−1,618 + 1,176i** |
+| 3 | **(0 + 6π)/5** | **6π/5** (216°) | **2_(6π/5)** | **−1,618 − 1,176i** |
+| 4 | **(0 + 8π)/5** | **8π/5** (288°) | **2_(8π/5)** | **0,618 − 1,902i** |
 
 [[figura:argand|{"lim":2.6,"circ":[{"r":2}],"z":[{"p":[2,0],"t":"w₀ = 2","pos":"ne"},{"p":[0.618,1.902],"t":"w₁","vec":false},{"p":[-1.618,1.176],"t":"w₂","vec":false},{"p":[-1.618,-1.176],"t":"w₃","vec":false},{"p":[0.618,-1.902],"t":"w₄","vec":false}],"pol":[0,1,2,3,4]}|Un pentágono regular de radio 2 con un vértice en el 2 real.]]
 
@@ -75,8 +77,8 @@ En los reales, √(−9) no existe. En los complejos tiene **dos** raíces.
 
 1. **Polar:** 2i está en el eje imaginario positivo: **ρ = 2, θ = π/2**.
 2. **Módulo:** **√2**.
-3. **Primer ángulo:** **(π/2)/2 = π/4**.
-4. **El otro:** **π/4 + π = 5π/4**.
+3. **Fórmula:** **φ_k = (π/2 + 2kπ)/2**.
+4. **k = 0:** **(π/2)/2 = π/4**. **k = 1:** **(π/2 + 2π)/2 = (5π/2)/2 = 5π/4**.
 5. **Binómica:** **w₀ = √2 cos(π/4) + √2 sen(π/4) i = 1 + i** y **w₁ = −1 − i**.
 
 **√(2i) = ±(1 + i)**. Comprobación: (1 + i)² = 1 + 2i + i² = 2i ✔.
@@ -89,16 +91,16 @@ Aquí el paso 1 ya tiene trabajo: el número viene en binómica.
 
 1. **Polar:** **ρ = √(64 + 192) = √256 = 16**. Está en el **segundo cuadrante** (a < 0, b > 0), con ángulo de referencia arctan(√3) = π/3, así que **θ = π − π/3 = 2π/3** (120°).
 2. **Módulo:** **⁴√16 = 2**.
-3. **Primer ángulo:** **(2π/3)/4 = π/6** (30°).
-4. **Los demás:** se suma **2π/4 = π/2** (90°): **π/6, 2π/3, 7π/6, 5π/3**.
+3. **Fórmula:** **φ_k = (2π/3 + 2kπ)/4**.
+4. **Sustituye k = 0, …, 3** (conviene poner 2kπ en tercios: 2π = 6π/3).
 5. **Binómica:**
 
-| k | Raíz | Binómica |
-| --- | --- | --- |
-| 0 | **2_(π/6)** | **√3 + i** |
-| 1 | **2_(2π/3)** | **−1 + √3 i** |
-| 2 | **2_(7π/6)** | **−√3 − i** |
-| 3 | **2_(5π/3)** | **1 − √3 i** |
+| k | (θ + 2kπ)/n | Ángulo | Raíz | Binómica |
+| --- | --- | --- | --- | --- |
+| 0 | **(2π/3)/4** | **π/6** (30°) | **2_(π/6)** | **√3 + i** |
+| 1 | **(2π/3 + 6π/3)/4 = (8π/3)/4** | **2π/3** (120°) | **2_(2π/3)** | **−1 + √3 i** |
+| 2 | **(2π/3 + 12π/3)/4 = (14π/3)/4** | **7π/6** (210°) | **2_(7π/6)** | **−√3 − i** |
+| 3 | **(2π/3 + 18π/3)/4 = (20π/3)/4** | **5π/3** (300°) | **2_(5π/3)** | **1 − √3 i** |
 
 Comprobación con w₀: **(√3 + i)² = 2 + 2√3 i** y **(2 + 2√3 i)² = 4 + 8√3 i − 12 = −8 + 8√3 i** ✔.
 
@@ -110,8 +112,17 @@ Comprobación con w₀: **(√3 + i)² = 2 + 2√3 i** y **(2 + 2√3 i)² = 4 +
 
 1. **Polar:** **ρ = √(1 + 1) = √2** y **θ = arctan(1/1) = π/4** (primer cuadrante).
 2. **Módulo:** **⁶√(√2) = ¹²√2 ≈ 1,059** (la raíz sexta de una raíz cuadrada es una raíz duodécima).
-3. **Primer ángulo:** **(π/4)/6 = π/24** (7,5°).
-4. **Los demás:** se suma **2π/6 = π/3 = 8π/24** cada vez: **π/24, 9π/24, 17π/24, 25π/24, 33π/24, 41π/24**.
+3. **Fórmula:** **φ_k = (π/4 + 2kπ)/6** (conviene poner 2kπ en cuartos: 2π = 8π/4).
+4. **Sustituye k = 0, …, 5:**
+
+| k | (θ + 2kπ)/n | Ángulo |
+| --- | --- | --- |
+| 0 | **(π/4)/6** | **π/24** (7,5°) |
+| 1 | **(π/4 + 8π/4)/6 = (9π/4)/6** | **9π/24** |
+| 2 | **(π/4 + 16π/4)/6 = (17π/4)/6** | **17π/24** |
+| 3 | **(π/4 + 24π/4)/6 = (25π/4)/6** | **25π/24** |
+| 4 | **(π/4 + 32π/4)/6 = (33π/4)/6** | **33π/24** |
+| 5 | **(π/4 + 40π/4)/6 = (41π/4)/6** | **41π/24** |
 
 **w₀ = (¹²√2)_(π/24), w₁ = (¹²√2)_(9π/24), w₂ = (¹²√2)_(17π/24), w₃ = (¹²√2)_(25π/24), w₄ = (¹²√2)_(33π/24), w₅ = (¹²√2)_(41π/24)**
 
@@ -119,7 +130,7 @@ Estos ángulos no son notables, así que las raíces se dejan en polar. Si hace 
 
 [[figura:argand|{"lim":1.4,"ticks":0,"circ":[{"r":1.059}],"z":[{"p":[1.050,0.138],"t":"w₀"},{"p":[0.405,0.979],"t":"w₁","vec":false},{"p":[-0.645,0.841],"t":"w₂","vec":false},{"p":[-1.050,-0.138],"t":"w₃","vec":false},{"p":[-0.405,-0.979],"t":"w₄","vec":false},{"p":[0.645,-0.841],"t":"w₅","vec":false}],"pol":[0,1,2,3,4,5]}|Un hexágono regular de radio ¹²√2, con el primer vértice a π/24 = 7,5° (diapositivas 24 y 25).]]
 
-> **¿Por qué sumar π/3 en vez de calcular cada (π/4 + 2kπ)/6?** Da lo mismo: (π/4 + 2kπ)/6 = π/24 + k·π/3. Sumar el salto es más rápido y se equivoca uno menos con las fracciones.
+> **¿Cómo sé que no me he equivocado?** Entre dos ángulos seguidos hay siempre 8π/24 = π/3 = 2π/6, el ángulo del hexágono. Si alguno no cumple eso, revisa esa fila.
 
 ## Escalón 6 · z³ = (1 + i)/(1 − i): una ecuación
 
@@ -127,8 +138,9 @@ Resolver **zⁿ = (algo)** es calcular las raíces n-ésimas de ese algo, pero a
 
 1. **Simplifica:** **(1 + i)/(1 − i) = (1 + i)²/((1 − i)(1 + i)) = 2i/2 = i**. La ecuación es **z³ = i**.
 2. **Polar:** **i = 1_(π/2)**.
-3. **Módulo:** **∛1 = 1**. **Primer ángulo:** **(π/2)/3 = π/6**. **Salto:** **2π/3**.
-4. **Raíces:** **1_(π/6), 1_(5π/6), 1_(3π/2)**, es decir,
+3. **Módulo:** **∛1 = 1**. **Fórmula:** **φ_k = (π/2 + 2kπ)/3**.
+4. **k = 0:** **(π/2)/3 = π/6**. **k = 1:** **(π/2 + 2π)/3 = (5π/2)/3 = 5π/6**. **k = 2:** **(π/2 + 4π)/3 = (9π/2)/3 = 3π/2**.
+5. **Raíces:** **1_(π/6), 1_(5π/6), 1_(3π/2)**, es decir,
 
 **z = √3/2 + (1/2)i, z = −√3/2 + (1/2)i, z = −i**
 
@@ -148,9 +160,9 @@ Calcula las raíces cuadradas de **−25** (como en el escalón 1).
 
 [[dibujo:argand|{"lim":26,"ticks":5,"rejilla":false,"circ":[{"r":5}],"z":[{"p":[-25,0],"t":"−25","k":"n","pos":"n"},{"p":[0,5],"t":"5i","pos":"e"},{"p":[0,-5],"t":"−5i","k":"fr","pos":"e"}]}|Dos raíces opuestas en el eje imaginario.]]
 --- pista Los cinco pasos
-ρ = 25, θ = π; módulo √25 = 5; ángulos π/2 y π/2 + π.
+ρ = 25, θ = π; módulo √25 = 5; ángulos (π + 2kπ)/2 con k = 0 y k = 1.
 --- solucion
-**−25 = 25_π ⟹ w_k = 5_((π + 2kπ)/2)**: **w₀ = 5_(π/2) = 5i** y **w₁ = 5_(3π/2) = −5i**.
+**−25 = 25_π ⟹ w_k = 5_((π + 2kπ)/2)**. Con k = 0, **(π)/2 = π/2**; con k = 1, **(π + 2π)/2 = 3π/2**: **w₀ = 5_(π/2) = 5i** y **w₁ = 5_(3π/2) = −5i**.
 
 Comprobación: (5i)² = 25i² = −25 ✔.
 
@@ -165,12 +177,12 @@ Calcula las raíces cuartas de **−4** y dalas en forma binómica.
 Un cuadrado de radio ⁴√4 = √2, girado: el primer vértice está a π/4.
 
 [[dibujo:argand|{"lim":4.5,"circ":[{"r":1.414}],"z":[{"p":[-4,0],"t":"−4","k":"n","pos":"n"},{"p":[1,1],"t":"1 + i"},{"p":[-1,1],"t":"","vec":false},{"p":[-1,-1],"t":"","vec":false},{"p":[1,-1],"t":"","vec":false}],"pol":[1,2,3,4]}|Los vértices están en las diagonales.]]
---- pista El salto
-El salto entre raíces es 2π/4 = π/2.
+--- pista La fórmula
+−4 = 4_π, así que los ángulos son (π + 2kπ)/4 con k = 0, 1, 2, 3.
 --- solucion
 1. **−4 = 4_π**.
 2. Módulo: **⁴√4 = √2**.
-3. Primer ángulo: **π/4**; salto **π/2**: **π/4, 3π/4, 5π/4, 7π/4**.
+3. Ángulos **(π + 2kπ)/4**: k = 0 → **π/4**; k = 1 → **3π/4**; k = 2 → **5π/4**; k = 3 → **7π/4**.
 4. Binómica: **√2_(π/4) = 1 + i**, **√2_(3π/4) = −1 + i**, **√2_(5π/4) = −1 − i**, **√2_(7π/4) = 1 − i**.
 
 Comprobación: (1 + i)⁴ = ((1 + i)²)² = (2i)² = −4 ✔.
@@ -191,12 +203,12 @@ El número está en el segundo cuadrante, en la bisectriz. Sus raíces forman un
 --- solucion
 1. **ρ = √(32 + 32) = √64 = 8** y **θ = π − π/4 = 3π/4** (segundo cuadrante).
 2. Módulo: **∛8 = 2**.
-3. Primer ángulo: **(3π/4)/3 = π/4**; salto **2π/3 = 8π/12**.
+3. Ángulos **(3π/4 + 2kπ)/3**, con 2π = 8π/4: k = 0 → **(3π/4)/3 = π/4**; k = 1 → **(11π/4)/3 = 11π/12**; k = 2 → **(19π/4)/3 = 19π/12**.
 4. **w₀ = 2_(π/4) = √2 + √2 i**, **w₁ = 2_(11π/12)**, **w₂ = 2_(19π/12)**.
 
 Comprobación con w₀: (√2 + √2 i)² = 4i y 4i(√2 + √2 i) = −4√2 + 4√2 i ✔.
 
-> **¿Por qué 11π/12?** π/4 + 2π/3 = 3π/12 + 8π/12 = 11π/12. Y 11π/12 + 8π/12 = 19π/12.
+> **¿Por qué 11π/12?** 3π/4 + 2π = 3π/4 + 8π/4 = 11π/4, y al dividir entre 3 queda 11π/12. Control: entre ángulos seguidos hay 8π/12 = 2π/3, el del triángulo.
 
 === N1 | Nuevo | √(4i)
 nivel: 1
