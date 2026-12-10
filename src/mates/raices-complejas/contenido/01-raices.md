@@ -69,7 +69,7 @@ En los reales, √(−9) no existe. En los complejos tiene **dos** raíces.
 | 3 | **(0 + 6π)/5** | **6π/5** (216°) | **2_(6π/5)** | **−1,618 − 1,176i** |
 | 4 | **(0 + 8π)/5** | **8π/5** (288°) | **2_(8π/5)** | **0,618 − 1,902i** |
 
-[[figura:argand|{"lim":2.6,"circ":[{"r":2}],"z":[{"p":[2,0],"t":"w₀ = 2","pos":"ne"},{"p":[0.618,1.902],"t":"w₁","vec":false},{"p":[-1.618,1.176],"t":"w₂","vec":false},{"p":[-1.618,-1.176],"t":"w₃","vec":false},{"p":[0.618,-1.902],"t":"w₄","vec":false}],"pol":[0,1,2,3,4]}|Un pentágono regular de radio 2 con un vértice en el 2 real.]]
+[[figura:argand|{"lim":2.9,"ancho":460,"alto":430,"ticks":0,"rejilla":false,"circ":[{"r":2}],"radios":true,"giro":[[0,1,"72°",{"r":44}],[1,2,"72°",{"r":66}]],"z":[{"p":[2,0],"t":"w₀ = 2₀°","pos":"ne","vec":false},{"p":[0.618,1.902],"t":"w₁ = 2₇₂°","vec":false,"pos":"ne"},{"p":[-1.618,1.176],"t":"w₂ = 2₁₄₄°","vec":false,"pos":"no"},{"p":[-1.618,-1.176],"t":"w₃ = 2₂₁₆°","vec":false,"pos":"so"},{"p":[0.618,-1.902],"t":"w₄ = 2₂₈₈°","vec":false,"pos":"se"}],"pol":[0,1,2,3,4]}|Las cinco raíces quintas de 32: todas a distancia 2 del origen (los radios discontinuos) y separadas 72° = 2π/5 (los arcos). Unidas forman un pentágono regular con un vértice en el 2 real.]]
 
 > **¿Y las raíces que no son 2?** Son complejas y van por parejas conjugadas (w₁ con w₄, w₂ con w₃), porque 32 es real: el polígono es simétrico respecto al eje real.
 

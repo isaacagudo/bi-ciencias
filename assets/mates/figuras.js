@@ -249,7 +249,8 @@ T.grafica = (p) => {
 
 // argand: plano complejo. {lim: 4 | [x0, x1, y0, y1], z: [{p: [a, b], t: "z", k: "p", vec: true, pos: "ne"}], arg: 0 (índice: módulo y argumento),
 //   seg: [[i, j, {k, dash}]], pol: [índices], circ: [{r, c: [x, y], k, dash, fill}], rayos: [{ang, k, dash}], rectas: [[m, n, {k, dash}]] (m = "v": vertical),
-//   bandas: [{x: [a, b]} | {y: [a, b]}], paral: [i, j] (paralelogramo de la suma), giro: [i, j, "texto"] (arco de un argumento a otro), rejilla, ticks}
+//   bandas: [{x: [a, b]} | {y: [a, b]}], paral: [i, j] (paralelogramo de la suma), giro: [i, j, "texto"] o una lista de ellos (arco de un argumento a otro),
+//   radios: true | [índices] (radios discontinuos del origen a cada punto), rejilla, ticks}
 T.argand = (p) => {
   const lim = p.lim ?? 4, [x0, x1, y0, y1] = Array.isArray(lim) ? lim : [-lim, lim, -lim, lim];
   const pts = { O: [0, 0] }, el = [], zs = p.z || [];
@@ -266,7 +267,8 @@ T.argand = (p) => {
   for (const [i, j, o] of p.seg || []) el.push(['seg', 'Z' + i, 'Z' + j, o || { dash: true, k: 'eje' }]);
   if (p.arg !== undefined) { const Z = zs[p.arg].p, r = Math.hypot(...Z); el.push(['seg', 'O', [Z[0], 0], { dash: true, k: 'n' }], ['seg', [Z[0], 0], Z, { dash: true, k: 'n' }]); if (!p.sinArco) { el.push(['ang', 'O', [1, 0], 'Z' + p.arg, p.etqArg ?? 'θ', { k: 'v' }]);
     if (Math.atan2(Z[1], Z[0]) < 0) el.pop(), el.push(/^[−-]/.test(p.etqArg || '') ? ['arco0', [1, 0], p.etqArg, 'Z' + p.arg] : ['arco0', 'Z' + p.arg, p.etqArg ?? 'θ']); } }
-  if (p.giro) { const [i, j, t] = p.giro; el.push(['arco0', 'Z' + j, t || '', 'Z' + i]); }
+  if (p.radios) for (const i of p.radios === true ? zs.map((_, k) => k) : p.radios) el.push(['seg', 'O', 'Z' + i, { dash: true, k: 'eje' }]);
+  if (p.giro) for (const [i, j, t, o] of Array.isArray(p.giro[0]) ? p.giro : [p.giro]) el.push(['arco0', 'Z' + j, t || '', 'Z' + i, o || {}]);
   zs.forEach((z, i) => { if (z.vec !== false) el.push(['flecha', 'O', 'Z' + i, { k: z.k || 'p' }]); });
   zs.forEach((z, i) => { el.push(['pt', 'Z' + i, z.pos || (z.p[0] >= 0 ? (z.p[1] >= 0 ? 'ne' : 'se') : (z.p[1] >= 0 ? 'no' : 'so')), z.t ?? '', { k: z.k || 'p' }]); });
   if (p.etqMod !== undefined && p.arg !== undefined) el.push(['cota', 'O', 'Z' + p.arg, p.etqMod, { lado: zs[p.arg].p[0] >= 0 ? 1 : -1, k: 'p' }]);
